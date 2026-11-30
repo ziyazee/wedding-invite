@@ -21,6 +21,77 @@ async function previewAssets() {
   }
 }
 
+const PEARL_TEMPLATE = 19
+
+async function pearlAssets() {
+  const [background, script] = await Promise.all([
+    readFile(join(process.cwd(), 'public/og-pearl.jpg')),
+    readFile(join(process.cwd(), 'public/templates/pearl/fonts/imperial-script.ttf')),
+  ])
+  return {
+    background: `data:image/jpeg;base64,${background.toString('base64')}`,
+    script: Uint8Array.from(script).buffer,
+  }
+}
+
+type CardText = {
+  firstName: string
+  secondName: string
+  weddingDate: string
+  celebrationNames: string[]
+  companyName: string
+}
+
+/** Ivory pearl card: gold crown and ginkgo leaves are baked into the artwork;
+ * text stays in the clear centre (x 290..910, y 85..560). */
+function pearlCard(text: CardText, background: string) {
+  const el = React.createElement
+  const brown = '#765b3f'
+  const tan = '#9a7b5c'
+  const celebrationText = text.celebrationNames.length > 1 ? text.celebrationNames.join(' · ') : ''
+  const nameSize = Math.max(44, Math.min(118, 1000 / Math.max(text.firstName.length, text.secondName.length, 4)))
+  const name = (value: string, top: number) => el('div', { style: {
+    position: 'absolute', top, left: 290, width: 620, height: 130,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    fontFamily: 'Pearl Script', fontSize: nameSize, lineHeight: 1, color: brown,
+  } }, value)
+
+  return el('div', { style: {
+    display: 'flex', width: '1200px', height: '630px', position: 'relative',
+    backgroundColor: '#f3eadf', fontFamily: 'Invitation Serif',
+  } },
+    el('img', { src: background, width: 1200, height: 630, style: { position: 'absolute', top: 0, left: 0 } }),
+    el('div', { style: {
+      position: 'absolute', top: 92, left: 290, width: 620,
+      display: 'flex', justifyContent: 'center',
+      fontSize: 24, letterSpacing: '6px', color: tan,
+    } }, 'WE ARE GETTING MARRIED'),
+    name(text.firstName, 128),
+    el('div', { style: {
+      position: 'absolute', top: 252, left: 290, width: 620, height: 50,
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: 52, fontStyle: 'italic', fontWeight: 300, color: tan,
+    } }, '&'),
+    name(text.secondName, 298),
+    text.weddingDate ? el('div', { style: {
+      position: 'absolute', top: 446, left: 290, width: 620,
+      display: 'flex', justifyContent: 'center', fontFamily: 'Preview Date',
+      fontSize: 30, letterSpacing: '3px', color: brown,
+    } }, text.weddingDate) : null,
+    celebrationText ? el('div', { style: {
+      position: 'absolute', top: 488, left: 290, width: 620,
+      display: 'flex', justifyContent: 'center', textAlign: 'center',
+      fontSize: celebrationText.length > 60 ? 24 : 30, lineHeight: 1.15, color: brown,
+    } }, celebrationText) : null,
+    text.companyName ? el('div', { style: {
+      position: 'absolute', top: celebrationText ? 528 : 500, left: 290, width: 620,
+      display: 'flex', justifyContent: 'center', textAlign: 'center',
+      fontSize: text.companyName.length > 35 ? 20 : 24, fontStyle: 'italic', fontWeight: 300,
+      letterSpacing: '1px', color: tan,
+    } }, `Invitation by ${text.companyName}`) : null,
+  )
+}
+
 async function renderPreview(req: Request) {
   const { searchParams } = new URL(req.url)
   const slug = searchParams.get('slug') ?? ''
@@ -30,6 +101,7 @@ async function renderPreview(req: Request) {
   let groom = 'Groom'
   let bride = 'Bride'
   let brideFirst = false
+  let template = 0
   let companyName = ''
   let weddingDate = ''
   let celebrationNames: string[] = []
@@ -52,6 +124,7 @@ async function renderPreview(req: Request) {
         if (typeof det.groom === 'string' && det.groom.trim()) groom = det.groom.trim()
         if (typeof det.bride === 'string' && det.bride.trim()) bride = det.bride.trim()
         brideFirst = det.brideFirst === true
+        template = Number(det.template) || 0
         companyName = typeof det.companyName === 'string' ? det.companyName.trim() : ''
         const celebrationEvents = Array.isArray(det.events)
           ? det.events.filter((event: { title?: unknown }) => typeof event?.title === 'string' && event.title.trim())
@@ -79,6 +152,25 @@ async function renderPreview(req: Request) {
   const assets = await previewAssets()
   const firstName = brideFirst ? bride : groom
   const secondName = brideFirst ? groom : bride
+  const headers = { 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600' }
+  const baseFonts = [
+    { name: 'Invitation Serif', data: assets.regular, weight: 400 as const, style: 'normal' as const },
+    { name: 'Invitation Serif', data: assets.italic, weight: 300 as const, style: 'italic' as const },
+    { name: 'Preview Date', data: assets.dateFont, weight: 400 as const, style: 'normal' as const },
+  ]
+
+  if (template === PEARL_TEMPLATE) {
+    const pearl = await pearlAssets()
+    return new ImageResponse(
+      pearlCard({ firstName, secondName, weddingDate, celebrationNames, companyName }, pearl.background),
+      {
+        width: 1200,
+        height: 630,
+        fonts: [...baseFonts, { name: 'Pearl Script', data: pearl.script, weight: 400, style: 'normal' }],
+        headers,
+      },
+    )
+  }
   const celebrationText = celebrationNames.join(' · ')
   // Both names shrink together when needed to fit the left panel.
   const nameSize = Math.max(28, Math.min(124, 1150 / Math.max(firstName.length, secondName.length)))
@@ -135,14 +227,8 @@ async function renderPreview(req: Request) {
     {
       width: 1200,
       height: 630,
-      fonts: [
-        { name: 'Invitation Serif', data: assets.regular, weight: 400, style: 'normal' },
-        { name: 'Invitation Serif', data: assets.italic, weight: 300, style: 'italic' },
-        { name: 'Preview Date', data: assets.dateFont, weight: 400, style: 'normal' },
-      ],
-      headers: {
-        'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600',
-      },
+      fonts: baseFonts,
+      headers,
     },
   )
 }
