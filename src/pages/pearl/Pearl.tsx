@@ -6,6 +6,7 @@ import { EditableText, InvitationLayoutProvider } from '../../invitations/compon
 import { InvitationSection } from '../../invitations/components/InvitationSection'
 import PearlRsvp from './PearlRsvp'
 import PearlScratch from './PearlScratch'
+import { downloadPearlCalendar } from './pearlCalendar'
 import {
   PEARL_DEFAULTS, activeEvents, dateRange, evField, firstEvent, flag, formatClock, httpsOnly,
   initials, parseDate, showBismillah, toPearlFields, txt,
@@ -618,6 +619,16 @@ function Countdown({ data }: { data: PearlFields }) {
             </Fit>
           </span>
         ))}
+      </div>
+      <div data-rise="" className="absolute inset-x-0 flex justify-center" style={{ top: unit(640) }}>
+        <button
+          type="button"
+          onClick={() => downloadPearlCalendar(data)}
+          className={PILL}
+          style={{ width: unit(560), height: unit(118), fontSize: unit(36), letterSpacing: '0.12em', paddingLeft: '0.12em' }}
+        >
+          Add to calendar
+        </button>
       </div>
     </Art>
   )
