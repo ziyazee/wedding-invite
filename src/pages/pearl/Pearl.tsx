@@ -5,6 +5,7 @@ import type { RsvpTarget } from '../../invitations/rsvp'
 import { EditableText, InvitationLayoutProvider } from '../../invitations/components/EditableText'
 import { InvitationSection } from '../../invitations/components/InvitationSection'
 import PearlRsvp from './PearlRsvp'
+import PearlScratch from './PearlScratch'
 import {
   PEARL_DEFAULTS, activeEvents, dateRange, evField, firstEvent, flag, formatClock, httpsOnly,
   initials, parseDate, showBismillah, toPearlFields, txt,
@@ -553,6 +554,11 @@ function Wording({ data }: { data: PearlFields }) {
               <span key={index} data-rise="" className="block">{value}</span>
             ),
           )}
+        {dateRange(data) && (
+          <div data-rise="">
+            <PearlScratch label="Save the date" value={dateRange(data)} />
+          </div>
+        )}
       </div>
     </InvitationSection>
   )
