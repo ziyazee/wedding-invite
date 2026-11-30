@@ -21,16 +21,73 @@ async function previewAssets() {
   }
 }
 
-const PEARL_TEMPLATE = 19
+/** A template-specific card. Ornaments are baked into the artwork; text stays
+ * in the clear column `left..left+width`. Vertical positions are in card px. */
+type CardTheme = {
+  background: string
+  /** TTF/WOFF for the names; omitted themes use the bundled serif. */
+  nameFont?: string
+  nameSize: { max: number; min: number; scale: number }
+  left: number
+  width: number
+  backdrop: string
+  main: string
+  accent: string
+  kicker: { top: number; size: number; spacing: number }
+  first: { top: number; height: number }
+  joiner: { top: number; height: number; size: number }
+  second: { top: number; height: number }
+  date: { top: number; size: number }
+  celebrations: { top: number; size: number; small: number }
+  company: { top: number; alone: number; size: number }
+}
 
-async function pearlAssets() {
-  const [background, script] = await Promise.all([
-    readFile(join(process.cwd(), 'public/og-pearl.jpg')),
-    readFile(join(process.cwd(), 'public/templates/pearl/fonts/imperial-script.ttf')),
+const CARD_THEMES: Record<number, CardTheme> = {
+  // Embroidered Garden: wisteria above, roses at the lower corners.
+  6: {
+    background: 'public/og-embroidered-garden.jpg',
+    nameSize: { max: 92, min: 40, scale: 880 },
+    left: 370,
+    width: 460,
+    backdrop: '#f4f0e8',
+    main: '#5a6340',
+    accent: '#94687e',
+    kicker: { top: 128, size: 20, spacing: 5 },
+    first: { top: 156, height: 110 },
+    joiner: { top: 266, height: 46, size: 46 },
+    second: { top: 310, height: 110 },
+    date: { top: 438, size: 26 },
+    celebrations: { top: 478, size: 26, small: 22 },
+    company: { top: 516, alone: 486, size: 20 },
+  },
+  // Pearl: gold crown at the top, ginkgo leaves in two corners.
+  19: {
+    background: 'public/og-pearl.jpg',
+    nameFont: 'public/templates/pearl/fonts/imperial-script.ttf',
+    nameSize: { max: 118, min: 44, scale: 1000 },
+    left: 290,
+    width: 620,
+    backdrop: '#f3eadf',
+    main: '#765b3f',
+    accent: '#9a7b5c',
+    kicker: { top: 92, size: 24, spacing: 6 },
+    first: { top: 128, height: 130 },
+    joiner: { top: 252, height: 50, size: 52 },
+    second: { top: 298, height: 130 },
+    date: { top: 446, size: 30 },
+    celebrations: { top: 488, size: 30, small: 24 },
+    company: { top: 528, alone: 500, size: 24 },
+  },
+}
+
+async function themeAssets(theme: CardTheme) {
+  const [background, nameFont] = await Promise.all([
+    readFile(join(process.cwd(), theme.background)),
+    theme.nameFont ? readFile(join(process.cwd(), theme.nameFont)) : null,
   ])
   return {
     background: `data:image/jpeg;base64,${background.toString('base64')}`,
-    script: Uint8Array.from(script).buffer,
+    nameFont: nameFont ? Uint8Array.from(nameFont).buffer : null,
   }
 }
 
@@ -42,53 +99,46 @@ type CardText = {
   companyName: string
 }
 
-/** Ivory pearl card: gold crown and ginkgo leaves are baked into the artwork;
- * text stays in the clear centre (x 290..910, y 85..560). */
-function pearlCard(text: CardText, background: string) {
+function themedCard(theme: CardTheme, text: CardText, background: string) {
   const el = React.createElement
-  const brown = '#765b3f'
-  const tan = '#9a7b5c'
+  const { left, width, main, accent } = theme
   const celebrationText = text.celebrationNames.length > 1 ? text.celebrationNames.join(' · ') : ''
-  const nameSize = Math.max(44, Math.min(118, 1000 / Math.max(text.firstName.length, text.secondName.length, 4)))
-  const name = (value: string, top: number) => el('div', { style: {
-    position: 'absolute', top, left: 290, width: 620, height: 130,
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    fontFamily: 'Pearl Script', fontSize: nameSize, lineHeight: 1, color: brown,
-  } }, value)
+  const longest = Math.max(text.firstName.length, text.secondName.length, 4)
+  const nameSize = Math.max(theme.nameSize.min, Math.min(theme.nameSize.max, theme.nameSize.scale / longest))
+  const row = (top: number, style: React.CSSProperties, content: string) => el('div', { style: {
+    position: 'absolute', top, left, width,
+    display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
+    ...style,
+  } }, content)
+  const name = (value: string, { top, height }: { top: number; height: number }) => row(top, {
+    height, fontFamily: theme.nameFont ? 'Card Names' : 'Invitation Serif',
+    fontSize: nameSize, lineHeight: 1, color: main,
+  }, value)
 
   return el('div', { style: {
     display: 'flex', width: '1200px', height: '630px', position: 'relative',
-    backgroundColor: '#f3eadf', fontFamily: 'Invitation Serif',
+    backgroundColor: theme.backdrop, fontFamily: 'Invitation Serif',
   } },
     el('img', { src: background, width: 1200, height: 630, style: { position: 'absolute', top: 0, left: 0 } }),
-    el('div', { style: {
-      position: 'absolute', top: 92, left: 290, width: 620,
-      display: 'flex', justifyContent: 'center',
-      fontSize: 24, letterSpacing: '6px', color: tan,
-    } }, 'WE ARE GETTING MARRIED'),
-    name(text.firstName, 128),
-    el('div', { style: {
-      position: 'absolute', top: 252, left: 290, width: 620, height: 50,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      fontSize: 52, fontStyle: 'italic', fontWeight: 300, color: tan,
-    } }, '&'),
-    name(text.secondName, 298),
-    text.weddingDate ? el('div', { style: {
-      position: 'absolute', top: 446, left: 290, width: 620,
-      display: 'flex', justifyContent: 'center', fontFamily: 'Preview Date',
-      fontSize: 30, letterSpacing: '3px', color: brown,
-    } }, text.weddingDate) : null,
-    celebrationText ? el('div', { style: {
-      position: 'absolute', top: 488, left: 290, width: 620,
-      display: 'flex', justifyContent: 'center', textAlign: 'center',
-      fontSize: celebrationText.length > 60 ? 24 : 30, lineHeight: 1.15, color: brown,
-    } }, celebrationText) : null,
-    text.companyName ? el('div', { style: {
-      position: 'absolute', top: celebrationText ? 528 : 500, left: 290, width: 620,
-      display: 'flex', justifyContent: 'center', textAlign: 'center',
-      fontSize: text.companyName.length > 35 ? 20 : 24, fontStyle: 'italic', fontWeight: 300,
-      letterSpacing: '1px', color: tan,
-    } }, `Invitation by ${text.companyName}`) : null,
+    row(theme.kicker.top, {
+      fontSize: theme.kicker.size, letterSpacing: `${theme.kicker.spacing}px`, color: accent,
+    }, 'WE ARE GETTING MARRIED'),
+    name(text.firstName, theme.first),
+    row(theme.joiner.top, {
+      height: theme.joiner.height, fontSize: theme.joiner.size, fontStyle: 'italic', fontWeight: 300, color: accent,
+    }, '&'),
+    name(text.secondName, theme.second),
+    text.weddingDate ? row(theme.date.top, {
+      fontFamily: 'Preview Date', fontSize: theme.date.size, letterSpacing: '3px', color: main,
+    }, text.weddingDate) : null,
+    celebrationText ? row(theme.celebrations.top, {
+      fontSize: celebrationText.length > 60 ? theme.celebrations.small : theme.celebrations.size,
+      lineHeight: 1.15, color: main,
+    }, celebrationText) : null,
+    text.companyName ? row(celebrationText ? theme.company.top : theme.company.alone, {
+      fontSize: text.companyName.length > 35 ? theme.company.size - 4 : theme.company.size,
+      fontStyle: 'italic', fontWeight: 300, letterSpacing: '1px', color: accent,
+    }, `Invitation by ${text.companyName}`) : null,
   )
 }
 
@@ -159,14 +209,17 @@ async function renderPreview(req: Request) {
     { name: 'Preview Date', data: assets.dateFont, weight: 400 as const, style: 'normal' as const },
   ]
 
-  if (template === PEARL_TEMPLATE) {
-    const pearl = await pearlAssets()
+  const theme = CARD_THEMES[template]
+  if (theme) {
+    const themed = await themeAssets(theme)
     return new ImageResponse(
-      pearlCard({ firstName, secondName, weddingDate, celebrationNames, companyName }, pearl.background),
+      themedCard(theme, { firstName, secondName, weddingDate, celebrationNames, companyName }, themed.background),
       {
         width: 1200,
         height: 630,
-        fonts: [...baseFonts, { name: 'Pearl Script', data: pearl.script, weight: 400, style: 'normal' }],
+        fonts: themed.nameFont
+          ? [...baseFonts, { name: 'Card Names', data: themed.nameFont, weight: 400 as const, style: 'normal' as const }]
+          : baseFonts,
         headers,
       },
     )
