@@ -155,3 +155,115 @@ Migration checklist per template:
 - Own font loading (bypass SiteFonts)
 - Native `InvitationRsvp` component
 - Visual parity verification before deploying
+
+## Template 19 — Pearl (live; not visually verified)
+
+Native React, ported from an externally authored design. Files:
+`src/pages/pearl/{Pearl.tsx, PearlRsvp.tsx, Pearl.css, pearlFields.ts, pearlFit.ts, usePearlMotion.ts}`,
+assets, opening film and self-hosted fonts in `public/templates/pearl/`, catalog
+row in `supabase/migrations/202611300001_add_pearl_template.sql`.
+
+**No design reuse — hard rule.** Pearl must not borrow visual components from
+other templates. Every piece of its design is its own, including the reply form
+(`PearlRsvp.tsx`). Only non-visual infrastructure is shared: `EditableText` /
+`InvitationLayoutProvider` / `InvitationSection` (the text-override and geometry
+contract) and `saveOrderRsvp` (transport). Do not swap any of Pearl's design in
+for a shared equivalent.
+
+**Released to production.** `202611300001_add_pearl_template.sql` seeded Pearl
+with `is_active = false` so it appeared only on `/testing567`;
+`202611300003_activate_pearl_template.sql` then sets `is_active = true`, so
+`loadTemplateCatalog(true)` now returns it and Pearl appears on the client
+dashboard and the public landing as well. `is_active` is the only visibility
+gate in this repo — there is no separate allowlist.
+
+Keep those two migrations in filename order: 202611300001 forces
+`is_active = false` in its `ON CONFLICT` clause, so replaying it after the
+activation would hide Pearl again.
+
+`TEMPLATE_DISPLAY_ORDER` places Pearl at 14, last among the ordered templates —
+change that number to move it up the grid. The named `/pearl` route renders the
+authored sample content when no `details` prop is supplied.
+
+**Fixed-canvas layout.** Unlike the flow-based templates, Pearl positions text
+absolutely on a 1080-unit canvas. `unit(n)` in `pearlFit.ts` resolves to
+`n/45 * var(--fit)` where `.cd-fit` defines `--fit: calc(100cqw / 24)`, so a
+design coordinate is exactly `n/1080` of the column width. The cover layer
+instead measures against `--iw`/`--ih` with a 1.0125 correction factor.
+
+**Centering vs. saved offsets.** The source design centred text with
+`translate: -50% 0`, which `EditableText` also uses for saved positions. The port
+moves centring onto a wrapper span so `EditableText` keeps sole ownership of
+`translate`; the template's `transform` stays free for the `[data-rise]` reveal.
+Keep this split when editing — collapsing it back breaks dashboard positioning.
+
+**Text IDs** are `t19.{section}.{field}`. In the invitation-wording block the id
+travels inside each row tuple rather than a parallel array, because hidden rows
+are filtered before render and would otherwise renumber every id.
+
+**Fitting.** `useMonogramFit` alpha-scans each initial on a canvas and scales it
+down until it clears the artwork's painted frame, using the per-row bounds in
+`INK_BOUNDS`; it falls back to the authored placement in `INK_ANCHORS` until the
+script font has loaded. `useFitSize` measures real font metrics; `shrinkToFit`
+and `sampleFit` are the pre-load estimates.
+
+**Reply form — `PearlRsvp.tsx`, Pearl's own markup, the standard field set.**
+Styling and markup are Pearl's alone, but the fields match Bloom, Raabta and
+Tajmahal: "Your name" (80), "Will you attend?" (Joyfully accepts / Regretfully
+declines), "Number in your party" (1–20, shown only once attendance is
+accepted), "A message for the couple" (500). Text ids are `t19.reply.*`; the
+section is `data-invite-section="reply"` with `id="rsvp"`.
+
+The source design also asked for a reply per ceremony and an "Email or phone"
+contact, and carried a `website` honeypot. All three were dropped deliberately
+so every template's replies stay uniform and `message` holds nothing but the
+guest's message. Do not reintroduce them without columns to store them in.
+
+The form is **collapsed by default**, and the Respond section's "RSVP now"
+button is its single entry point — do not add a second one. That button calls
+`openReply` in `Pearl.tsx` rather than following its `#rsvp` href: it sets
+`replyOpen`, then scrolls on the next animation frame so the scroll targets the
+expanded section rather than the collapsed one, and focus moves to the name
+field.
+
+While collapsed the section renders no content and `pl-reply-collapsed` zeroes
+its padding and min-height, so nothing is drawn — but the element stays mounted
+so `#rsvp` remains a valid scroll target. Do not unmount it; the scroll would
+then race React's commit.
+
+**What is actually stored.** Replies land in `public.order_rsvps` via
+`saveOrderRsvp` → `submit_order_rsvp` (or `submit_invitation_rsvp` for couple
+invitations). That table holds one row per guest: `full_name`, `attendance`,
+`guest_count`, `additional_guests`, `message`. Every field maps 1:1 — no value
+is inferred, aggregated, or smuggled into `message`.
+
+**Count-only replies.** Pearl sends `additional_guests` empty, as does every
+other template: none of them ask for individual guest names. Both RPCs gated
+that on `form_data->>'template' = '6'`, so every other template rejected a
+party larger than one with "Please enter valid guest details."
+`202611300002_pearl_count_only_rsvp.sql` replaced the hard-coded check in both
+functions with `public.rsvp_count_only_template()`, and
+`202611300004_count_only_all_templates.sql` widens that set to every template
+whose form asks for a count (6, 7, 9–17, 19). **Register new count-only
+templates in that function, not in the RPC bodies.** The `order_rsvps` CHECK
+constraint already permitted count-only replies with no upper bound on
+`guest_count`, so the 1–20 range needs no constraint change.
+
+**Opening film.** The envelope clip is `opening-av1.webm` (AV1) with an
+`opening.mp4` fallback and `opening.webp` as poster, played over the cover on
+tap. The invitation dissolves in on `ended`; `onTimeUpdate` lifts the hero text
+one second before the end. Reduced-motion viewers and failed playback skip
+straight in. Before playback the cover shows the static `opening.webp` via
+`pl-mirror-frame`.
+
+**Deliberate divergences.** The countdown uses the order's `offset` rather than
+the source's hard-coded Europe/London. Self-hosted fonts moved from `/fonts/` to
+this template's own folder, and the `?v=148` asset cache-buster was dropped.
+
+**Verification status.** `tsc -b` and `vite build` both pass clean (checked
+2026-11-30); Pearl emits its own lazy chunk, ~34 kB JS + ~10 kB CSS. Not yet
+compared visually against the source in a browser — the monogram canvas fitter,
+the mirrored artwork strips, the opening-clip timing and the reveal timings are
+the likeliest places to drift. Background music
+(`public/templates/pearl/music.m4a`) is present but unwired; this repo supplies
+audio per order via `details.music`.

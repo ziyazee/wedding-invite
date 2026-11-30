@@ -1,0 +1,502 @@
+/* Pearl — ported from the authored design. Every rule is scoped under `.pearl`
+ * so the template's utilities cannot leak into the rest of the site.
+ * Fonts are served from this template's own asset folder. */
+
+@font-face {
+  font-family: 'Glacial Indifference';
+  src: url(/templates/pearl/fonts/glacial-indifference.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Imperial Script';
+  src: url(/templates/pearl/fonts/imperial-script.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Parisienne';
+  src: url(/templates/pearl/fonts/parisienne.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Pinyon Script';
+  src: url(/templates/pearl/fonts/pinyon-script.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url(/templates/pearl/fonts/cormorant-garamond.woff2) format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url(/templates/pearl/fonts/cormorant-garamond-italic.woff2) format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url(/templates/pearl/fonts/libre-baskerville.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url(/templates/pearl/fonts/libre-baskerville-italic.woff2) format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  src: url(/templates/pearl/fonts/noto-naskh-arabic.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* ---- Scaling model -------------------------------------------------------
+ * The design is authored on a 1080-unit wide canvas. `--fit` is one 24th of the
+ * container width, so a design coordinate n maps to n/45 * --fit, i.e. exactly
+ * n/1080 of the container. Every length in the template derives from this. */
+.pearl .cd-column {
+  --spacing: 0.28rem;
+  container-type: inline-size;
+}
+.pearl .cd-fit {
+  --fit: calc(100cqw / 24);
+  font-size: var(--fit);
+  --spacing: calc(0.28 * var(--fit));
+}
+
+.pearl {
+  font-variant-numeric: lining-nums;
+  --cd-screen: 100svh;
+  --pl-paper: #ede3da;
+  --pl-script-face: 'Imperial Script', 'Pinyon Script', cursive;
+  --pl-mono-face: 'Parisienne', var(--pl-script-face);
+  --pl-oval-face: 'Cormorant Garamond', Georgia, serif;
+  --pl-detail-face: 'Cormorant Garamond', Georgia, serif;
+  --pl-caps2-face: 'Cormorant Garamond', Georgia, serif;
+  --pl-figure-face: 'Cormorant Garamond', Georgia, serif;
+  --pl-arabic-face: 'Noto Naskh Arabic', serif;
+  --pl-body-face: 'Cormorant Garamond', Georgia, serif;
+  --pl-delighted: #726451;
+}
+
+.pearl .cd-clip-frame,
+.pearl .cd-clip-over,
+.pearl .pl-frame,
+.pearl .pl-mirror {
+  --iw: 100cqw;
+  --ih: calc(100cqw * 1280 / 720);
+}
+
+/* ---- Type faces ---------------------------------------------------------- */
+.pearl .pl-sans { font-family: 'Glacial Indifference', 'Cormorant Garamond', sans-serif; }
+.pearl .pl-base { font-family: 'Libre Baskerville', Georgia, serif; }
+.pearl .pl-script {
+  font-family: var(--pl-script-face);
+  font-weight: 400;
+  word-spacing: 0.25em;
+}
+.pearl .pl-mono {
+  font-family: var(--pl-mono-face);
+  font-weight: 400;
+  padding-inline: 0.6em;
+}
+.pearl .pl-oval { font-family: var(--pl-oval-face); font-weight: 400; }
+.pearl .pl-d { font-family: var(--pl-detail-face); font-weight: 700; text-transform: uppercase; }
+.pearl .pl-e { font-family: var(--pl-caps2-face); text-transform: uppercase; }
+.pearl .pl-n { font-family: var(--pl-figure-face); font-weight: 500; }
+.pearl .pl-a { font-family: var(--pl-arabic-face); font-weight: 700; }
+.pearl .pl-g { font-family: var(--pl-body-face); }
+
+/* ---- Artwork layers ------------------------------------------------------ */
+.pearl .pl-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pearl .pl-page {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - var(--ih) / 2);
+  height: var(--ih);
+  background: var(--pl-art) center / 100% 100% no-repeat;
+}
+.pearl .pl-mirror {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pearl .pl-mirror-frame {
+  background-image: var(--pl-art);
+  background-position: center;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+/* Mirrored strips fill the area above and below the artwork on tall viewports. */
+.pearl .pl-mirror::before,
+.pearl .pl-mirror::after,
+.pearl .pl-mirror-frame::before,
+.pearl .pl-mirror-frame::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: max(0px, 50% - var(--ih) / 2);
+  transform: scaleY(-1);
+  background: var(--pl-art) center top / 100% auto no-repeat;
+}
+.pearl .pl-mirror::before,
+.pearl .pl-mirror-frame::before { top: 0; }
+.pearl .pl-mirror::after,
+.pearl .pl-mirror-frame::after {
+  bottom: 0;
+  background-position: center bottom;
+}
+.pearl .pl-mirror-end {
+  opacity: 0;
+  transition: opacity 1.4s ease 1.6s;
+}
+.pearl .pl-mirror-end.pl-on { opacity: 1; }
+.pearl .pl-tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background: url(/templates/pearl/event-tile.webp) top / 100% auto repeat-y;
+}
+.pearl .pl-frame { container-type: size; }
+
+/* ---- Colour and finish --------------------------------------------------- */
+.pearl .pl-paper-bg { background-color: var(--pl-paper); }
+.pearl .pl-balance { text-wrap: balance; }
+.pearl .pl-gilt {
+  -webkit-text-stroke: calc(0.012 * var(--fit)) currentColor;
+  text-shadow: calc(0.04 * var(--fit)) calc(0.05 * var(--fit)) 0 #e3c48a;
+}
+.pearl .pl-detail { background-color: #f9f4ef; color: #726451; }
+.pearl .pl-cover { color: #8a7e72; }
+.pearl .pl-initial { color: #0000007a; }
+.pearl .pl-intro { color: #473c36; }
+.pearl .pl-hint { color: #453933; }
+.pearl .pl-cover-amp { color: #c4a082; }
+.pearl .pl-soft { color: #a79b8e; }
+.pearl .pl-guest-body { color: #7d664a; font-weight: 400; }
+.pearl .pl-name,
+.pearl .pl-name-amp,
+.pearl .pl-name-2 { opacity: 0.71; }
+.pearl .pl-name { color: #554338; }
+.pearl .pl-name-amp { color: #8a8076; }
+.pearl .pl-name-2 { color: #4a382e; }
+.pearl .pl-date { color: #8a7e72; }
+.pearl .pl-count { color: #7d6946; z-index: 1; }
+.pearl .pl-special { color: #7d664a; }
+.pearl .pl-brown { color: #765b3f; }
+.pearl .pl-tan { color: #866e54; }
+.pearl .pl-tagline { color: #554338; }
+.pearl .pl-title { color: #897564; }
+.pearl .pl-guest { color: #7d664a; }
+.pearl .pl-respond { color: #765b3f; }
+.pearl .pl-kindly { color: #78624f; }
+.pearl .pl-respond-word { color: #79614e; }
+.pearl .pl-delighted { color: var(--pl-delighted); }
+.pearl .pl-ivory { color: #ede7df; }
+.pearl .pl-close-initial { color: #ede7dfe0; }
+.pearl .pl-mist { color: #e1e5e4; }
+.pearl .pl-close-amp { font-size: 0.8em; word-spacing: 0; }
+.pearl .pl-day > * {
+  letter-spacing: 0.1em;
+  padding-left: 0.1em;
+}
+.pearl .pl-cover-words {
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: #6f5d4c;
+  text-shadow: 0 0 6px rgb(250 244 238 / 0.9);
+}
+.pearl .pl-spill {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 236 214 / calc(0.6 * var(--cd-glow, 1))),
+    rgb(240 206 170 / calc(0.22 * var(--cd-glow, 1))) 55%,
+    transparent
+  );
+}
+
+/* ---- Buttons ------------------------------------------------------------- */
+.pearl .pl-pill {
+  background: url(/templates/pearl/pill.webp) center / 100% 100% no-repeat;
+  color: #805c2c;
+  border-radius: 9999px;
+}
+.pearl .pl-pill > span:first-child {
+  background: linear-gradient(180deg, #876231, #7a5626);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pearl .pl-pill:focus-visible,
+.pearl .pl-cal summary:focus-visible .pl-pill,
+.pearl .pl-rsvp:focus-visible {
+  outline: 2px solid #5f4a33;
+  outline-offset: 3px;
+}
+.pearl .pl-under {
+  position: absolute;
+  z-index: -2;
+  background: #785742;
+  border-radius: 9999px;
+}
+.pearl .pl-rsvp {
+  color: #f6f0e9;
+  border-radius: 9999px;
+}
+
+/* ---- Add-to-calendar disclosure ------------------------------------------ */
+.pearl .cd-cal > summary { list-style: none; cursor: pointer; }
+.pearl .cd-cal > summary::-webkit-details-marker { display: none; }
+.pearl .cd-cal-choices a {
+  text-underline-offset: 0.25em;
+  padding-block: 0.5em;
+  text-decoration: underline;
+}
+.pearl .cd-cal-float > .cd-cal-choices {
+  white-space: nowrap;
+  flex-wrap: nowrap;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50%;
+}
+.pearl .pl-cal > .cd-cal-choices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0.25em 1.1em;
+  color: #6b5a45;
+  background: #f6eee6;
+  border-radius: 0.6em;
+  box-shadow: 0 0.2em 0.8em #503c2833;
+}
+
+/* ---- Reveal on scroll ----------------------------------------------------
+ * Matches the authored timings. Elements settle once `cd-in` is applied. */
+.pearl[data-armed] { --cd-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.pearl[data-armed] [data-rise] {
+  transition:
+    opacity 0.6s var(--cd-ease) var(--d, 0s),
+    transform 0.6s var(--cd-ease) var(--d, 0s);
+}
+.pearl[data-armed] [data-rise]:not(.cd-in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.pearl[data-armed] [data-rise='down']:not(.cd-in) { transform: translateY(-16px); }
+.pearl[data-armed] [data-draw] {
+  transition: opacity 0.7s var(--cd-ease) calc(var(--d, 0s) + 0.2s);
+}
+.pearl[data-armed] [data-draw]:not(.cd-in) { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pearl[data-armed] [data-rise],
+  .pearl[data-armed] [data-draw] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* The cover's scroll hint sits above the artwork on the tap-to-open frame. */
+.pearl .cd-clip-over > * {
+  transition: opacity var(--cd-over-fade, 0.4s) ease var(--cd-over-at, 0s);
+}
+
+/* ---- Opening clip -------------------------------------------------------
+ * The envelope film is letterboxed to the artwork's 720x1280 ratio, matching
+ * the authored framing rather than cropping to the viewport. */
+.pearl .cd-clip {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.pearl .pl-hero > video.cd-clip,
+.pearl .pl-frame > video.cd-clip {
+  top: calc(50% - var(--ih) / 2);
+  bottom: auto;
+  height: var(--ih);
+}
+/* The authored design holds the final frame still instead of drifting. */
+.pearl .cd-clip.cd-clip-drift { transform: translateZ(0) scale(1); }
+
+/* ---- Mute control -------------------------------------------------------
+ * Pearl's own, ported from the authored design. Appears only once the track is
+ * actually playing, so it never offers a control that cannot act. */
+.pearl .pl-mute {
+  position: fixed;
+  z-index: 40;
+  right: calc(0.75rem + env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  color: #2f2a24;
+  background: none;
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  animation: pl-mute-in 0.6s ease-out;
+}
+.pearl .pl-mute svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 3px #0003);
+}
+.pearl .pl-mute circle { fill: #faf7f1bf; stroke: #2f2a2429; }
+.pearl .pl-mute path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pearl .pl-mute:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px #2f2a24;
+}
+@keyframes pl-mute-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pearl .pl-mute { animation: none; }
+}
+
+/* ---- Reply form ---------------------------------------------------------
+ * Pearl's own styling. Shares no markup or classes with the other templates'
+ * RSVP; only the submit transport is shared. */
+.pearl .pl-reply {
+  background-color: #f6eee6;
+  color: #6b5a45;
+  padding-block: calc(2.2 * var(--fit));
+  padding-inline: calc(1.4 * var(--fit));
+}
+.pearl .pl-reply-inner {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(19 * var(--fit));
+}
+.pearl .pl-reply-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(1.4 * var(--fit));
+}
+.pearl .pl-reply-label,
+.pearl .pl-reply-legend {
+  font-family: var(--pl-caps2-face);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: calc(0.62 * var(--fit));
+  font-weight: 600;
+  color: #7d664a;
+}
+.pearl .pl-reply-label { margin-top: calc(0.9 * var(--fit)); }
+.pearl .pl-reply-input {
+  font-family: var(--pl-body-face);
+  font-size: calc(0.86 * var(--fit));
+  color: #55483a;
+  margin-top: calc(0.3 * var(--fit));
+  width: 100%;
+  border: 1px solid #b9a894;
+  border-radius: 0.25em;
+  background: #fbf8f2;
+  padding: calc(0.4 * var(--fit)) calc(0.55 * var(--fit));
+}
+.pearl .pl-reply-input:focus-visible {
+  outline: 2px solid #5f4a33;
+  outline-offset: 2px;
+}
+.pearl .pl-reply-number { width: calc(5 * var(--fit)); }
+.pearl .pl-reply-event {
+  border: 1px solid #c3ae95;
+  border-radius: 0.3em;
+  margin-top: calc(1 * var(--fit));
+  padding: 0 calc(0.8 * var(--fit)) calc(0.8 * var(--fit));
+}
+.pearl .pl-reply-legend { padding-inline: calc(0.4 * var(--fit)); }
+.pearl .pl-reply-choices {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.35 * var(--fit));
+  margin-top: calc(0.5 * var(--fit));
+}
+.pearl .pl-reply-choice {
+  display: flex;
+  align-items: center;
+  gap: calc(0.5 * var(--fit));
+  font-family: var(--pl-body-face);
+  font-size: calc(0.84 * var(--fit));
+  cursor: pointer;
+}
+.pearl .pl-reply-choice input { accent-color: #785742; }
+.pearl .pl-reply-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: calc(1.5 * var(--fit)) auto 0;
+  width: calc(12 * var(--fit));
+  height: calc(2.8 * var(--fit));
+  font-family: var(--pl-detail-face);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: calc(0.78 * var(--fit));
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  border: 0;
+  cursor: pointer;
+}
+.pearl .pl-reply-send[disabled] { opacity: 0.55; cursor: default; }
+/* Collapsed: no height and nothing drawn, but still present in the document so
+   the Respond button has a scroll target. */
+.pearl .pl-reply-collapsed {
+  padding-block: 0;
+  min-height: 0;
+}
+.pearl .pl-reply-note,
+.pearl .pl-reply-done {
+  font-family: var(--pl-body-face);
+  font-size: calc(0.76 * var(--fit));
+  text-align: center;
+  margin-top: calc(0.9 * var(--fit));
+}
