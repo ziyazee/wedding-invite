@@ -28,6 +28,11 @@ export function textTranslation(element: HTMLElement, section: HTMLElement, x = 
 
 // Also supports same-origin nested iframe templates. Dispose documents as frames
 // navigate or disappear so changing designs does not leave listeners behind.
+// A frame that navigated cross-origin throws on any access to its old window.
+function safely(dispose: () => void) {
+  try { dispose() } catch { /* The navigated document already dropped its listeners. */ }
+}
+
 export function watchTextDocuments(root: HTMLElement, setup: (root: HTMLElement) => () => void) {
   const documents = new Map<HTMLElement, () => void>()
   const frames = new Map<HTMLIFrameElement, () => void>()
@@ -54,16 +59,22 @@ export function watchTextDocuments(root: HTMLElement, setup: (root: HTMLElement)
           frame.addEventListener('load', schedule)
           frames.set(frame, () => frame.removeEventListener('load', schedule))
         }
-        try { if (frame.contentDocument?.body) visit(frame.contentDocument.body) } catch { /* External embeds are not editable. */ }
+        try {
+          const doc = frame.contentDocument
+          // A frame still loading an external src briefly holds a same-origin
+          // about:blank; its window turns cross-origin once the embed loads.
+          const placeholder = doc?.URL === 'about:blank' && !!frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank'
+          if (doc?.body && !placeholder) visit(doc.body)
+        } catch { /* External embeds are not editable. */ }
       })
     }
     visit(root)
-    documents.forEach((dispose, node) => { if (!seenRoots.has(node)) { dispose(); documents.delete(node) } })
-    frames.forEach((dispose, frame) => { if (!seenFrames.has(frame)) { dispose(); frames.delete(frame) } })
+    documents.forEach((dispose, node) => { if (!seenRoots.has(node)) { safely(dispose); documents.delete(node) } })
+    frames.forEach((dispose, frame) => { if (!seenFrames.has(frame)) { safely(dispose); frames.delete(frame) } })
   }
   function schedule() { if (!queued && !stopped) { queued = true; queueMicrotask(scan) } }
   scan()
-  return () => { stopped = true; documents.forEach(dispose => dispose()); frames.forEach(dispose => dispose()) }
+  return () => { stopped = true; documents.forEach(safely); frames.forEach(safely) }
 }
 
 // Guest-side work: a small stylesheet, applied only when an order has overrides.
