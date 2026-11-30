@@ -89,6 +89,7 @@
 .eg-native .eg-event .eg-eyebrow{font-size:calc(10px + 2px * var(--eg-fit));letter-spacing:.18em}
 .eg-native .eg-event-date{display:flex;flex-direction:column;align-items:center;gap:.12em;color:#7c9658;font-weight:700;letter-spacing:.42em;padding-left:.42em;font-size:calc(11px + 3px * var(--eg-fit));line-height:1.15}
 .eg-native .eg-event [data-card-text]{white-space:pre-line;text-wrap:wrap}
+.eg-native .eg-event p.eg-event-note{font-style:italic;font-size:calc(12px + 4px * var(--eg-fit));color:#7c9658;text-align:center}
 .eg-native .eg-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:24px}
 .eg-native .eg-links a,.eg-native .eg-links button{font-size:calc(13px + 3px * var(--eg-fit));line-height:1.2;min-height:32px;padding:6px 0;border-bottom:1px solid currentColor;background:none;max-width:100%;white-space:normal}
 .eg-native .eg-links [hidden]{display:none!important}

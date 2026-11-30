@@ -111,6 +111,7 @@ interface Celebration {
   date: string     // YYYY-MM-DD
   time: string     // HH:MM or '' — an estimate when timeText is set; drives countdown, calendar, ordering
   timeText?: string // ≤40 chars, e.g. "After Maghrib prayers"; shown instead of time via eventTime()
+  note?: string     // ≤90 chars, one card line, e.g. "Lunch will follow the Nikah" (wedding: details.weddingNote)
   venue: string
   address: string
   map: string      // Google Maps URL

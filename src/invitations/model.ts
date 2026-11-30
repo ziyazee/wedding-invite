@@ -27,8 +27,10 @@ export const designs = [
 export interface WeddingMoment { id: string; time: string; title: string; description: string; location: string }
 /** `time` stays a clock value (an estimate when the invitation only words it)
  * for countdowns, calendars and ordering; `timeText` is what guests see. */
-export interface Celebration { id?: string; title: string; date: string; time?: string; timeText?: string; venue: string; address: string; map: string; schedule?: WeddingMoment[] }
+export interface Celebration { id?: string; title: string; date: string; time?: string; timeText?: string; note?: string; venue: string; address: string; map: string; schedule?: WeddingMoment[] }
 export const TIME_TEXT_LIMIT = 40
+/** One short card line of event-specific detail, e.g. "Dinner will follow". */
+export const EVENT_NOTE_LIMIT = 90
 export function nameTextLimit(template: number, field: string): number | undefined {
   return [2,3,5,6,7].includes(template) && (field==='groom'||field==='bride') ? 40 : undefined
 }
@@ -40,7 +42,7 @@ export interface InvitationData {
   textOverrides?: TextLayout;
   showCoupleIllustrations?: boolean;
   brideFirst?: boolean;
-  template: number; groom: string; bride: string; date: string; time: string; timeText?: string; offset: string;
+  template: number; groom: string; bride: string; date: string; time: string; timeText?: string; weddingNote?: string; offset: string;
   venue: string; address: string; map: string; message: string; groomFamily: string; brideFamily: string;
   dressCode: string; giftNote: string; music: string; gallery: string; events: Celebration[];
   musicStart?: number; musicEnd?: number;
@@ -156,6 +158,7 @@ export function validateDetails(value: unknown, allowRetired = false): Invitatio
     return s
   }
   const timeText = (v: unknown) => v === undefined || v === null ? '' : text(v, 'time description', TIME_TEXT_LIMIT)
+  const eventNote = (v: unknown) => v === undefined || v === null ? '' : text(v, 'celebration note', EVENT_NOTE_LIMIT)
   if (typeof d.offset !== 'string' || !/^[+-](0\d|1[0-4]):(00|15|30|45)$/.test(d.offset)) throw new Error('Choose a valid time zone offset.')
   if (!Array.isArray(d.events) || d.events.length < 1 || d.events.length > 10) throw new Error('Add between one and ten celebrations.')
   if (d.layoutVersion !== undefined && d.layoutVersion !== 1 && d.layoutVersion !== 2) throw new Error('Choose a valid invitation layout.')
@@ -174,13 +177,13 @@ export function validateDetails(value: unknown, allowRetired = false): Invitatio
     textOverrides: readTextLayout(d.textOverrides),
     showCoupleIllustrations:d.showCoupleIllustrations !== false,
     brideFirst:d.brideFirst === true,
-    template:d.template, groom:displayName(text(d.groom,'groom name',nameTextLimit(d.template,'groom') ?? 80,true)), bride:displayName(text(d.bride,'bride name',nameTextLimit(d.template,'bride') ?? 80,true)), date:date(d.date), time:time(d.time), ...(timeText(d.timeText) ? { timeText: timeText(d.timeText) } : {}), offset:d.offset,
+    template:d.template, groom:displayName(text(d.groom,'groom name',nameTextLimit(d.template,'groom') ?? 80,true)), bride:displayName(text(d.bride,'bride name',nameTextLimit(d.template,'bride') ?? 80,true)), date:date(d.date), time:time(d.time), ...(timeText(d.timeText) ? { timeText: timeText(d.timeText) } : {}), ...(eventNote(d.weddingNote) ? { weddingNote: eventNote(d.weddingNote) } : {}), offset:d.offset,
     venue:text(d.venue,'venue',cardTextLimit(d.template,'venue') ?? 160,true),address:text(d.address,'address',cardTextLimit(d.template,'address') ?? 300,true),map:url(d.map,'map link'),
     message:text(d.message,'welcome message',2000),groomFamily:text(d.groomFamily,'groom family',200),brideFamily:text(d.brideFamily,'bride family',200),
     dressCode:text(d.dressCode,'dress code',600),giftNote:text(d.giftNote,'gift note',600),music:isCatalogMusic(d.music) ? catalogMusicPath(d.music) : url(d.music,'music link'),gallery:url(d.gallery,'gallery link'),
     ...(d.musicStart !== undefined ? { musicStart: d.musicStart } : {}),
     ...(d.musicEnd !== undefined ? { musicEnd: d.musicEnd } : {}),
-    events:d.events.map(e=>({...(typeof e.id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(e.id)?{id:e.id}:{}),...(e.schedule !== undefined ? { schedule: schedule(e.schedule) } : {}),title:text(e.title,'celebration name',cardTextLimit(d.template,'title') ?? 100,true),date:date(e.date),time:time(e.time),...(timeText(e.timeText) ? { timeText: timeText(e.timeText) } : {}),venue:text(e.venue,'celebration venue',cardTextLimit(d.template,'venue') ?? 160,true),address:text(e.address,'celebration address',cardTextLimit(d.template,'address') ?? 300,true),map:url(e.map,'map link')})),
+    events:d.events.map(e=>({...(typeof e.id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(e.id)?{id:e.id}:{}),...(e.schedule !== undefined ? { schedule: schedule(e.schedule) } : {}),title:text(e.title,'celebration name',cardTextLimit(d.template,'title') ?? 100,true),date:date(e.date),time:time(e.time),...(timeText(e.timeText) ? { timeText: timeText(e.timeText) } : {}),...(eventNote(e.note) ? { note: eventNote(e.note) } : {}),venue:text(e.venue,'celebration venue',cardTextLimit(d.template,'venue') ?? 160,true),address:text(e.address,'celebration address',cardTextLimit(d.template,'address') ?? 300,true),map:url(e.map,'map link')})),
     ...(typeof d.companyLogo === 'string' && d.companyLogo ? { companyLogo: d.companyLogo } : {}),
     ...(typeof d.companyName === 'string' && d.companyName ? { companyName: d.companyName } : {}),
     ...(typeof d.companyPhone === 'string' && d.companyPhone ? { companyPhone: d.companyPhone } : {}),

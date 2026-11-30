@@ -94,9 +94,10 @@ function StoryCard({ event, eventKey, details: d }: { event: Celebration; eventK
       <Copy as="h2" field={`${prefix}.title`}>{wrapCardText(event.title, 18)}</Copy>
       <div className="eg-event-date" aria-label={formatDate(event.date)}><Copy field={`${prefix}.day`}>{part('day')}</Copy><Copy field={`${prefix}.month`}>{part('month').toUpperCase()}</Copy><Copy field={`${prefix}.year`}>{part('year')}</Copy></div>
       <Copy as="p" field={`${prefix}.time`}>{wrapCardText(eventTime(event), 24)}</Copy>
+      {event.note?.trim() && <Copy as="p" field={`${prefix}.note`} className="eg-event-note">{wrapCardText(event.note.trim(), 30)}</Copy>}
       <Copy as="h3" field={`${prefix}.venue`}>{wrapCardText(event.venue, 24)}</Copy>
       <Copy as="p" field={`${prefix}.address`}>{wrapCardText(event.address, 32)}</Copy>
-      <div className="eg-links">{event.map.trim() && <Copy as="a" field={`${prefix}.directions`} href={mapURL(event.venue, event.address, event.map)} target="_blank" rel="noreferrer">Directions →</Copy>}<Copy as="button" type="button" field={`${prefix}.calendar`} onClick={() => downloadCalendar(event, d.offset, d.brideFirst ? `${d.bride} & ${d.groom}` : `${d.groom} & ${d.bride}`)}>Add to calendar</Copy></div>
+      <div className="eg-links">{(event.map.trim() || event.venue.trim() || event.address.trim()) && <Copy as="a" field={`${prefix}.directions`} href={mapURL(event.venue, event.address, event.map)} target="_blank" rel="noreferrer">Directions →</Copy>}<Copy as="button" type="button" field={`${prefix}.calendar`} onClick={() => downloadCalendar(event, d.offset, d.brideFirst ? `${d.bride} & ${d.groom}` : `${d.groom} & ${d.bride}`)}>Add to calendar</Copy></div>
     </div>
   </Section>
 }
@@ -114,9 +115,10 @@ function EventCard({ event, eventKey, details: d, first }: { event: Celebration;
       <Copy as="h2" field={`${prefix}.title`}>{wrapCardText(event.title, 18)}</Copy>
       <div className="eg-event-date" aria-label={formatDate(event.date)}><Copy field={`${prefix}.day`}>{part('day')}</Copy><Copy field={`${prefix}.month`}>{part('month').toUpperCase()}</Copy><Copy field={`${prefix}.year`}>{part('year')}</Copy></div>
       <Copy as="p" field={`${prefix}.time`}>{wrapCardText(eventTime(event), 24)}</Copy>
+      {event.note?.trim() && <Copy as="p" field={`${prefix}.note`} className="eg-event-note">{wrapCardText(event.note.trim(), 30)}</Copy>}
       <Copy as="h3" field={`${prefix}.venue`}>{wrapCardText(event.venue, 24)}</Copy>
       <Copy as="p" field={`${prefix}.address`}>{wrapCardText(event.address, 32)}</Copy>
-      <div className="eg-links">{event.map.trim() && <Copy as="a" field={`${prefix}.directions`} href={mapURL(event.venue, event.address, event.map)} target="_blank" rel="noreferrer">Directions →</Copy>}<Copy as="button" type="button" field={`${prefix}.calendar`} onClick={() => downloadCalendar(event, d.offset, d.brideFirst ? `${d.bride} & ${d.groom}` : `${d.groom} & ${d.bride}`)}>Add to calendar</Copy></div>
+      <div className="eg-links">{(event.map.trim() || event.venue.trim() || event.address.trim()) && <Copy as="a" field={`${prefix}.directions`} href={mapURL(event.venue, event.address, event.map)} target="_blank" rel="noreferrer">Directions →</Copy>}<Copy as="button" type="button" field={`${prefix}.calendar`} onClick={() => downloadCalendar(event, d.offset, d.brideFirst ? `${d.bride} & ${d.groom}` : `${d.groom} & ${d.bride}`)}>Add to calendar</Copy></div>
     </div>
     {first && <div className="eg-garland-wrap" aria-hidden="true"><InvitationMedia className="eg-garland" src={`${ASSETS}dresscode-hanging-garland-opt.webp`} alt="" /></div>}
   </Section>
