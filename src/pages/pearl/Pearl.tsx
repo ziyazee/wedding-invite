@@ -1,17 +1,17 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties, ReactNode, RefObject } from 'react'
 import type { InvitationData } from '../../invitations/model'
 import type { RsvpTarget } from '../../invitations/rsvp'
 import { EditableText, InvitationLayoutProvider } from '../../invitations/components/EditableText'
 import { InvitationSection } from '../../invitations/components/InvitationSection'
 import PearlRsvp from './PearlRsvp'
 import {
-  PEARL_DEFAULTS, PEARL_EVENTS, dateRange, evField, firstEvent, flag, formatClock, httpsOnly,
-  initials, parseDate, showBismillah, toPearlFields, txt, withDefault,
+  PEARL_DEFAULTS, activeEvents, dateRange, evField, firstEvent, flag, formatClock, httpsOnly,
+  initials, parseDate, showBismillah, toPearlFields, txt,
 } from './pearlFields'
 import type { PearlEvent, PearlFields } from './pearlFields'
 import {
-  INK_ANCHORS, anchorStyle, lead, sampleFit, shrinkToFit, unit, useFitHeight, useFitSize, useMonogramFit,
+  INK_ANCHORS, anchorStyle, lead, shrinkToFit, unit, useFitSize, useMonogramFit,
 } from './pearlFit'
 import { usePearlCountdown, usePearlReveal } from './usePearlMotion'
 import { usePearlMusic } from './usePearlMusic'
@@ -158,12 +158,26 @@ const coverPos = (x: number, y: number) => ({
   top: `calc(${+(COVER_SCALE * y / 1920 - 0.00664).toFixed(5)} * var(--ih))`,
 })
 
-function CoverText({ x = 540, top, size, lh, track, right, className = '', field, label, children }: {
+/** Seconds between each hero line fading up as the film ends. */
+const COVER_STEP = 0.55
+/** Hero text starts revealing this many seconds before the film ends. */
+const COVER_LEAD = 1.5
+
+function CoverText({ x = 540, top, size, lh, track, right, seq = 0, className = '', field, label, children }: {
   x?: number; top: number; size: number; lh?: number; track?: number; right?: boolean
+  /** Order in the end-of-film reveal; each step starts a little later. */
+  seq?: number
   className?: string; field?: string; label?: string; children?: ReactNode
 }) {
   return (
-    <span className="absolute" style={{ ...coverPos(x, top), translate: right ? '-100% 0' : '-50% 0' }}>
+    <span
+      className="absolute pl-seq"
+      style={{
+        ...coverPos(x, top),
+        translate: right ? '-100% 0' : '-50% 0',
+        '--seq': `${(seq * COVER_STEP).toFixed(2)}s`,
+      } as CSSProperties}
+    >
       <Text
         as="p"
         field={field}
@@ -185,11 +199,13 @@ function CoverText({ x = 540, top, size, lh, track, right, className = '', field
 /* --------------------------------------------------------------- sections -- */
 
 /** A full-bleed artwork panel. The image sits behind its text at z-index -1. */
-function Art({ as = 'section', section, file, h = 1920, bg, clip = true, className = '', style, children }: {
+function Art({ as = 'section', section, file, h = 1920, crop = 0, bg, clip = true, className = '', style, children }: {
   as?: 'section' | 'div' | 'footer' | 'article'
   section: string
   file: string
   h?: number
+  /** Design units cut from the top of the artwork. */
+  crop?: number
   bg?: string
   clip?: boolean
   className?: string
@@ -212,6 +228,7 @@ function Art({ as = 'section', section, file, h = 1920, bg, clip = true, classNa
         width="1080"
         height={h}
         className="pl-art"
+        style={crop ? { top: unit(-crop) } : undefined}
       />
       {children}
     </InvitationSection>
@@ -231,82 +248,56 @@ function TapToOpen() {
   )
 }
 
-/** Tap-to-open envelope. The authored opening film plays over the cover and the
- * invitation dissolves in as it finishes; `onNearEnd` lifts the hero text while
- * the last second is still playing, matching the source's timing. Viewers who
- * prefer reduced motion, or whose browser refuses playback, skip straight in. */
-function Cover({ data, open, onOpen, onNearEnd, onStart }: {
+/** Tap-to-open layer. It only carries the prompt; the film itself plays in the
+ * hero underneath, so its final frame stays as the hero background. */
+function Cover({ data, started, onStart }: {
   data: PearlFields
-  open: boolean
-  onOpen: () => void
-  onNearEnd: () => void
+  started: boolean
   onStart: () => void
 }) {
-  const video = useRef<HTMLVideoElement>(null)
-  const [playing, setPlaying] = useState(false)
-  const [ended, setEnded] = useState(false)
-
-  const reduced = typeof window !== 'undefined'
-    && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
-  function start() {
-    // The tap is the user gesture that authorises audio playback.
-    onStart()
-    const element = video.current
-    if (!element || reduced) { onNearEnd(); onOpen(); return }
-    setPlaying(true)
-    element.currentTime = 0
-    element.play().catch(() => { onNearEnd(); onOpen() })
-  }
-
   return (
     <button
       type="button"
-      onClick={start}
+      onClick={onStart}
       aria-label={`Open the invitation of ${data.bride_name} and ${data.groom_name}`}
-      className={`pl-frame absolute inset-0 z-10 block h-full w-full overflow-hidden pl-paper-bg ${playing ? '' : 'pl-mirror-frame'}`}
+      className="pl-frame absolute inset-x-0 top-0 z-10 block w-full overflow-hidden"
       style={{
-        ...(playing ? {} : artVar('opening.webp')),
-        opacity: open ? 0 : 1,
-        pointerEvents: open ? 'none' : undefined,
-        transition: 'opacity 1.1s ease 0.2s',
+        height: 'var(--cd-screen)',
+        opacity: started ? 0 : 1,
+        pointerEvents: started ? 'none' : undefined,
+        transition: 'opacity 0.5s ease',
       }}
     >
-      <video
-        ref={video}
-        muted
-        playsInline
-        preload="metadata"
-        poster={art('opening.webp')}
+      <span
         aria-hidden="true"
-        className={`cd-clip ${ended ? 'cd-clip-drift' : ''}`}
-        style={{ opacity: playing ? 1 : 0 }}
-        onTimeUpdate={event => {
-          const element = event.currentTarget
-          if (element.duration && element.duration - element.currentTime <= 1) onNearEnd()
-        }}
-        onEnded={() => { setEnded(true); onOpen() }}
-      >
-        <source src={art('opening-av1.webm')} type='video/webm; codecs="av01.0.05M.08"' />
-        <source src={art('opening.mp4')} type="video/mp4" />
-      </video>
-      {!playing && (
-        <>
-          <span
-            aria-hidden="true"
-            className="pl-spill"
-            style={{ left: '49.3%', top: '46.7%', width: 'calc(0.42 * var(--iw))', '--cd-light': 'rgb(255 228 200 / var(--cd-glow, 1))' } as CSSProperties}
-          />
-          <TapToOpen />
-        </>
-      )}
+        className="pl-spill"
+        style={{ left: '49.3%', top: '46.7%', width: 'calc(0.42 * var(--iw))', '--cd-light': 'rgb(255 228 200 / var(--cd-glow, 1))' } as CSSProperties}
+      />
+      <TapToOpen />
     </button>
   )
 }
 
 /* -------- hero -------- */
 
-function Hero({ data, tapped, headingLevel }: { data: PearlFields; tapped: boolean; headingLevel: 1 | 2 }) {
+/** The small ornate monogram frame from `cover.webp`, in its 720x1280 pixels.
+ * The film's last frame does not include it, so it is cut from the cover art
+ * and fades up with the initials. */
+const MONO_FRAME = { x: 255, y: 228, w: 210, h: 292 }
+
+/** The opening film plays here and holds its last frame as the hero
+ * background; there is no separate cover photo. As the film nears its end the
+ * monogram, names and hint fade up one after another (`pl-text-in`). The
+ * section is at least one screen tall, with the film and text centred in it. */
+function Hero({ data, headingLevel, video, started, textIn, onNearEnd, onEnded }: {
+  data: PearlFields
+  headingLevel: 1 | 2
+  video: RefObject<HTMLVideoElement | null>
+  started: boolean
+  textIn: boolean
+  onNearEnd: () => void
+  onEnded: () => void
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const marks = initials(data)
   const [brideFit, groomFit] = useMonogramFit(ref, 'cover', marks)
@@ -315,50 +306,91 @@ function Hero({ data, tapped, headingLevel }: { data: PearlFields; tapped: boole
 
   return (
     <div className="relative">
-      <div aria-hidden="true" className="pl-mirror" style={artVar('opening.webp')} />
-      <div
-        aria-hidden="true"
-        className={`pl-mirror pl-mirror-end ${tapped ? 'pl-on' : ''}`}
-        style={artVar('cover.webp')}
-      />
+      {!started && <div aria-hidden="true" className="pl-mirror" style={artVar('opening.webp')} />}
       <InvitationSection
         as="section"
         data-invite-section="hero"
         data-hero
         tabIndex={-1}
         className="pl-hero cd-clip-frame cd-fit relative w-full overflow-hidden"
-        style={{ minHeight: unit(1920) }}
+        style={{ minHeight: `max(${unit(1920)}, var(--cd-screen))` }}
       >
-        <div aria-hidden="true" className="pl-page" style={artVar('cover.webp')} />
+        <video
+          ref={video}
+          muted
+          playsInline
+          preload="metadata"
+          poster={art('opening.webp')}
+          aria-hidden="true"
+          className="cd-clip"
+          onTimeUpdate={event => {
+            const element = event.currentTarget
+            if (element.duration && element.duration - element.currentTime <= COVER_LEAD) onNearEnd()
+          }}
+          onEnded={onEnded}
+        >
+          <source src={art('opening-av1.webm')} type='video/webm; codecs="av01.0.05M.08"' />
+          <source src={art('opening.mp4')} type="video/mp4" />
+        </video>
         <Heading className="sr-only">{data.bride_name} &amp; {data.groom_name}</Heading>
-        <div ref={ref} data-rise="down" className="absolute inset-0 pl-cover">
-          <CoverText {...anchorStyle(INK_ANCHORS.cover[0], brideFit)} className="pl-mono pl-initial">
+        <div
+          ref={ref}
+          aria-hidden={!textIn}
+          className={`absolute inset-x-0 pl-cover ${textIn ? 'pl-text-in' : ''}`}
+          style={{ top: 'calc(50% - var(--ih) / 2)', height: 'var(--ih)' }}
+        >
+          <span
+            aria-hidden="true"
+            className="pl-seq pl-cover-frame absolute overflow-hidden"
+            style={{
+              left: `${(MONO_FRAME.x / 720) * 100}%`,
+              top: `${(MONO_FRAME.y / 1280) * 100}%`,
+              width: `${(MONO_FRAME.w / 720) * 100}%`,
+              height: `${(MONO_FRAME.h / 1280) * 100}%`,
+            }}
+          >
+            <img
+              src={art('cover.webp')}
+              alt=""
+              decoding="async"
+              width="720"
+              height="1280"
+              className="absolute block max-w-none"
+              style={{
+                left: `${(-MONO_FRAME.x / MONO_FRAME.w) * 100}%`,
+                top: `${(-MONO_FRAME.y / MONO_FRAME.h) * 100}%`,
+                width: `${(720 / MONO_FRAME.w) * 100}%`,
+                height: `${(1280 / MONO_FRAME.h) * 100}%`,
+              }}
+            />
+          </span>
+          <CoverText {...anchorStyle(INK_ANCHORS.cover[0], brideFit)} seq={0} className="pl-mono pl-initial">
             {marks[0]}
           </CoverText>
-          <CoverText {...anchorStyle(INK_ANCHORS.cover[1], groomFit)} className="pl-mono pl-initial">
+          <CoverText {...anchorStyle(INK_ANCHORS.cover[1], groomFit)} seq={0} className="pl-mono pl-initial">
             {marks[1]}
           </CoverText>
           {txt(data.cover_intro) && (
-            <CoverText top={829} size={34.167} lh={1.185} track={0.338}
+            <CoverText top={829} size={34.167} lh={1.185} track={0.338} seq={1}
               className="pl-base uppercase pl-intro" field="cover.intro" label="Cover · intro">
               {txt(data.cover_intro)}
             </CoverText>
           )}
-          <CoverText x={540.5} top={centredTop(884, 193.2, nameSize, 1.185)} size={nameSize} lh={1.185}
+          <CoverText x={540.5} top={centredTop(884, 193.2, nameSize, 1.185)} size={nameSize} lh={1.185} seq={2}
             className="pl-script" field="cover.bride" label="Cover · bride">
             {txt(data.bride_name)}
           </CoverText>
           {txt(data.names_joiner) && (
-            <CoverText top={1119} size={49.9} lh={1.185} className="pl-base pl-cover-amp">
+            <CoverText top={1119} size={49.9} lh={1.185} seq={3} className="pl-base pl-cover-amp">
               {txt(data.names_joiner)}
             </CoverText>
           )}
-          <CoverText top={centredTop(1172, 193.2, nameSize, 1.185)} size={nameSize} lh={1.185}
+          <CoverText top={centredTop(1172, 193.2, nameSize, 1.185)} size={nameSize} lh={1.185} seq={4}
             className="pl-script" field="cover.groom" label="Cover · groom">
             {txt(data.groom_name)}
           </CoverText>
           {txt(data.cover_hint) && (
-            <CoverText x={539.5} top={1441} size={18.417} lh={1.185} track={0.187}
+            <CoverText x={539.5} top={1441} size={18.417} lh={1.185} track={0.187} seq={5}
               className="pl-base italic uppercase pl-hint" field="cover.hint" label="Cover · hint">
               {txt(data.cover_hint)}
             </CoverText>
@@ -371,10 +403,51 @@ function Hero({ data, tapped, headingLevel }: { data: PearlFields; tapped: boole
 
 /* -------- invitation wording -------- */
 
-const NAMES_TOP = 962
-/** Usable height inside the oval frame, in design units, measured from
- * `invitation.webp`: the oval's inner edge spans roughly 450..1475 of 1920. */
-const OVAL_INNER_HEIGHT = 1010
+/* The wording sits in one frame artwork, `invitation-frame2.jpg` (720x1280),
+ * drawn 18% wider than the column so its carved pillars sit near the edges
+ * (outer edges at ~25 and ~1053 units, opening ~149..947). Its pillar ornament
+ * repeats every ~55 rows, so the frame is cut into hard-edged pieces of that
+ * one image: the top (rows 0-300), whole repeats of `invitation-tile2.jpg`
+ * (rows 300-355), and the bottom (rows 960-1280, chosen because row 960
+ * matches row 300). The number of repeats is measured from the text, so the
+ * frame always ends just below it and the ornament never breaks mid-leaf.
+ * Values are design units; one source pixel is FRAME_PX units. */
+const FRAME = 'invitation-frame2.jpg'
+const FRAME_TILE = 'invitation-tile2.jpg'
+const FRAME_PX = 1.5 * 1.18
+const FRAME_W = 720 * FRAME_PX
+const FRAME_LEFT = (1080 - FRAME_W) / 2
+const FRAME_TOP_H = 300 * FRAME_PX
+const FRAME_TILE_H = 55 * FRAME_PX
+const FRAME_BOTTOM_FROM = 960 * FRAME_PX
+const FRAME_BOTTOM_H = (1280 - 960) * FRAME_PX
+/** Text starts below the arch's narrow crown and ends above the bottom curve. */
+const FRAME_PAD_TOP = 400
+const FRAME_PAD_BOTTOM = 330
+/** Width of the text column; the opening between the pillars is ~798. */
+const FRAME_TEXT_WIDTH = 700
+
+/** Whole tile repeats needed so the frame's opening holds the text column. */
+function useFrameRepeats(column: RefObject<HTMLElement | null>) {
+  const [repeats, setRepeats] = useState(0)
+  useLayoutEffect(() => {
+    const text = column.current
+    const box = text?.parentElement
+    if (!box || !text || typeof ResizeObserver === 'undefined') return
+    const measure = () => {
+      const perUnit = box.clientWidth / 1080
+      if (!perUnit) return
+      const need = FRAME_PAD_TOP + text.offsetHeight / perUnit + FRAME_PAD_BOTTOM
+      setRepeats(Math.max(0, Math.ceil((need - FRAME_TOP_H - FRAME_BOTTOM_H) / FRAME_TILE_H)))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(box)
+    observer.observe(text)
+    return () => observer.disconnect()
+  }, [column])
+  return repeats
+}
 
 /** value, size, line-height, gap above, classes, tracking, extra style, text id.
  * The id travels with the row so filtering hidden rows never renumbers it. */
@@ -384,13 +457,13 @@ function Wording({ data }: { data: PearlFields }) {
   // One ref serves both jobs: font measurement reads `.pl-oval` from inside it,
   // and the height fit measures the column itself.
   const ref = useRef<HTMLDivElement>(null)
-  const [outroHead, ...outroRest] = String(data.outro_line ?? '').split('\n')
-  const soft = 'pl-base uppercase pl-soft whitespace-pre-line'
+  const repeats = useFrameRepeats(ref)
+  // Family lines keep the order's own casing.
+  const soft = 'pl-base pl-soft whitespace-pre-line'
   const fullNameSize = useFitSize(
-    ref, '.pl-oval', [data.bride_full_name, data.groom_full_name], 95.5, 600,
+    ref, '.pl-oval', [data.bride_full_name, data.groom_full_name], 95.5, FRAME_TEXT_WIDTH - 40,
     { upper: true, track: 0.075 },
   )
-  const fit = useFitHeight(ref, OVAL_INNER_HEIGHT, `${data.intro_line}|${data.outro_line}|${data.bride_parents}|${data.groom_parents}`)
 
   const rows: WordingRow[] = [
     [
@@ -402,40 +475,57 @@ function Wording({ data }: { data: PearlFields }) {
           width="368"
           height="82"
           className="block max-w-none"
-          style={{ width: unit(368), height: unit(82), margin: `${unit(-8)} 0 ${unit(-8.8)}` }}
+          style={{ width: unit(368 * 1.3), height: unit(82 * 1.3), margin: `${unit(40)} 0 ${unit(-8.8)}` }}
         />
       ) : '',
       0, 0, 0, '', 0,
     ],
-    [data.bride_parents, 27.3, 1.4, 52, soft, 0.069, undefined, 'bride-parents'],
-    // The column is 640 units wide, but the oval is narrower than that at this
-    // height, so long text wrapped at full width spills across the frame. The
-    // source caps its outro row at 420 for the same reason; the welcome message
-    // (which this repo maps onto intro_line) needs it too.
-    [data.intro_line, 27.3, 1.4, 24, soft, 0.069, { maxWidth: unit(420) }, 'intro'],
-    [data.bride_full_name, fullNameSize, 1.0125, 35.6, 'pl-oval uppercase pl-name', 0.075, undefined, 'bride-full'],
-    [data.bride_line, 27.3, 1.4, 12, soft, 0.069, undefined, 'bride-line'],
-    [data.names_joiner, 95.5, 1.0125, 0, 'pl-oval pl-name-amp', 0],
+    // The welcome message (`intro_line`) leads, then name, family, name, family.
+    [data.intro_line, 30, 1.5, 44, 'pl-base pl-soft whitespace-pre-line italic', 0.02, { maxWidth: unit(660) }, 'intro'],
+    [data.bride_full_name, fullNameSize, 1.0125, 60, 'pl-oval uppercase pl-name', 0.075, undefined, 'bride-full'],
+    [data.bride_parents, 30, 1.4, 12, soft, 0.02, undefined, 'bride-parents'],
+    [data.bride_line, 30, 1.4, 12, soft, 0.02, undefined, 'bride-line'],
+    [data.names_joiner, 95.5, 1.0125, 24, 'pl-oval pl-name-amp', 0],
     [data.groom_full_name, fullNameSize, 1.0125, 0, 'pl-oval uppercase pl-name-2', 0.075, undefined, 'groom-full'],
-    [data.groom_parents, 27.3, 1.4, 12, soft, 0.069, undefined, 'groom-parents'],
-    [outroHead, 27.5, 1.4, 45.9, `${soft} pl-balance`, 0.031, { maxWidth: unit(420) }, 'outro'],
-    ...outroRest.map((line, i) => [line, 115.8, 1.4, 10.9, 'pl-script pl-soft', 0, undefined, `outro-${i + 2}`] as WordingRow),
-    [dateRange(data, '-'), 22.29, 1.4, 0, 'pl-base uppercase pl-date', 0.077],
+    [data.groom_parents, 30, 1.4, 12, soft, 0.02, undefined, 'groom-parents'],
   ]
 
+  const frameStyle = { left: unit(FRAME_LEFT), width: unit(FRAME_W), height: unit(1280 * FRAME_PX) }
+
   return (
-    <Art section="names" file="invitation.webp" bg="#f8f2ee">
+    <InvitationSection
+      as="section"
+      data-invite-section="names"
+      className="cd-fit pl-names relative isolate flex flex-col justify-center overflow-hidden"
+      style={{
+        height: unit(FRAME_TOP_H + repeats * FRAME_TILE_H + FRAME_BOTTOM_H),
+        paddingTop: unit(FRAME_PAD_TOP),
+        paddingBottom: unit(FRAME_PAD_BOTTOM),
+      }}
+    >
+      <span
+        aria-hidden="true"
+        className="pl-rail"
+        style={{
+          top: unit(FRAME_TOP_H),
+          height: unit(repeats * FRAME_TILE_H),
+          backgroundImage: `url(${art(FRAME_TILE)})`,
+          backgroundSize: `${unit(FRAME_W)} ${unit(FRAME_TILE_H)}`,
+          backgroundPosition: `${unit(FRAME_LEFT)} 0`,
+        }}
+      />
+      <div aria-hidden="true" className="pl-cap" style={{ top: 0, height: unit(FRAME_TOP_H) }}>
+        <img src={art(FRAME)} alt="" loading="lazy" decoding="async" width="720" height="1280"
+          className="absolute top-0 block max-w-none" style={frameStyle} />
+      </div>
+      <div aria-hidden="true" className="pl-cap" style={{ bottom: 0, height: unit(FRAME_BOTTOM_H) }}>
+        <img src={art(FRAME)} alt="" loading="lazy" decoding="async" width="720" height="1280"
+          className="absolute block max-w-none" style={{ ...frameStyle, top: unit(-FRAME_BOTTOM_FROM) }} />
+      </div>
       <div
         ref={ref}
-        data-rise="down"
-        className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center"
-        style={{
-          left: '50%',
-          top: unit(NAMES_TOP),
-          width: unit(640),
-          // Shrinks the whole block if a long welcome message outgrows the oval.
-          transform: fit < 1 ? `scale(${fit.toFixed(3)})` : undefined,
-        }}
+        className="mx-auto flex flex-col items-center text-center"
+        style={{ width: unit(FRAME_TEXT_WIDTH), maxWidth: '100%' }}
       >
         {rows
           .filter(([value]) => (typeof value === 'string' ? txt(value) : value))
@@ -444,6 +534,7 @@ function Wording({ data }: { data: PearlFields }) {
               <Text
                 key={field ?? index}
                 as="p"
+                data-rise=""
                 field={field ? `names.${field}` : undefined}
                 label={field ? `Invitation · ${field.replaceAll('-', ' ')}` : undefined}
                 className={`${className} max-w-full break-words`}
@@ -459,11 +550,11 @@ function Wording({ data }: { data: PearlFields }) {
                 {txt(value)}
               </Text>
             ) : (
-              <span key={index} className="block">{value}</span>
+              <span key={index} data-rise="" className="block">{value}</span>
             ),
           )}
       </div>
-    </Art>
+    </InvitationSection>
   )
 }
 
@@ -526,154 +617,60 @@ function Countdown({ data }: { data: PearlFields }) {
   )
 }
 
-/* -------- celebrations -------- */
+/* -------- celebrations heading -------- */
 
-const CELEBRATION_SLOTS = [
-  { top: 849, x: 570.5, size: 122.8, day: 857, dx: 195.5, sub: 1007, sx: 589.5 },
-  { top: 1158, x: 570, size: 122.8, day: 1161, dx: 190, sub: 1321, sx: 590 },
-  { top: 1464, x: 570, size: 129.9, day: 1468, dx: 195, sub: 1630, sx: 590 },
-]
+/** Heading part of `celebrations.webp` (crown ornament, title, ginkgo divider
+ * ending ~770), in design units from its top. The cards themselves are not
+ * shown here; each ceremony section has its own pill directly below. */
+const CELEBRATION_HEAD = { from: 0, to: 790 }
 
-/* Celebration card text, in 1080-grid design units. `unit(n)` resolves to
- * n/1080 of the column width, so at a 480px column one unit is ~0.44px.
- *
- * The source design uses 23.9 for the subtitle and 35.73 for the weekday and
- * month, which render at ~10.6px and ~15.9px — below comfortable reading size
- * for tracked uppercase text. These are raised on purpose, and are the one
- * place Pearl's card typography departs from the source. Tune here: the date
- * chip is top-anchored, so growing it extends downward into the gap between
- * cards (slots sit ~300 units apart, the chip is ~206 tall). */
-const CARD_SUBTITLE = 31
-const CARD_DATE_LABEL = 39
-
-/* Each card is split in two: the date sits on the left, the event details on
- * the right. Detail text must never cross into the left half.
- *
- * `CARD_DIVIDER` is that boundary on the 1080 grid, measured from the artwork:
- * `celebrations.webp` has a sharp vertical rule at x = 309-313 in all three
- * cards, with a soft halo out to ~323. 340 clears the halo with a visible gap
- * rather than hugging it. Since the text is centred at ~570, every unit added
- * here costs two units of text width — but the card titles measure well inside
- * their cap at full size, so the clearance is effectively free. Title and subtitle are centred at ~570 and ~590,
- * and since they are centre-aligned, capping their width at twice the distance
- * to the divider keeps the left edge right of it.
- *
- * Card text is ALWAYS one line — never wrapped. Containment comes from the size
- * instead: `useFitSize` loads the real font, measures the real string on a
- * canvas and returns a size that fits the right half on a single line. All
- * three titles share one measured size so the cards stay consistent.
- *
- * Do not add a width box here to "help" — a width makes the text wrap, which is
- * not allowed. The measurement is the guarantee.
- *
- * `shrinkToFit`'s per-character estimate is only a pre-load fallback, and its
- * default 0.42 factor badly under-predicts a script face like Imperial Script,
- * which is why titles spilled left before. Titles pass factor 0.62 so the first
- * paint errs small until measurement takes over. */
-const CARD_DIVIDER = 340
-
-/** Right edge of the usable text area — the card's curved inner edge, not the
- * leaf. The ginkgo leaf's pale wash begins as early as x = 640 at the title
- * rows, yet the source still renders a full-size title centred on 570, which
- * necessarily crosses it. So the leaf is decoration that text sits over, not a
- * boundary; treating it as one shrank titles far more than the design intends.
- * The card is a rounded pill ending near 1025, so 960 keeps text inside the
- * curve with room to spare. */
-const CARD_RIGHT_BOUND = 960
-
-/** Width a centre-aligned line may occupy while clearing the separator on its
- * left and the ginkgo leaf on its right. Bounded on both sides so the line
- * stays centred on its anchor as it shrinks rather than drifting. */
-function cardTextRoom(centre: number) {
-  return 2 * Math.min(centre - CARD_DIVIDER, CARD_RIGHT_BOUND - centre)
+function CelebrationsCut({ from, to, at }: { from: number; to: number; at: number }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute left-0 w-full overflow-hidden"
+      style={{ top: unit(at), height: unit(to - from), zIndex: -1 }}
+    >
+      <img
+        src={art('celebrations.webp')}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width="1080"
+        height="1920"
+        className="pl-art"
+        style={{ top: unit(-from) }}
+      />
+    </div>
+  )
 }
 
-
-const CARD_TITLE_ROOM = cardTextRoom(570)
-const CARD_SUBTITLE_ROOM = cardTextRoom(589.5)
-
-function Celebrations({ data }: { data: PearlFields }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const titles = PEARL_EVENTS.map(event => txt(evField(data, event, 'title')))
-  const subtitles = PEARL_EVENTS.map(event => txt(evField(data, event, 'subtitle')))
-  // One shared size per row, measured against the widest of the three.
-  const titleSize = useFitSize(ref, '.pl-card-title', titles, 122.8, CARD_TITLE_ROOM, { factor: 0.62 })
-  // `upper` matters: the subtitle carries `pl-e`, which text-transforms to
-  // uppercase. Measuring the lowercase string under-reads its real width and
-  // the line then overruns the separator.
-  const subtitleSize = useFitSize(
-    ref, '.pl-card-subtitle', subtitles, CARD_SUBTITLE, CARD_SUBTITLE_ROOM,
-    { track: 0.1499, upper: true },
-  )
-
+function CelebrationsHeading() {
   return (
-    <Art section="celebrations" file="celebrations.webp" bg="#faf7f4" className="pl-brown">
+    <InvitationSection
+      as="section"
+      data-invite-section="celebrations"
+      className="cd-fit pl-brown relative isolate overflow-hidden"
+      style={{ height: unit(CELEBRATION_HEAD.to - CELEBRATION_HEAD.from), backgroundColor: '#faf7f4' }}
+    >
+      <CelebrationsCut {...CELEBRATION_HEAD} at={0} />
       <Fit as="h2" rise="down" top={217} x={531} size={172.7} lh={0.9004} className="pl-script">
         Our<br />Celebrations
       </Fit>
       <Fit top={591} x={530.5} size={26.78} lh={1.4} track={0.25} className="pl-base font-bold uppercase pl-tan">
         Please join us for
       </Fit>
-      <div ref={ref}>
-      {PEARL_EVENTS.map((event, index) => {
-        const slot = CELEBRATION_SLOTS[index]
-        const date = parseDate(data[event.date] as string)
-        const title = txt(evField(data, event, 'title'))
-        return (
-          <div key={event.key}>
-            {date && (
-              <p
-                data-rise=""
-                className="absolute text-center uppercase pl-day"
-                style={{ top: unit(slot.day), left: unit(slot.dx), translate: '-50% 0' }}
-              >
-                <span className="block pl-e font-semibold" style={{ fontSize: unit(CARD_DATE_LABEL), lineHeight: 1.4 }}>
-                  {date.weekday.slice(0, 3)}
-                </span>
-                <span className="block pl-n lining-nums" style={{ fontSize: unit(106), lineHeight: 1 }}>
-                  {date.day}
-                </span>
-                <span className="block pl-e font-semibold" style={{ fontSize: unit(CARD_DATE_LABEL), lineHeight: 1.4004 }}>
-                  {date.month.slice(0, 3)}
-                </span>
-              </p>
-            )}
-            <Fit
-              as="h3"
-              rise="down"
-              top={centredTop(slot.top, slot.size, titleSize, 0.9004)}
-              x={slot.x}
-              size={titleSize}
-              lh={0.9004}
-              className="pl-script pl-card-title"
-              field={`celebrations.${event.key}-title`}
-              label={`Celebrations · ${event.key} title`}
-            >
-              {title}
-            </Fit>
-            <Fit
-              top={centredTop(slot.sub, CARD_SUBTITLE, subtitleSize, 1.4)}
-              x={slot.sx}
-              size={subtitleSize}
-              lh={1.4}
-              track={0.1499}
-              className="pl-e font-semibold pl-tagline pl-card-subtitle"
-              field={`celebrations.${event.key}-subtitle`}
-              label={`Celebrations · ${event.key} subtitle`}
-            >
-              {txt(evField(data, event, 'subtitle'))}
-            </Fit>
-          </div>
-        )
-      })}
-      </div>
-    </Art>
+    </InvitationSection>
   )
 }
 
 /* -------- one ceremony -------- */
 
-const DETAIL_SHIFT = 4
+/** Empty top band of `event.webp` cut away, keeping its gold crown ornament
+ * (~165..255) just above the pill card. Every vertical position below is
+ * authored on the full artwork and lifted by this amount. */
+const CEREMONY_CROP = 50
+const DETAIL_SHIFT = 4 - CEREMONY_CROP
 const DETAIL_TRACK = -0.07
 const PILL = 'pl-pill flex shrink-0 items-center justify-center font-serif font-semibold uppercase'
 const PILL_STYLE: CSSProperties = {
@@ -702,12 +699,35 @@ function Chevron() {
   )
 }
 
+/** `pill-card.jpg` (1280x720) is a blank pearl pill with a ginkgo leaf at its
+ * right end; the pill spans 4.4-95.2% of its width and 26.9-72.1% of its
+ * height. Drawn 960 wide (540 tall) it is ~872 x 244. Only a window around the
+ * pill is shown (`cut`), so the image's own background never reaches the
+ * artwork's ornaments. Positions are on the full artwork, lifted by the crop:
+ * the pill sits between `event.webp`'s gold crown (~165..255) and ginkgo
+ * divider (~637..690), with its top edge at 324 and centre at 446. The title
+ * is centred in the pill's empty part, left of the leaf (from x ~744). */
+const PILL_CARD = {
+  file: 'pill-card.jpg', w: 960, h: 540,
+  cut: { from: 121, to: 413 }, top: 300 - CEREMONY_CROP,
+  centreY: 446 - CEREMONY_CROP, textX: 438, textWidth: 540,
+}
+
+/** Equal so the venue pin, which Google centres in the frame, stays centred in
+ * the visible window. The bottom needs ~110px to clear the satellite toggle and
+ * fullscreen button that sit above the attribution bar. */
+
+const MAP_CARD_PX = 120
+const MAP_FOOTER_PX = MAP_CARD_PX
+
 function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
   const date = parseDate(data[event.date] as string)
   const title = txt(evField(data, event, 'title'))
+  const titleSize = shrinkToFit(title, 120, PILL_CARD.textWidth, 0.62)
   const maps = flag(data, 'show_map') ? httpsOnly(evField(data, event, 'maps_url')) : undefined
   const notes = txt(evField(data, event, 'notes'))
   const address = txt(evField(data, event, 'address'))
+  const mapQuery = [txt(evField(data, event, 'venue')), address].filter(Boolean).join(', ')
   const line = (size: number, track: number, top: number, left: number): CSSProperties => ({
     top: unit(top + DETAIL_SHIFT),
     left: unit(left),
@@ -720,6 +740,8 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
     <Art
       section={event.key}
       file="event.webp"
+      h={1920 - CEREMONY_CROP}
+      crop={CEREMONY_CROP}
       className="pl-detail flex flex-col"
       style={{
         paddingTop: unit(1257 + DETAIL_SHIFT - 1 - 44.85 * 0.2 / 2),
@@ -728,15 +750,37 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
         paddingRight: unit(110),
       }}
     >
-      <span aria-hidden="true" className="pl-tile" style={{ top: unit(1920) }} />
+      <span aria-hidden="true" className="pl-tile" style={{ top: unit(1920 - CEREMONY_CROP) }} />
+      <div
+        aria-hidden="true"
+        className="pl-pill-card absolute overflow-hidden"
+        style={{
+          top: unit(PILL_CARD.top),
+          left: unit((1080 - PILL_CARD.w) / 2),
+          width: unit(PILL_CARD.w),
+          height: unit(PILL_CARD.cut.to - PILL_CARD.cut.from),
+          zIndex: -1,
+        }}
+      >
+        <img
+          src={art(PILL_CARD.file)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width="1280"
+          height="720"
+          className="absolute left-0 block max-w-none"
+          style={{ top: unit(-PILL_CARD.cut.from), width: unit(PILL_CARD.w), height: unit(PILL_CARD.h) }}
+        />
+      </div>
       <Fit
         as="h2"
         rise="down"
-        top={335}
-        x={531}
-        size={shrinkToFit(title, 200, 900, 0.42)}
-        lh={1}
-        className="pl-script pl-title pl-gilt"
+        top={PILL_CARD.centreY - titleSize * 0.9004 / 2}
+        x={PILL_CARD.textX}
+        size={titleSize}
+        lh={0.9004}
+        className="pl-script pl-brown"
         field={`${event.key}.title`}
         label={`${event.key} · title`}
       >
@@ -755,9 +799,10 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
       <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(48.59, 0.1499, 1064, 393)}>
         {formatClock(evField(data, event, 'time'))}
       </p>
-      <div data-rise="" className="text-left">
+      <div className="text-left">
         <Text
           as="p"
+          data-rise=""
           field={`${event.key}.venue`}
           label={`${event.key} · venue`}
           className="pl-d break-words"
@@ -768,6 +813,7 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
         {address && (
           <Text
             as="p"
+            data-rise=""
             field={`${event.key}.address`}
             label={`${event.key} · address`}
             className="pl-d break-words"
@@ -785,6 +831,7 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
         {notes && (
           <Text
             as="p"
+            data-rise=""
             field={`${event.key}.notes`}
             label={`${event.key} · notes`}
             className="font-serif font-medium italic whitespace-pre-line break-words"
@@ -796,6 +843,26 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
       </div>
       <div className="flex-1" style={{ minHeight: unit(60) }} />
       <div className="flex flex-col items-center" style={{ marginLeft: unit(-224), width: unit(781) }}>
+        {maps && mapQuery && (
+          <div
+            data-rise=""
+            className="pl-map relative w-full overflow-hidden"
+            style={{ height: unit(460), marginBottom: unit(56), borderWidth: unit(4), borderRadius: unit(40) }}
+          >
+            {/* Google draws its place card and "View larger map" link in the
+                top-left corner, and its map-type toggle, fullscreen button and
+                attribution bar along the bottom, all in fixed pixels. The frame
+                overflows the clip by those amounts. */}
+            <iframe
+              title={`Map of ${txt(evField(data, event, 'venue')) || title}`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute left-0 block w-full border-0"
+              style={{ top: `-${MAP_CARD_PX}px`, height: `calc(100% + ${MAP_CARD_PX + MAP_FOOTER_PX}px)` }}
+            />
+          </div>
+        )}
         {maps && (
           <a
             data-rise=""
@@ -812,153 +879,6 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
         )}
       </div>
     </Art>
-  )
-}
-
-/* -------- guest information -------- */
-
-type Rows = readonly [number, number]
-
-const BANDS: Record<'head' | 'dress' | 'adults' | 'gifts' | 'foot', Rows> = {
-  head: [0, 560],
-  dress: [560, 1000],
-  adults: [1000, 1400],
-  gifts: [1400, 1840],
-  foot: [1840, 1920],
-}
-
-const EXTRA_INFO: [keyof PearlFields, string][] = [
-  ['info_accommodation', 'Accommodation'],
-  ['info_transport', 'Parking and transport'],
-  ['info_photography', 'Photography'],
-  ['info_contact', 'Contact'],
-]
-
-/** A vertical slice of the guest artwork, so each card keeps its own backdrop. */
-function Band({ rows, children }: { rows: Rows; children?: ReactNode }) {
-  const [from, to] = rows
-  return (
-    <div className="relative overflow-hidden" style={{ height: unit(to - from) }}>
-      <img
-        src={art('guests.webp')}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        width="1080"
-        height="1920"
-        className="pl-art"
-        style={{ top: unit(-from) }}
-      />
-      {children}
-    </div>
-  )
-}
-
-const BODY = { size: 37.3335, lh: 1.4, track: 0.035 }
-const BODY_LEAD = (BODY.lh - 1.15) * BODY.size / 2
-
-type GuestCardSpec = { rows: Rows; titleTop: number; top: number; w: number; sample: number }
-
-const CARDS: Record<'adults' | 'gifts', GuestCardSpec> = {
-  adults: { rows: BANDS.adults, titleTop: 27.3, top: 218.7 - BODY_LEAD, w: 980, sample: 70 },
-  gifts: { rows: BANDS.gifts, titleTop: 21.7, top: 213.3 - BODY_LEAD, w: 980, sample: 138 },
-}
-
-function GuestCard({ card, title, sample = card.sample, field, children }: {
-  card: GuestCardSpec
-  title: string
-  sample?: number
-  field?: string
-  children: string
-}) {
-  return (
-    <Band rows={card.rows}>
-      <Fit as="h3" rise="down" top={card.titleTop} size={shrinkToFit(title, 104.129, 620, 0.42)} lh={1} track={-0.0298}
-        className="pl-script" style={{ paddingLeft: 0 }}>
-        {title}
-      </Fit>
-      <Fit
-        top={card.top}
-        w={card.w}
-        size={sampleFit(children, BODY.size, sample)}
-        lh={BODY.lh}
-        track={BODY.track}
-        className="pl-base pl-guest-body whitespace-pre-line break-words"
-        style={{ textWrap: 'wrap' }}
-        field={field}
-        label={field ? `Guests · ${title}` : undefined}
-      >
-        {children}
-      </Fit>
-    </Band>
-  )
-}
-
-function Guests({ data }: { data: PearlFields }) {
-  const codes = PEARL_EVENTS
-    .map(event => [txt(evField(data, event, 'title')), txt(evField(data, event, 'dress_code'))])
-    .filter(([, code]) => code)
-  const adults = txt(data.adults_only)
-  const gifts = txt(data.gifts)
-  const extras = EXTRA_INFO.filter(([key]) => txt(data[key]))
-  if (!codes.length && !adults && !gifts && !extras.length) return null
-  const heading = withDefault(data, 'guest_title', 'Guest Information')
-
-  return (
-    <InvitationSection
-      as="section"
-      data-invite-section="guests"
-      className="cd-fit relative isolate pl-guest"
-      style={{ backgroundColor: '#fff' }}
-    >
-      <Band rows={BANDS.head}>
-        <Fit as="h2" rise="down" top={210.3} size={shrinkToFit(heading, 164.21, 17 * 0.42 * 164.21, 0.42)} lh={1}
-          track={-0.0298} className="pl-script" style={{ paddingLeft: 0 }}
-          field="guests.title" label="Guests · title">
-          {heading}
-        </Fit>
-      </Band>
-
-      {codes.length > 0 && (
-        <Band rows={BANDS.dress}>
-          <Fit as="h3" rise="down" top={24.5} size={104.129} lh={1} track={-0.0298} className="pl-script"
-            style={{ paddingLeft: 0 }}>
-            Dress Code
-          </Fit>
-          <div
-            data-rise=""
-            className="absolute text-center pl-base pl-guest-body"
-            style={{
-              top: unit(215.6 - BODY_LEAD),
-              left: unit(540),
-              translate: '-50% 0',
-              width: unit(1000),
-              lineHeight: BODY.lh,
-              letterSpacing: `${BODY.track}em`,
-              paddingLeft: `${BODY.track}em`,
-            }}
-          >
-            {codes.map(([title, code]) => (
-              <p key={title} className="whitespace-nowrap"
-                style={{ fontSize: unit(shrinkToFit(`${title} — ${code}`, BODY.size, 990, 0.53)) }}>
-                <i>{title}</i> — {code}
-              </p>
-            ))}
-          </div>
-        </Band>
-      )}
-
-      {adults && <GuestCard card={CARDS.adults} title="Adults Only" field="guests.adults">{adults}</GuestCard>}
-      {gifts && <GuestCard card={CARDS.gifts} title="Gifts" field="guests.gifts">{gifts}</GuestCard>}
-      {extras.map(([key, title], index) => (
-        <GuestCard key={key} card={index % 2 ? CARDS.gifts : CARDS.adults} title={title} sample={90}
-          field={`guests.${key}`}>
-          {txt(data[key])}
-        </GuestCard>
-      ))}
-      <Band rows={BANDS.foot} />
-    </InvitationSection>
   )
 }
 
@@ -1167,6 +1087,40 @@ export default function Pearl({ details, rsvpTarget, coverOpen = false, headingL
   const track = details?.music || PEARL_DEFAULT_MUSIC
   const music = usePearlMusic(track, coverOpen)
 
+  const video = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(coverOpen)
+
+  /** Park the film on its last frame, for viewers who skip playback. */
+  const showLastFrame = useCallback(() => {
+    const element = video.current
+    if (!element) return
+    const seek = () => { if (element.duration) element.currentTime = Math.max(0, element.duration - 0.05) }
+    if (element.readyState >= 1) seek()
+    else element.addEventListener('loadedmetadata', seek, { once: true })
+  }, [])
+
+  const finish = useCallback(() => {
+    setTextIn(true)
+    setOpen(true)
+  }, [])
+
+  /** The tap is the user gesture that authorises audio playback. Viewers who
+   * prefer reduced motion, or whose browser refuses playback, go straight to
+   * the final frame. */
+  function start() {
+    music.start()
+    setStarted(true)
+    const element = video.current
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (!element || reduced) { showLastFrame(); finish(); return }
+    element.currentTime = 0
+    element.play().catch(() => { showLastFrame(); finish() })
+  }
+
+  useEffect(() => {
+    if (coverOpen) showLastFrame()
+  }, [coverOpen, showLastFrame])
+
   const [replyOpen, setReplyOpen] = useState(false)
   /** Reveal the reply form, then bring it into view. The scroll waits a frame so
    * it targets the expanded section rather than the collapsed one. */
@@ -1191,22 +1145,21 @@ export default function Pearl({ details, rsvpTarget, coverOpen = false, headingL
         >
           <audio ref={music.audio} src={track} loop preload="none" />
           <MuteButton muted={music.muted} onToggle={music.toggle} />
-          {!coverOpen && (
-            <Cover
-              data={data}
-              open={open}
-              onOpen={() => setOpen(true)}
-              onNearEnd={() => setTextIn(true)}
-              onStart={music.start}
-            />
-          )}
+          {!coverOpen && <Cover data={data} started={started} onStart={start} />}
+          <Hero
+            data={data}
+            headingLevel={headingLevel}
+            video={video}
+            started={started}
+            textIn={textIn}
+            onNearEnd={() => setTextIn(true)}
+            onEnded={finish}
+          />
           <div aria-hidden={!open} style={open ? undefined : { visibility: 'hidden' }}>
-            <Hero data={data} tapped={open || textIn} headingLevel={headingLevel} />
             <Wording data={data} />
             <Countdown data={data} />
-            <Celebrations data={data} />
-            {PEARL_EVENTS.map(event => <Ceremony key={event.key} event={event} data={data} />)}
-            {flag(data, 'show_guests') && <Guests data={data} />}
+            <CelebrationsHeading />
+            {activeEvents(data).map(event => <Ceremony key={event.key} event={event} data={data} />)}
             <Verse data={data} />
             <Respond rsvpHref="#rsvp" onRsvp={openReply} />
             <PearlRsvp data={data} target={rsvpTarget} open={replyOpen} />

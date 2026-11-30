@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import type { RefObject } from 'react'
 import { eventEpoch } from './pearlFields'
 
+/** Seconds between elements that reveal together (the hero uses 0.55). */
+const REVEAL_STEP = 0.22
+
 /** Arms the `[data-rise]` reveal pattern: elements start offset and settle once
  * they enter the viewport. One IntersectionObserver for the whole invitation;
  * no scroll listeners or animation frames. Reduced-motion viewers get the
@@ -21,12 +24,18 @@ export function usePearlReveal(ref: RefObject<HTMLElement | null>, enabled = tru
     }
 
     root.setAttribute('data-armed', '')
+    // Elements that come into view together fade up one after another, top to
+    // bottom, like the hero but quicker.
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('cd-in')
-        observer.unobserve(entry.target)
-      }
+      entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        .forEach((entry, index) => {
+          const element = entry.target as HTMLElement
+          element.style.setProperty('--d', `${(index * REVEAL_STEP).toFixed(2)}s`)
+          element.classList.add('cd-in')
+          observer.unobserve(element)
+        })
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 })
     targets.forEach(element => observer.observe(element))
     return () => observer.disconnect()

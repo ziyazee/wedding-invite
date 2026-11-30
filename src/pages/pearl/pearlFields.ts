@@ -27,6 +27,9 @@ export type PearlFields = {
   closing_line: string; rsvp_deadline: string
   /** Order time-zone offset; the source design hard-coded Europe/London. */
   offset: string
+  /** How many of the three event slots are real. Slots fill in order, so 1 means
+   * only the first slot exists and nothing is invented for the others. */
+  event_count: number
 }
 
 export type PearlEvent = { key: 'mehndi' | 'nikah' | 'reception'; date: keyof PearlFields }
@@ -39,6 +42,10 @@ export const PEARL_EVENTS: PearlEvent[] = [
   { key: 'reception', date: 'wedding_date' },
 ]
 
+/** The events this invitation actually has, in render order. */
+export const activeEvents = (data: PearlFields): PearlEvent[] =>
+  PEARL_EVENTS.slice(0, Math.max(1, Math.min(PEARL_EVENTS.length, data.event_count ?? PEARL_EVENTS.length)))
+
 export const PEARL_DEFAULTS: PearlFields = {
   bride_name: 'Hafsa',
   groom_name: 'Farhan',
@@ -48,7 +55,7 @@ export const PEARL_DEFAULTS: PearlFields = {
   groom_full_name: 'Farhan',
   cover_intro: 'The wedding of',
   cover_hint: 'Scroll down to explore',
-  bride_parents: 'Together\nwith their families',
+  bride_parents: '',
   intro_line: '',
   bride_line: '',
   names_joiner: '&',
@@ -98,6 +105,7 @@ export const PEARL_DEFAULTS: PearlFields = {
   closing_line: 'With love and gratitude',
   rsvp_deadline: '2027-08-20',
   offset: '+01:00',
+  event_count: 3,
 }
 
 export const txt = (value: unknown) => String(value ?? '').trim()
@@ -138,7 +146,7 @@ export function eventEpoch(date: string | undefined, time: string | undefined, o
 
 /** Earliest of the three ceremonies, used by the countdown. */
 export function firstEvent(data: PearlFields): { wedding_date?: string; ceremony_time?: string } {
-  return PEARL_EVENTS
+  return activeEvents(data)
     .map(event => ({ wedding_date: data[event.date] as string, ceremony_time: evField(data, event, 'time') }))
     .filter(entry => parseDate(entry.wedding_date))
     .sort((a, b) => `${a.wedding_date}T${a.ceremony_time ?? ''}` < `${b.wedding_date}T${b.ceremony_time ?? ''}` ? -1 : 1)[0] ?? {}
@@ -146,7 +154,7 @@ export function firstEvent(data: PearlFields): { wedding_date?: string; ceremony
 
 /** "18–19 September 2027", collapsing shared month/year like the original. */
 export function dateRange(data: PearlFields, separator = '–') {
-  const dates = PEARL_EVENTS.map(event => data[event.date] as string).filter(value => parseDate(value)).sort()
+  const dates = activeEvents(data).map(event => data[event.date] as string).filter(value => parseDate(value)).sort()
   if (!dates.length) return ''
   const first = parseDate(dates[0])!
   const last = parseDate(dates.at(-1)!)!
@@ -174,7 +182,13 @@ export const httpsOnly = (value: unknown) => (typeof value === 'string' && /^htt
  * `events[0..2]`; the reception falls back to the order's own venue/date so a
  * single-event order still renders a complete invitation. */
 export function toPearlFields(details: InvitationData): PearlFields {
-  const [mehndi, nikah, reception] = details.events
+  // An order with no celebrations still shows one, built from its main details.
+  // Otherwise the slots follow the form exactly: 1 event -> 1 card.
+  const eventCount = Math.max(1, Math.min(PEARL_EVENTS.length, details.events.length))
+  const [mehndi = details.events.length ? undefined : {
+    title: PEARL_DEFAULTS.nikah_title, date: details.date, time: details.time,
+    venue: details.venue, address: details.address, map: details.map,
+  }, nikah, reception] = details.events
   const brideFirst = details.brideFirst !== false
   const first = brideFirst ? details.bride : details.groom
   const second = brideFirst ? details.groom : details.bride
@@ -186,20 +200,18 @@ export function toPearlFields(details: InvitationData): PearlFields {
   return {
     ...PEARL_DEFAULTS,
     offset: details.offset || PEARL_DEFAULTS.offset,
+    event_count: eventCount,
     bride_name: first,
     groom_name: second,
     bride_full_name: first,
     groom_full_name: second,
     monogram_bride: '',
     monogram_groom: '',
-    bride_parents: firstFamily || PEARL_DEFAULTS.bride_parents,
+    // Sits under the first name now, so no generic fallback line.
+    bride_parents: firstFamily,
     groom_parents: secondFamily,
-    // `intro_line` deliberately keeps its authored value and is NOT fed from
-    // `details.message`. The oval's wording is part of the design; the repo's
-    // welcome message is free text up to 2000 characters, and injecting it
-    // pushed the column past the oval frame. Only the couple's own details
-    // (names, families, dates, venues) are substituted into this section.
-    intro_line: PEARL_DEFAULTS.intro_line,
+    // The wording frame grows with its text, so the order's welcome message fits.
+    intro_line: details.message || PEARL_DEFAULTS.intro_line,
 
     mehndi_title: mehndi?.title || PEARL_DEFAULTS.mehndi_title,
     mehndi_date: mehndi?.date || PEARL_DEFAULTS.mehndi_date,
