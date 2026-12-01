@@ -53,6 +53,8 @@
 | `OrderFrameInvitation.tsx` | Iframe renderer for templates 9–14 with order personalization | High |
 | `templateCatalog.ts` | Loads template catalog from Supabase `invitation_templates` table | High |
 | `templateData.ts` | Sample/example invitation data per template | Medium |
+| `goldenOrder.ts` | Maps an order onto the wedding object used by golden templates | Medium |
+| `catalogText.tsx` | Catalogue text ids for golden sections; absent on experimental pages | Medium |
 | `textLayout.ts` | Text override schema reading/validation (version 1 format) | High |
 | `textLayoutDom.ts` | DOM utilities for text layout editing | Medium |
 | `legacyTextAdapters.ts` | Semantic text ID mappings for iframe templates 3–11 | Medium |

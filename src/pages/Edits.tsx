@@ -111,16 +111,27 @@ function EditsWorkspace() {
     let cancelled = false
     loadTemplateCatalog(false).then(data => {
       if (!cancelled) {
-        const tajmahal = data.some(template => template.id === 17) ? [] : [{
-          id: 17,
-          template_code: 'tajmahal',
-          name: 'Tajmahal',
-          category: 'Indian',
-          thumbnail_url: '/templates/tajmahal/assets/opening-poster.jpg',
-          preview_url: '/tajmahal',
-          is_active: false,
-        }]
-        setTemplates([...data, ...tajmahal].sort((a, b) => a.id - b.id))
+        const localFallbacks = [
+          data.some(template => template.id === 17) ? undefined : {
+            id: 17,
+            template_code: 'tajmahal',
+            name: 'Tajmahal',
+            category: 'Indian',
+            thumbnail_url: '/templates/tajmahal/assets/opening-poster.jpg',
+            preview_url: '/tajmahal',
+            is_active: false,
+          },
+          data.some(template => template.id === 19) ? undefined : {
+            id: 19,
+            template_code: 'punjabi-heritage',
+            name: 'Punjabi Heritage',
+            category: 'Indian',
+            thumbnail_url: '/templates/punjabi-heritage/opening-near.webp',
+            preview_url: '/punjabi-heritage',
+            is_active: false,
+          },
+        ].filter((template): template is NonNullable<typeof template> => Boolean(template))
+        setTemplates([...data, ...localFallbacks].sort((a, b) => a.id - b.id))
       }
     }).catch(fetchError => {
       if (!cancelled) setError(fetchError instanceof Error ? fetchError.message : 'Could not load templates.')

@@ -1,0 +1,172 @@
+/* Countdown — chahar-bagh court backdrop, shamsa plaques on a drawn rail in the upper plaster. */
+
+.sgn-host[data-section='countdown'] > .sgn-media--background {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+}
+@media (min-width: 720px) {
+  .sgn-host[data-section='countdown'] > .sgn-media--background {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+.sgn-countdown {
+  min-height: max(820px, 100svh);
+  justify-content: flex-start;
+  padding-top: 118px;
+  padding-bottom: 40svh;
+}
+.sgn-countdown .sgn-section__inner {
+  max-width: 400px;
+}
+.sgn-countdown__insha {
+  margin-bottom: 4px;
+  font-size: 30px;
+  line-height: 1.9;
+}
+.sgn-countdown .sgn-title {
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.15;
+}
+
+.sgn-countdown__plaques {
+  position: relative;
+  margin-top: 40px;
+}
+.sgn-countdown__rail {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 23px;
+  width: calc(100% + 16px);
+  max-width: none;
+  height: 40px;
+  overflow: visible;
+}
+.sgn-countdown__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  gap: 4px;
+}
+.sgn-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.sgn-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  filter: drop-shadow(0 10px 12px rgba(78, 91, 49, 0.2)) drop-shadow(0 1px 1px rgba(120, 92, 50, 0.3));
+}
+.sgn-medal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sgn-medal__stone {
+  fill: #fbf8f0;
+}
+.sgn-medal__lattice {
+  fill: none;
+  stroke: rgba(154, 120, 64, 0.55);
+  stroke-width: 0.6;
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: sgn-medal-turn 90s linear infinite;
+}
+.sgn-medal__bead {
+  fill: #d9bf84;
+  opacity: 0.85;
+}
+.sgn-medal__arc {
+  fill: none;
+  stroke: #f2dfae;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sgn-medal__arc.is-sweeping {
+  transition-duration: 1s;
+  transition-timing-function: linear;
+}
+.sgn-medal__dots {
+  fill: none;
+  stroke: rgba(154, 120, 64, 0.5);
+  stroke-width: 0.7;
+  stroke-dasharray: 0.01 2.2;
+  stroke-linecap: round;
+}
+.sgn-medal__face {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+@keyframes sgn-medal-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sgn-medal__lattice {
+    animation: none;
+  }
+}
+.sgn-unit__num {
+  position: relative;
+  display: block;
+  font-family: var(--sgn-font-display);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--sgn-text);
+}
+.sgn-unit__num.is-long {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.sgn-unit__label {
+  font-family: var(--sgn-font-caps);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  color: var(--sgn-gold-deep);
+}
+
+.sgn-countdown__ended {
+  margin: 36px 0 0;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-size: 24px;
+  color: var(--sgn-sage-deep);
+}
+
+@media (max-width: 360px) {
+  .sgn-medal {
+    width: 72px;
+    height: 72px;
+  }
+  .sgn-unit__num {
+    font-size: 23px;
+  }
+  .sgn-unit__num.is-long {
+    font-size: 19px;
+  }
+}

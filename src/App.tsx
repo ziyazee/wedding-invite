@@ -25,6 +25,7 @@ const MandapAtDuskPreview = lazySitePage(() => import('./pages/MandapAtDuskPrevi
 const Mahal = lazySitePage(() => import('./templates/Mahal'))
 const Tajmahal = lazySitePage(() => import('./templates/Tajmahal'))
 const Kerala = lazySitePage(() => import('./templates/Kerala'))
+const PunjabiHeritagePreview = lazy(() => import('./pages/PunjabiHeritagePreview'))
 // Testing templates
 const MaroonLetter = lazySitePage(() => import('./pages/MaroonLetter'))
 const EmeraldParchment = lazySitePage(() => import('./pages/EmeraldParchment'))
@@ -60,6 +61,14 @@ const PunjabiJourney = lazy(() => import('./experimental-template/punjabi-journe
 const PunjabiStory = lazy(() => import('./experimental-template/punjabi-story'))
 const PunjabiHeritage = lazy(() => import('./experimental-template/punjabi-heritage'))
 const MuslimRoyal = lazy(() => import('./experimental-template/muslim-royal'))
+const KeralaNikah = lazy(() => import('./experimental-template/kerala-nikah'))
+const RoyalHindu = lazy(() => import('./experimental-template/royal-hindu'))
+const ArabesqueNikah = lazy(() => import('./experimental-template/arabesque-nikah'))
+const Botanical = lazy(() => import('./experimental-template/botanical'))
+const SageGardenNikah = lazy(() => import('./experimental-template/sage-garden-nikah'))
+const MuslimWed = lazy(() => import('./experimental-template/muslim-wed'))
+const PalaceWalk = lazy(() => import('./experimental-template/palace-walk'))
+const SantoriniBlue = lazy(() => import('./experimental-template/santorini-blue'))
 const GeneratedInvitation = lazy(() => import('./pages/GeneratedInvitation'))
 const StoreLanding = lazy(() => import('./pages/StoreLanding'))
 const CompanyPreview = lazy(() => import('./pages/CompanyPreview'))
@@ -161,6 +170,7 @@ export default function App() {
       <Route path="/mahal" element={<Mahal />} />
       <Route path="/tajmahal" element={<Tajmahal />} />
       <Route path="/kerala" element={<Kerala />} />
+      <Route path="/punjabi-heritage" element={<PunjabiHeritagePreview />} />
       {/* Testing templates */}
       <Route path="/maroon-letter" element={<MaroonLetter />} />
       <Route path="/emerald-parchment" element={<EmeraldParchment />} />
@@ -196,6 +206,14 @@ export default function App() {
       <Route path="/experimental/punjabi-story" element={<PunjabiStory />} />
       <Route path="/experimental/punjabi-heritage" element={<PunjabiHeritage />} />
       <Route path="/experimental/muslim-royal" element={<MuslimRoyal />} />
+      <Route path="/experimental/kerala-nikah" element={<KeralaNikah />} />
+      <Route path="/experimental/royal-hindu" element={<RoyalHindu />} />
+      <Route path="/experimental/arabesque-nikah" element={<ArabesqueNikah />} />
+      <Route path="/experimental/botanical" element={<Botanical />} />
+      <Route path="/experimental/sage-garden-nikah" element={<SageGardenNikah />} />
+      <Route path="/experimental/muslim-wed" element={<MuslimWed />} />
+      <Route path="/experimental/palace-walk" element={<PalaceWalk />} />
+      <Route path="/experimental/santorini-blue" element={<SantoriniBlue />} />
       {/* Resolves both legacy orderId/names and fallback names/orderId by the full path. */}
       <Route path="/:orderNumber/:slug" element={<GeneratedInvitation />} />
       <Route path="/:slug" element={<SingleSegmentRoute />} />

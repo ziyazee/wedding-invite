@@ -1,0 +1,388 @@
+/* Sage Garden Nikah — core styles. Prefix sgn- / --sgn-. Variables come from core/theme.ts via ThemeRoot.
+   No :root / html / body selectors. */
+
+.sgn-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--sgn-bg);
+  color: var(--sgn-text);
+  font-family: var(--sgn-font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+.sgn-page *,
+.sgn-page *::before,
+.sgn-page *::after {
+  box-sizing: border-box;
+}
+/* faint lime-plaster grain over the whole page */
+.sgn-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background:
+    radial-gradient(1200px 600px at 12% 8%, rgba(255, 253, 246, 0.9), transparent 60%),
+    radial-gradient(900px 700px at 90% 40%, rgba(237, 229, 214, 0.7), transparent 65%);
+}
+
+/* ── Host: wrapper the renderer puts around every section ── */
+.sgn-host {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.sgn-host > .sgn-section,
+.sgn-host > .sgn-host__banner {
+  position: relative;
+  z-index: 2;
+}
+.sgn-host.has-media > .sgn-media--background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.sgn-host.has-media > .sgn-section {
+  background: transparent;
+}
+/* Portrait scenes become a centred plate on wide screens instead of a cropped strip. */
+@media (min-width: 720px) {
+  .sgn-host.has-media > .sgn-media--background {
+    left: 50%;
+    right: auto;
+    width: min(100%, 70svh);
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+.sgn-host__banner {
+  padding: 56px 24px 0;
+}
+.sgn-host__banner .sgn-media {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ── Shared section frame ── */
+.sgn-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 104px 24px;
+  text-align: center;
+}
+.sgn-section__inner {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── Shared type ── */
+.sgn-eyebrow {
+  margin: 0 0 18px;
+  font-family: var(--sgn-font-caps);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  text-transform: uppercase;
+  color: var(--sgn-gold-deep);
+}
+.sgn-title {
+  margin: 0;
+  font-family: var(--sgn-font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 9vw, 46px);
+  line-height: 1.1;
+  color: var(--sgn-text);
+}
+.sgn-title em {
+  font-style: italic;
+  color: var(--sgn-sage);
+}
+.sgn-lede {
+  margin: 18px 0 0;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--sgn-text-soft);
+}
+.sgn-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--sgn-text-muted);
+}
+.sgn-word {
+  display: inline-block;
+  white-space: pre;
+}
+/* Arabic: whole blocks only, RTL, never tracked, uppercased or split. */
+.sgn-arabic {
+  margin: 0;
+  font-family: var(--sgn-font-arabic);
+  font-weight: 400;
+  line-height: 2.05;
+  letter-spacing: 0;
+  text-transform: none;
+  word-spacing: 0.04em;
+  color: var(--sgn-gold-deep);
+}
+.sgn-caps {
+  font-family: var(--sgn-font-caps);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ── Divider frame + draw-on strokes ── */
+.sgn-divider {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  margin: -26px 0;
+  pointer-events: none;
+}
+.sgn-divider svg {
+  display: block;
+  overflow: visible;
+}
+.sgn-draw {
+  fill: none;
+  stroke: var(--sgn-gold);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+.sgn-draw--sage {
+  stroke: var(--sgn-sage);
+}
+.sgn-draw--fine {
+  stroke-width: 0.7;
+  opacity: 0.8;
+}
+.sgn-fill-gold {
+  fill: var(--sgn-gold);
+}
+.sgn-fill-sage {
+  fill: var(--sgn-sage);
+}
+
+/* ── Shamsa rosette (sections/ornaments.tsx) ── */
+.sgn-shamsa {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.sgn-shamsa > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sgn-shamsa__stone {
+  fill: var(--sgn-bg-elevated);
+  stroke: var(--sgn-gold);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sgn-shamsa__ring {
+  fill: none;
+  stroke: var(--sgn-gold);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.sgn-shamsa__ring--fine {
+  stroke-width: 0.6;
+  opacity: 0.6;
+}
+.sgn-shamsa__inlay {
+  fill: rgba(102, 117, 56, 0.12);
+  stroke: var(--sgn-sage);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sgn-shamsa__face {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Shared pills (map, calendar, directions) ── */
+.sgn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.sgn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 15px;
+  border: 1px solid var(--sgn-line-strong);
+  border-radius: 999px;
+  background: rgba(251, 249, 244, 0.9);
+  color: var(--sgn-text-soft);
+  font: 500 11px/1 var(--sgn-font-body);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.sgn-pill svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sgn-pill:hover {
+  border-color: var(--sgn-sage);
+  background: var(--sgn-sage);
+  color: var(--sgn-jasmine);
+}
+.sgn-pill:focus-visible {
+  outline: 2px solid var(--sgn-sage);
+  outline-offset: 2px;
+}
+
+/* ── Media slot ── */
+.sgn-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--sgn-bg-deep);
+}
+.sgn-media--background {
+  width: 100%;
+  height: 100%;
+}
+.sgn-media__inner {
+  position: absolute;
+  inset: 0;
+}
+.sgn-media__inner.is-parallax {
+  inset: -8% 0;
+  will-change: transform;
+}
+.sgn-media__el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sgn-media--banner {
+  aspect-ratio: 4 / 5;
+}
+.sgn-media__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sgn-media__scrim--soft {
+  background: linear-gradient(to bottom, rgba(246, 242, 234, 0.55), rgba(246, 242, 234, 0.25) 40%, rgba(246, 242, 234, 0.6));
+}
+.sgn-media__scrim--strong {
+  background: linear-gradient(to bottom, rgba(246, 242, 234, 0.85), rgba(246, 242, 234, 0.7) 50%, rgba(246, 242, 234, 0.88));
+}
+
+/* ── Ambient particles ── */
+.sgn-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sgn-particle {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.sgn-particle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Music button: a small brass-ringed limestone roundel ── */
+.sgn-music {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--sgn-line-strong);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf6, #efe7d8);
+  box-shadow:
+    inset 0 0 0 3px rgba(251, 249, 244, 0.9),
+    inset 0 0 0 4px rgba(154, 120, 64, 0.32),
+    0 6px 16px -8px rgba(47, 58, 39, 0.45);
+  color: var(--sgn-sage);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+.sgn-music:hover {
+  border-color: var(--sgn-gold);
+  color: var(--sgn-gold-deep);
+}
+.sgn-music:focus-visible {
+  outline: 2px solid var(--sgn-sage);
+  outline-offset: 3px;
+}
+.sgn-music__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.sgn-music__bars i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  background: currentColor;
+  transform-origin: bottom;
+}
+.sgn-music.is-playing .sgn-music__bars i {
+  animation: sgn-bars 1s ease-in-out infinite;
+}
+.sgn-music.is-playing .sgn-music__bars i:nth-child(2) { animation-delay: 0.18s; }
+.sgn-music.is-playing .sgn-music__bars i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes sgn-bars {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(2.4); }
+}
+
+/* ── Reduced motion: no ambient CSS animation anywhere in the page ── */
+@media (prefers-reduced-motion: reduce) {
+  .sgn-page *,
+  .sgn-page *::before,
+  .sgn-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

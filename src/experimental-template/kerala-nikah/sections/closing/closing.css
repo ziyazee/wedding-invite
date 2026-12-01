@@ -1,0 +1,105 @@
+/* Closing — painted arch over the backwater; the dua sits in the arch sky. */
+
+.kn-closing {
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 9 / 16;
+  justify-content: flex-start;
+  overflow: hidden;
+  background: var(--kn-bg-deep);
+}
+/* Overscan: the far plate lags the page most, so it extends well past the section. */
+.kn-closing__layer {
+  position: absolute;
+  left: 0;
+  top: -11%;
+  width: 100%;
+  height: 122%;
+  object-fit: cover;
+  z-index: 0;
+}
+/* Reflected-sunset shimmer on the water (about 70–83% of the painting). */
+.kn-closing__water {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 70%;
+  height: 13%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.kn-closing__shimmer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 224, 160, 0.55), rgba(255, 224, 160, 0) 70%);
+  mix-blend-mode: screen;
+}
+/* The top edge dissolves into the RSVP section above. */
+.kn-closing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--kn-bg-deep), rgba(243, 234, 216, 0));
+}
+.kn-closing__inner {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  margin-top: 31%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.kn-closing__eyebrow {
+  margin: 0;
+  font-family: var(--kn-font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 7.4vw, 32px);
+  line-height: 1.05;
+  color: var(--kn-emerald-deep);
+}
+.kn-closing__rule {
+  margin: 4px 0 4px;
+  overflow: visible;
+}
+.kn-closing__rule .kn-draw { stroke: var(--kn-gold); }
+.kn-closing__dua {
+  margin: 0 0 8px;
+  font-family: var(--kn-font-arabic);
+  font-size: clamp(17px, 5vw, 21px);
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--kn-text);
+}
+.kn-closing__blessing {
+  margin: 0 0 10px;
+  font-style: italic;
+  font-size: clamp(13px, 3.8vw, 15px);
+  line-height: 1.45;
+  color: var(--kn-text-muted);
+}
+.kn-closing__sign {
+  margin: 0;
+  font-family: var(--kn-font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 6.8vw, 30px);
+  line-height: 1.12;
+  color: var(--kn-laterite);
+}
+.kn-closing__date {
+  margin: 8px 0 0;
+  font-family: var(--kn-font-caps);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--kn-text);
+}

@@ -1,0 +1,182 @@
+/* Celebrations — a garland header, then marble occasion cards linked by a gold thread.
+   Cards are content-driven: long titles, venues or descriptions simply make a card taller. */
+
+.mw-celebrations {
+  padding-top: 56px;
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 0%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%),
+    var(--mw-bg);
+}
+.mw-celebrations__garland {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  margin: -12px auto 28px;
+  filter: drop-shadow(0 8px 12px rgba(30, 45, 34, 0.12));
+}
+.mw-celebrations__head {
+  margin-bottom: 64px;
+}
+.mw-celebrations__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  width: 100%;
+  max-width: 420px;
+}
+.mw-celebrations__thread {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--mw-gold) 6%, var(--mw-gold) 94%, transparent);
+  transform-origin: top;
+  opacity: 0.55;
+}
+
+/* ── Occasion card ── */
+.mw-occasion {
+  padding: 58px 28px 40px;
+  margin-top: 28px;
+}
+.mw-occasion__plaque {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 64px;
+  height: 70px;
+  transform: translateX(-50%);
+  border: 1px solid var(--mw-gold);
+  border-radius: 32px 32px 3px 3px;
+  background: linear-gradient(180deg, #fffdf8, #efe8d8);
+  box-shadow: inset 0 0 0 3px #fbf9f4, inset 0 0 0 4px rgba(158, 123, 56, 0.35), 0 8px 16px -10px rgba(30, 45, 34, 0.45);
+}
+.mw-occasion__day {
+  margin-top: 6px;
+  font-family: var(--mw-font-display);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--mw-gold-deep);
+}
+.mw-occasion__month {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--mw-text-muted);
+}
+.mw-occasion__corner {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 1;
+  width: 88px;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.95;
+}
+.mw-occasion__body {
+  position: relative;
+  z-index: 2;
+}
+.mw-occasion__motif {
+  display: block;
+  margin: 0 auto 10px;
+  overflow: visible;
+}
+.mw-occasion__title {
+  margin: 0;
+  font-family: var(--mw-font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 7.4vw, 30px);
+  line-height: 1.15;
+  color: var(--mw-text);
+  overflow-wrap: anywhere;
+}
+.mw-occasion__when {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  color: var(--mw-gold);
+}
+.mw-occasion__time {
+  white-space: nowrap;
+}
+.mw-occasion__venue {
+  margin: 16px 0 0;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--mw-text-soft);
+}
+.mw-occasion__address {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mw-text-muted);
+}
+.mw-occasion__desc {
+  margin: 12px auto 0;
+  max-width: 30ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mw-text-muted);
+}
+
+/* ── Actions ── */
+.mw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 0 18px;
+}
+.mw-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid var(--mw-line-strong);
+  border-radius: 999px;
+  background: rgba(251, 249, 244, 0.9);
+  color: var(--mw-text-soft);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.mw-pill:hover {
+  background: var(--mw-gold);
+  border-color: var(--mw-gold);
+  color: var(--mw-bg-elevated);
+}
+.mw-pill:focus-visible {
+  outline: 2px solid var(--mw-gold);
+  outline-offset: 2px;
+}
+.mw-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

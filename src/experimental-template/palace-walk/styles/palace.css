@@ -1,0 +1,890 @@
+/* Palace Walk — stage, track, rooms. Tokens come from core/theme.ts as --pw-* variables. */
+
+.pw-page {
+  background: var(--pw-bg);
+  color: var(--pw-text);
+  font-family: var(--pw-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Stage: phone-shaped camera, plates are 9:16 boxes covering it ── */
+.pw-walk {
+  position: relative;
+}
+.pw-stage {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+  background: var(--pw-bg-deep);
+}
+.pw-plate {
+  --plate-w: max(100cqw, 56.25cqh);
+  --plate-h: max(100cqh, 177.7778cqw);
+  position: absolute;
+  left: calc((100cqw - var(--plate-w)) / 2);
+  top: calc((100cqh - var(--plate-h)) / 2);
+  width: var(--plate-w);
+  height: var(--plate-h);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+}
+.pw-plate > .pw-plate__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pw-fore {
+  display: block;
+  visibility: hidden;
+}
+
+/* ── Courtyard water: wavering reflection, glints, breathing fountain ── */
+.pw-water,
+.pw-water__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pw-water__glints {
+  opacity: 0.38;
+}
+.pw-fountain {
+  position: absolute;
+  container-type: size;
+}
+.pw-fountain__jet {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 7%;
+  height: 57%;
+  margin-left: -3.5%;
+  border-radius: 50% 50% 40% 40% / 75% 75% 25% 25%;
+  background: linear-gradient(to top, rgba(255, 244, 226, 0.95), rgba(255, 228, 196, 0.6) 55%, rgba(255, 236, 210, 0));
+  filter: blur(0.5px);
+  transform-origin: 50% 100%;
+  animation: pw-jet 1.7s ease-in-out infinite alternate;
+}
+.pw-fountain__jet--side {
+  width: 3.5%;
+  height: 36%;
+  margin-left: -1.75%;
+  opacity: 0.55;
+  rotate: -16deg;
+  animation-duration: 1.3s;
+  animation-delay: -0.4s;
+}
+.pw-fountain__jet--right {
+  rotate: 16deg;
+  animation-delay: -0.9s;
+}
+.pw-fountain__drop {
+  --side: -1;
+  --spread: calc(6cqw + var(--i) * 1.8cqw);
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 1cqw;
+  height: 1.4cqw;
+  margin-left: -0.5cqw;
+  border-radius: 50%;
+  background: rgba(255, 240, 216, 0.88);
+  opacity: 0;
+  animation: pw-drop 1.2s cubic-bezier(0.5, 0, 0.85, 0.5) infinite;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+.pw-fountain__drop:nth-of-type(odd) {
+  --side: 1;
+}
+.pw-fountain__ring {
+  position: absolute;
+  left: 0;
+  top: 72%;
+  width: 100%;
+  height: 29%;
+  border: 1.5px solid rgba(255, 232, 200, 0.65);
+  border-radius: 50%;
+  opacity: 0;
+  animation: pw-ring 3.9s ease-out infinite;
+}
+@keyframes pw-jet {
+  from { transform: scale(1.04, 0.86); opacity: 0.85; }
+  to { transform: scale(0.92, 1.06); opacity: 1; }
+}
+@keyframes pw-drop {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.7; }
+  30% { transform: translate(calc(var(--side) * var(--spread) * 0.4), -3cqh); }
+  80% { opacity: 0.55; }
+  100% { transform: translate(calc(var(--side) * var(--spread)), 48cqh); opacity: 0; }
+}
+@keyframes pw-ring {
+  0% { transform: scale(0.22); opacity: 0.85; }
+  100% { transform: scale(1.05); opacity: 0; }
+}
+
+/* ── Gate curtain: ivory silk in the doorway, gathered to the jambs when opened ── */
+.pw-curtain {
+  position: absolute;
+  overflow: hidden;
+}
+.pw-curtain__half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.55), transparent 24%, transparent 78%, rgba(120, 96, 52, 0.18)),
+    repeating-linear-gradient(
+      90deg,
+      #f4ecdc 0px,
+      #fbf6ec 9px,
+      #ece1cb 19px,
+      #f7f0e2 28px,
+      #f4ecdc 36px
+    );
+  transition: transform 2.4s cubic-bezier(0.65, 0, 0.25, 1), filter 2.4s ease;
+}
+.pw-curtain__half--left {
+  left: 0;
+  transform-origin: 0 50%;
+  box-shadow: inset -1px 0 0 rgba(198, 164, 94, 0.9), inset -10px 0 18px -10px rgba(90, 67, 24, 0.35);
+}
+.pw-curtain__half--right {
+  right: 0;
+  transform-origin: 100% 50%;
+  box-shadow: inset 1px 0 0 rgba(198, 164, 94, 0.9), inset 10px 0 18px -10px rgba(90, 67, 24, 0.35);
+}
+.pw-stage.is-open .pw-curtain__half {
+  transform: scaleX(0.07);
+  filter: brightness(0.94);
+}
+
+/* ── Overlays: content painted onto a room, in plate coordinates ── */
+.pw-overlays {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  margin-top: -100svh;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+.pw-overlay {
+  visibility: hidden;
+}
+
+/* ── Track: normal-flow content scrolling over the stage ── */
+.pw-track {
+  position: relative;
+  z-index: 2;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.pw-rest:not(.pw-rest--gate) > * {
+  pointer-events: auto;
+}
+.pw-rest {
+  position: relative;
+  min-height: 100svh;
+  padding: 72svh 0 28svh;
+}
+.pw-rest--gate {
+  height: 100svh;
+  min-height: 0;
+  padding: 0;
+}
+.pw-rest--last {
+  height: 100svh;
+  min-height: 0;
+  padding: 0;
+}
+.pw-travel {
+  height: 140svh;
+  pointer-events: none;
+}
+
+/* ── Room I: the gate ── */
+.pw-gate {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+.pw-gate__bismillah,
+.pw-gate__names {
+  position: absolute;
+  left: 50%;
+  width: 100cqw;
+  transform: translateX(-50%);
+}
+.pw-gate__bismillah {
+  top: 6.5%;
+  margin: 0;
+  font-family: var(--pw-font-arabic);
+  font-size: clamp(22px, 3.4svh, 30px);
+  line-height: 1.6;
+  color: var(--pw-text-soft);
+  animation: pw-fade 2.4s 0.3s both;
+}
+.pw-gate__door {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+.pw-seal {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: var(--pw-gold-deep);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.7s ease, filter 0.7s ease;
+}
+/* entrance on the children: the button's own opacity is free for the open transition */
+.pw-seal > * {
+  animation: pw-fade 1.8s 0.9s both;
+}
+.pw-seal:focus-visible {
+  outline: 2px solid var(--pw-gold-bright);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.pw-seal__eyebrow,
+.pw-seal__cta {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--pw-gold-deep);
+}
+.pw-eyebrow,
+.pw-panel__label {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pw-gold-dim);
+}
+.pw-seal__mark {
+  width: min(108px, 14svh);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 18px rgba(90, 67, 24, 0.28));
+}
+.pw-seal__mark circle {
+  fill: #fbf6ea;
+  stroke: var(--pw-gold-bright);
+  stroke-width: 1.4;
+}
+.pw-seal__mark .pw-seal__inner {
+  fill: none;
+  stroke: var(--pw-gold);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 3;
+}
+.pw-seal__mark text {
+  font-family: var(--pw-font-display);
+  font-size: 38px;
+  font-weight: 500;
+  fill: var(--pw-gold-deep);
+}
+.pw-seal__mark .pw-seal__amp {
+  font-size: 18px;
+  font-style: italic;
+  fill: var(--pw-gold);
+}
+.pw-seal > .pw-seal__cta {
+  animation: pw-fade 1.8s 0.9s both, pw-breathe 2.8s 2.7s ease-in-out infinite;
+}
+.pw-gate.is-open .pw-seal {
+  opacity: 0;
+  filter: blur(6px);
+  pointer-events: none;
+}
+.pw-gate__hint {
+  position: absolute;
+  bottom: 8%;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(251, 249, 244, 0.78);
+  backdrop-filter: blur(6px);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pw-text-soft);
+  opacity: 0;
+  transition: opacity 1s ease 2s;
+}
+.pw-gate.is-open .pw-gate__hint {
+  opacity: 1;
+}
+.pw-gate__names {
+  top: 85.5%;
+  animation: pw-fade 2s 0.6s both;
+}
+.pw-gate__names h1 {
+  margin: 0;
+  font-family: var(--pw-font-display);
+  font-size: clamp(34px, 5.2svh, 46px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pw-text);
+  text-shadow: 0 0 18px rgba(251, 249, 244, 0.9);
+}
+.pw-gate__names h1 span {
+  font-style: italic;
+  color: var(--pw-gold);
+}
+.pw-gate__names p {
+  margin: 10px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pw-text-muted);
+}
+
+/* ── Panels: arch-topped alabaster, echoing the doorways ── */
+.pw-panel {
+  position: relative;
+  width: min(84%, 340px);
+  margin: 0 auto 34px;
+  padding: 64px 26px 34px;
+  text-align: center;
+  background: rgba(251, 249, 244, 0.88);
+  backdrop-filter: blur(10px) saturate(1.05);
+  border: 1px solid var(--pw-line);
+  border-radius: 170px 170px 6px 6px;
+  box-shadow: 0 24px 50px -26px rgba(30, 45, 34, 0.45);
+}
+.pw-panel::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--pw-line);
+  border-radius: 164px 164px 3px 3px;
+  pointer-events: none;
+}
+.pw-panel--intro p {
+  margin: 0;
+  font-family: var(--pw-font-display);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--pw-text-soft);
+}
+.pw-panel--family h2 {
+  margin: 0 0 14px;
+  font-family: var(--pw-font-display);
+  font-size: 29px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.pw-panel--family .pw-panel__label {
+  margin: 0 0 10px;
+}
+.pw-panel__parent {
+  margin: 4px 0 0;
+  font-family: var(--pw-font-display);
+  font-size: 17px;
+  color: var(--pw-text-soft);
+}
+.pw-panel__join {
+  position: absolute;
+  left: 50%;
+  bottom: -38px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  border: 1px solid var(--pw-line-strong);
+  border-radius: 50%;
+  background: var(--pw-bg-elevated);
+  font-family: var(--pw-font-display);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--pw-gold);
+}
+
+/* ── Room III: countdown ── */
+.pw-panel--count {
+  padding-top: 70px;
+}
+.pw-count {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 16px 0 0;
+}
+.pw-count div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.pw-count dd {
+  margin: 0;
+  font-family: var(--pw-font-display);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.pw-count dt {
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pw-text-muted);
+}
+
+/* ── Plaque: a room's heading, a small ivory tablet ── */
+.pw-plaque {
+  width: max-content;
+  max-width: 84%;
+  margin: 0 auto 30px;
+  padding: 14px 28px 16px;
+  text-align: center;
+  background: rgba(251, 249, 244, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--pw-line-strong);
+  border-radius: 999px;
+  box-shadow: 0 16px 36px -22px rgba(30, 45, 34, 0.45);
+}
+.pw-plaque .pw-eyebrow {
+  margin: 0 0 4px;
+}
+.pw-plaque h2 {
+  margin: 0;
+  font-family: var(--pw-font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* ── Buttons ── */
+.pw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.pw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--pw-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pw-gold-deep);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.pw-btn:hover {
+  background: rgba(198, 164, 94, 0.12);
+  border-color: var(--pw-gold-bright);
+}
+.pw-btn:focus-visible {
+  outline: 2px solid var(--pw-gold-bright);
+  outline-offset: 2px;
+}
+.pw-btn--quiet {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pw-btn--solid {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border-color: var(--pw-gold-deep);
+  background: var(--pw-gold-deep);
+  color: var(--pw-bg-elevated);
+  font-size: 12px;
+}
+.pw-btn--solid:hover {
+  background: var(--pw-text);
+}
+.pw-btn--solid:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Room IV: events ── */
+.pw-panel--event {
+  padding-top: 40px;
+}
+.pw-event__date {
+  display: grid;
+  justify-items: center;
+  margin: 0 0 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pw-gold-dim);
+}
+.pw-event__date span {
+  font-family: var(--pw-font-display);
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--pw-gold);
+}
+.pw-panel--event h3 {
+  margin: 0 0 10px;
+  font-family: var(--pw-font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.pw-event__when {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pw-text-soft);
+}
+.pw-event__venue {
+  margin: 0;
+  font-family: var(--pw-font-display);
+  font-size: 19px;
+  font-weight: 500;
+}
+.pw-event__address,
+.pw-event__desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--pw-text-muted);
+}
+.pw-event__desc {
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* ── Room V: RSVP ── */
+.pw-panel--rsvp {
+  padding: 56px 24px 28px;
+  text-align: left;
+}
+.pw-rsvp {
+  display: grid;
+  gap: 18px;
+}
+.pw-field {
+  display: grid;
+  gap: 6px;
+}
+.pw-field span,
+.pw-choice legend {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pw-gold-dim);
+}
+.pw-field input,
+.pw-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--pw-line-strong);
+  border-radius: 10px;
+  background: var(--pw-bg-elevated);
+  color: var(--pw-text);
+  font: inherit;
+  font-size: 16px;
+}
+.pw-field input:focus-visible,
+.pw-field select:focus-visible {
+  outline: 2px solid var(--pw-gold-bright);
+  outline-offset: 1px;
+}
+.pw-choice {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pw-choice legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.pw-choice label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.pw-choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.pw-choice label span {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--pw-line-strong);
+  border-radius: 10px;
+  font-family: var(--pw-font-display);
+  font-size: 18px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.pw-choice input:checked + span {
+  border-color: var(--pw-gold);
+  background: rgba(198, 164, 94, 0.16);
+}
+.pw-choice input:focus-visible + span {
+  outline: 2px solid var(--pw-gold-bright);
+  outline-offset: 2px;
+}
+.pw-rsvp__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pw-error);
+}
+.pw-rsvp__thanks {
+  text-align: center;
+}
+.pw-rsvp__thanks h3 {
+  margin: 0 0 10px;
+  font-family: var(--pw-font-display);
+  font-size: 30px;
+  font-weight: 500;
+}
+.pw-rsvp__thanks p {
+  margin: 0;
+  font-family: var(--pw-font-display);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--pw-text-soft);
+}
+
+/* ── Room VI: balcony, written into the night sky ── */
+.pw-balcony {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  color: #f6f0e2;
+}
+.pw-balcony__sky,
+.pw-balcony__again {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.pw-balcony__sky {
+  top: 19%;
+  width: min(100cqw, 360px);
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+.pw-balcony__blessing {
+  margin: 0;
+  font-family: var(--pw-font-display);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.5;
+  color: rgba(246, 240, 226, 0.92);
+}
+.pw-balcony__names {
+  margin: 22px 0 18px;
+  font-family: var(--pw-font-display);
+  font-size: clamp(38px, 5.6svh, 50px);
+  line-height: 1;
+  text-shadow: 0 0 24px rgba(10, 40, 40, 0.6);
+}
+.pw-balcony__names span {
+  font-style: italic;
+  color: var(--pw-gold-bright);
+}
+.pw-balcony__note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(246, 240, 226, 0.78);
+}
+.pw-balcony__again {
+  top: 87%;
+  padding: 10px 18px;
+  border: 1px solid rgba(198, 164, 94, 0.7);
+  border-radius: 999px;
+  background: rgba(251, 249, 244, 0.82);
+  backdrop-filter: blur(6px);
+  color: var(--pw-gold-deep);
+  font: inherit;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.pw-balcony__again:focus-visible {
+  outline: 2px solid var(--pw-gold-bright);
+  outline-offset: 3px;
+}
+
+/* ── Room indicator ── */
+.pw-rooms {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 50;
+  animation: pw-fade 1s 1.2s both;
+}
+.pw-rooms__pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px 0 5px;
+  border: 1px solid var(--pw-line-strong);
+  border-radius: 999px;
+  background: rgba(251, 249, 244, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--pw-text);
+  font: inherit;
+  cursor: pointer;
+}
+.pw-rooms__num {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--pw-line-strong);
+  border-radius: 50%;
+  font-family: var(--pw-font-display);
+  font-size: 13px;
+  color: var(--pw-gold-deep);
+}
+.pw-rooms__label {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.pw-rooms__list {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  min-width: 210px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--pw-line);
+  border-radius: 14px;
+  background: rgba(251, 249, 244, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -20px rgba(30, 45, 34, 0.4);
+}
+.pw-rooms__list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--pw-text-soft);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.pw-rooms__list button[aria-current] {
+  background: var(--pw-bg-deep);
+  color: var(--pw-text);
+}
+.pw-rooms button:focus-visible {
+  outline: 2px solid var(--pw-gold-bright);
+  outline-offset: 2px;
+}
+
+/* ── Music ── */
+.pw-music {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--pw-line-strong);
+  border-radius: 50%;
+  background: rgba(251, 249, 244, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--pw-gold-deep);
+  cursor: pointer;
+}
+.pw-music:focus-visible {
+  outline: 2px solid var(--pw-gold-bright);
+  outline-offset: 3px;
+}
+.pw-music__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.pw-music__bars i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  background: currentColor;
+  transform-origin: bottom;
+}
+.pw-music.is-playing .pw-music__bars i {
+  animation: pw-bars 1s ease-in-out infinite;
+}
+.pw-music.is-playing .pw-music__bars i:nth-child(2) { animation-delay: 0.18s; }
+.pw-music.is-playing .pw-music__bars i:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes pw-bars {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(2.4); }
+}
+@keyframes pw-fade {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes pw-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-page *,
+  .pw-page *::before,
+  .pw-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

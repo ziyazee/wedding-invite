@@ -1,0 +1,84 @@
+.an-farewell {
+  min-height: max(96svh, 620px);
+  justify-content: flex-start;
+  padding: clamp(54px, 10svh, 112px) 0 max(46svh, 280px);
+  background: var(--an-bg);
+  overflow: hidden;
+}
+
+.an-farewell__painting {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent, black 13%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.an-farewell__supper,
+.an-farewell__linen {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  display: block;
+}
+
+.an-farewell__supper {
+  top: -18px;
+  height: calc(100% + 24px);
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.an-farewell__linen {
+  bottom: -42px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.an-farewell__letter {
+  position: relative;
+  width: min(77%, 30rem);
+  text-wrap: balance;
+  color: var(--an-text);
+  text-shadow: 0 1px 7px var(--an-bg-deep);
+}
+
+.an-farewell__vine {
+  display: block;
+  width: 70px;
+  height: auto;
+  margin: 0 auto 15px;
+}
+
+.an-farewell__blessing {
+  margin: 0;
+  font: italic 400 clamp(24px, 6.4vw, 34px)/1.23 var(--an-font-display);
+}
+
+.an-farewell__signature {
+  margin: 18px 0 4px;
+  color: var(--an-text-soft);
+  font: 500 clamp(28px, 8vw, 43px)/1.12 var(--an-font-display);
+  overflow-wrap: anywhere;
+}
+
+.an-farewell__date {
+  color: var(--an-gold-bright);
+  font: 500 12px/1.6 var(--an-font-body);
+  letter-spacing: .12em;
+}
+
+.an-farewell__note {
+  font: 400 15px/1.45 var(--an-font-body);
+  margin: 1em auto 0;
+  color: var(--an-text-soft);
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .an-farewell__linen {
+    max-height: 34svh;
+    object-fit: cover;
+    object-position: center top;
+  }
+}

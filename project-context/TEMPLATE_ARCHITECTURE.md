@@ -145,6 +145,10 @@ public/templates/
 9. **Text adapters**: If iframe-based, add mappings in `legacyTextAdapters.ts`
 10. **Apply design rules**: Implement Names Fit, Card Content Fit, etc. as needed
 
+### Golden catalogue adapter
+
+Golden experimental templates can enter the catalogue without a rewrite. `goldenOrder.ts` maps `InvitationData` onto the shared wedding object (names, two-line families, events, message, dress, gift, music). `catalogText.tsx` adds `t{id}.*` text ids only when a catalogue provider is present, so `/experimental/...` keeps its sample. The first template on this path is Punjabi Heritage, template 19, route `/punjabi-heritage`. It stays `is_active=false` until `202612010001_add_punjabi_heritage_template.sql` is applied and the row is activated.
+
 ## Edge Functions (Translation)
 
 ### `openai-translate-invitation`

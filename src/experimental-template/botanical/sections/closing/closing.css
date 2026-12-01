@@ -1,0 +1,170 @@
+/* Closing — 9:16 sanctuary stage; text lives in the olive oval (x ~16–84%, y ~13–73% of the art),
+   cream ink over a soft darkening so every line clears the plaster. Colophon on paper below. */
+
+.bt-closing {
+  padding: 0 0 72px;
+}
+.bt-closing__stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 9 / 17.5;
+  margin: 0 auto;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.bt-closing__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+/* a breath of shade inside the oval so cream ink holds against the brighter plaster */
+.bt-closing__stage::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 17%;
+  bottom: 33%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 48, 28, 0.32), rgba(40, 48, 28, 0));
+  pointer-events: none;
+}
+
+.bt-closing__oval {
+  position: absolute;
+  z-index: 1;
+  left: 18%;
+  right: 18%;
+  top: 19.5%;
+  height: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: var(--bt-cream);
+  text-shadow: 0 1px 10px rgba(30, 36, 20, 0.45);
+}
+.bt-closing__verse {
+  margin: 0;
+}
+.bt-closing__arabic {
+  margin: 0;
+  font-size: max(15px, 4.4cqw);
+  line-height: 1.8;
+  color: #f6eed9;
+}
+.bt-closing__translation {
+  margin: 1.6cqw 0 0;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: max(13px, 3.6cqw);
+  line-height: 1.38;
+  color: rgba(250, 247, 240, 0.92);
+}
+.bt-closing__ref {
+  margin-top: 1.4cqw;
+  font-size: max(8px, 2.2cqw);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bt-pollen);
+}
+.bt-closing__line {
+  margin: 0;
+  font-family: var(--bt-font-display);
+  font-weight: 500;
+  font-size: max(11px, 3.2cqw);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bt-cream);
+}
+
+.bt-closing__mono {
+  position: relative;
+  width: max(74px, 21cqw);
+  aspect-ratio: 120 / 80;
+}
+.bt-closing__mono svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bt-closing__mono .bt-draw {
+  stroke: var(--bt-pollen);
+  stroke-width: 1;
+}
+.bt-closing__mono-letters {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08em;
+  font-size: max(20px, 6.2cqw);
+  line-height: 1;
+  color: var(--bt-cream);
+}
+.bt-closing__mono-letters i {
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: 0.42em;
+  color: var(--bt-pollen);
+}
+.bt-closing__names {
+  margin: 0;
+  font-size: max(28px, 8.6cqw);
+  line-height: 1.05;
+  color: var(--bt-cream);
+}
+.bt-closing__names span {
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: 0.48em;
+  color: var(--bt-pollen);
+}
+.bt-closing__date {
+  margin: 0;
+  font-size: max(9px, 2.6cqw);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 240, 0.85);
+}
+
+/* ── Colophon ── */
+.bt-closing__colophon {
+  max-width: 330px;
+  margin: 26px auto 0;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bt-closing__dua {
+  margin: 0;
+  font-size: 19px;
+  color: var(--bt-olive);
+}
+.bt-closing__blessing {
+  margin: 8px 0 0;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--bt-text-soft);
+}
+.bt-closing__note {
+  margin-top: 18px;
+}
+.bt-closing__foot {
+  margin: 22px 0 0;
+  font-family: var(--bt-font-script);
+  font-size: 30px;
+  color: var(--bt-gold);
+}

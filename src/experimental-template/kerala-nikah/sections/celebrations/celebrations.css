@@ -1,0 +1,194 @@
+/* Celebrations — mulla toran header, flexible lime-wash slips with a still-life on the top edge. */
+
+.kn-celebrations {
+  padding-top: 0;
+  background: var(--kn-bg);
+}
+.kn-celebrations__toranwrap {
+  width: min(100%, 520px);
+  margin: 36px auto 24px;
+}
+.kn-celebrations__toran {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kn-celebrations__head { margin-bottom: 96px; }
+.kn-celebrations .kn-title { color: var(--kn-emerald); }
+.kn-celebrations__sub {
+  margin: 12px 0 0;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--kn-text-muted);
+}
+
+.kn-slips {
+  width: 100%;
+  max-width: 420px;
+}
+.kn-slips__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.kn-celebrations__rule {
+  margin: 30px 0 92px;
+  overflow: visible;
+}
+.kn-celebrations__rule .kn-draw { stroke: var(--kn-gold); }
+
+.kn-slip {
+  position: relative;
+  width: 100%;
+  padding: 112px 26px 30px;
+  text-align: center;
+  background: var(--kn-bg-elevated);
+  border: 1px solid var(--kn-gold-bright);
+  box-shadow: inset 0 0 0 4px var(--kn-bg-elevated), inset 0 0 0 5px var(--kn-line-strong);
+}
+/* The still-life rests on the card's top edge, half outside it. */
+.kn-slip__still {
+  position: absolute;
+  top: -78px;
+  left: 50%;
+  width: 150px;
+  margin-left: -75px;
+  pointer-events: none;
+  z-index: 2;
+}
+.kn-slip__motif {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kn-slip__corner {
+  position: absolute;
+  bottom: -2px;
+  width: 58px;
+  height: auto;
+  pointer-events: none;
+}
+.kn-slip__corner--l { left: -2px; }
+.kn-slip__corner--r { right: -2px; scale: -1 1; }
+
+.kn-slip__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.kn-slip__plaque {
+  position: relative;
+  width: 78px;
+  height: 79px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  margin-bottom: 14px;
+}
+.kn-slip__plaque img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.kn-slip__day,
+.kn-slip__month { position: relative; line-height: 1; }
+.kn-slip__day {
+  font-family: var(--kn-font-display);
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--kn-emerald-deep);
+}
+.kn-slip__month {
+  margin-top: 3px;
+  font-family: var(--kn-font-caps);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--kn-gold);
+}
+.kn-slip__title {
+  margin: 0;
+  font-family: var(--kn-font-display);
+  font-weight: 500;
+  font-size: clamp(23px, 6.4vw, 27px);
+  line-height: 1.18;
+  color: var(--kn-emerald-deep);
+  overflow-wrap: anywhere;
+}
+.kn-slip__when {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--kn-text-muted);
+}
+.kn-slip__time {
+  margin: 2px 0 0;
+  font-family: var(--kn-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--kn-laterite);
+}
+.kn-slip__venue {
+  margin: 20px 0 0;
+  font-family: var(--kn-font-caps);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--kn-text);
+}
+.kn-slip__address {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--kn-text-muted);
+  overflow-wrap: anywhere;
+}
+.kn-slip__desc {
+  margin: 12px 0 0;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--kn-text-soft);
+}
+
+.kn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  /* keep pills clear of the bottom bouquets */
+  padding: 0 40px 36px;
+}
+.kn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 1px solid var(--kn-line-strong);
+  border-radius: 999px;
+  background: var(--kn-bg-elevated);
+  color: var(--kn-text-soft);
+  font-family: var(--kn-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.kn-pill:hover {
+  background: var(--kn-emerald);
+  border-color: var(--kn-emerald);
+  color: var(--kn-ivory);
+}
+.kn-pill:focus-visible {
+  outline: 2px solid var(--kn-emerald);
+  outline-offset: 2px;
+}
+.kn-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

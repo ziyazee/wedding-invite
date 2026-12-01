@@ -1,0 +1,233 @@
+/* Couple — valance on the top edge, hosts' invitation, two pedimented family cards and a drawn stem.
+   The card is pure CSS paper, so it grows with any name length; the pediment and corners are
+   separate pieces outside the paper so its reveal clip never cuts them. */
+
+.bt-couple {
+  padding: 0 22px 80px;
+}
+
+.bt-couple__valance {
+  display: block;
+  width: min(calc(100% + 36px), 480px);
+  height: auto;
+  flex-shrink: 0;
+  margin: -6px 0 6px;
+  filter: drop-shadow(0 10px 12px rgba(78, 59, 41, 0.12));
+  pointer-events: none;
+}
+
+.bt-couple__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bt-couple__bismillah {
+  margin: 0 0 22px;
+  max-width: 280px;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--bt-olive);
+}
+.bt-couple .bt-eyebrow {
+  margin-bottom: 14px;
+}
+.bt-couple__hosts {
+  margin: 0;
+  font-family: var(--bt-font-display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bt-head);
+}
+.bt-couple__heading {
+  margin: 12px auto 0;
+  max-width: 300px;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--bt-text-soft);
+}
+
+/* ── Family card ── */
+.bt-family {
+  position: relative;
+  margin: 64px auto 0;
+  max-width: 340px;
+  padding-top: 52px;
+}
+.bt-family__crest {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 82%;
+  height: auto;
+  translate: -50% 0;
+  filter: drop-shadow(0 6px 8px rgba(78, 59, 41, 0.14));
+  pointer-events: none;
+}
+.bt-family__paper {
+  position: relative;
+  padding: 58px 26px 64px;
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(255, 255, 252, 0.85), transparent 70%),
+    var(--bt-bg-elevated);
+  border: 1px solid rgba(184, 153, 88, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 34px -18px rgba(78, 59, 41, 0.28),
+    0 2px 6px rgba(78, 59, 41, 0.06);
+}
+/* blind-debossed hairline panel, like a letterpress plate impression */
+.bt-family__paper::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(184, 153, 88, 0.45);
+  box-shadow: 0 0 0 3px var(--bt-bg-elevated), 0 0 0 4px rgba(184, 153, 88, 0.18);
+  pointer-events: none;
+}
+.bt-family__corner {
+  position: absolute;
+  bottom: -14px;
+  width: 78px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(78, 59, 41, 0.14));
+}
+.bt-family__corner--l {
+  left: -12px;
+  transform: scaleY(-1);
+}
+.bt-family__corner--r {
+  right: -12px;
+  transform: scale(-1, -1);
+}
+.bt-family__body {
+  position: relative;
+  z-index: 1;
+}
+.bt-family__name {
+  margin: 0;
+  font-family: var(--bt-font-display);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.12;
+  color: var(--bt-text);
+  overflow-wrap: anywhere;
+}
+.bt-family__rule {
+  display: block;
+  width: 120px;
+  height: 10px;
+  margin: 14px auto 12px;
+}
+.bt-family__rule path {
+  fill: none;
+  stroke: var(--bt-gold-bright);
+  stroke-width: 0.8;
+}
+.bt-family__rule .bt-family__rule-leaf {
+  fill: var(--bt-linen);
+  stroke: none;
+}
+.bt-family__label {
+  margin: 0 0 6px;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--bt-gold);
+}
+.bt-family__parent {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--bt-text-muted);
+  overflow-wrap: anywhere;
+}
+.bt-family__amp {
+  margin: 1px 0;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--bt-gold-dim);
+}
+
+/* ── Joining sprig & blessing ── */
+.bt-couple__join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 38px auto 26px;
+}
+.bt-couple__join + .bt-family {
+  margin-top: 0;
+}
+.bt-couple__stem {
+  display: block;
+  width: 120px;
+  height: 50px;
+  overflow: visible;
+}
+.bt-couple__stem--bottom {
+  transform: scaleY(-1);
+}
+.bt-couple__join .bt-draw {
+  stroke: var(--bt-gold-dim);
+  stroke-width: 1;
+}
+.bt-couple__leaves {
+  fill: var(--bt-linen);
+  opacity: 0.85;
+}
+.bt-couple__leaves--deep {
+  fill: var(--bt-sage);
+  opacity: 0.78;
+}
+.bt-couple__veins {
+  fill: none;
+  stroke: var(--bt-gold-bright);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+.bt-couple__join-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  line-height: 1;
+}
+.bt-couple__mashallah {
+  font-size: 19px;
+  line-height: 1.75;
+  color: var(--bt-olive);
+}
+.bt-couple__with-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.bt-couple__wing {
+  display: block;
+  width: 48px;
+  height: 12px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.bt-couple__wing--r {
+  transform: scaleX(-1);
+}
+.bt-couple__with {
+  padding: 0 0.16em;
+  font-size: 36px;
+  line-height: 1.05;
+  color: var(--bt-gold);
+}

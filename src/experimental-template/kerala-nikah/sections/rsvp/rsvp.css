@@ -1,0 +1,129 @@
+/* RSVP — painted tableau over a calm lime-wash reply card. */
+
+.kn-rsvp {
+  background: linear-gradient(to bottom, var(--kn-bg), var(--kn-bg-deep));
+}
+.kn-rsvp__stage {
+  width: min(100%, 360px);
+  margin: 0 auto 12px;
+}
+.kn-rsvp__tableau {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kn-rsvp__arabic {
+  margin: 0 0 6px;
+  font-family: var(--kn-font-arabic);
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--kn-emerald);
+}
+.kn-rsvp .kn-title { color: var(--kn-emerald); }
+.kn-rsvp__lede {
+  margin: 14px 0 32px;
+}
+.kn-form {
+  display: grid;
+  gap: 24px;
+  padding: 30px 24px 28px;
+  text-align: left;
+  background: var(--kn-bg-elevated);
+  border: 1px solid var(--kn-gold-bright);
+  box-shadow: inset 0 0 0 4px var(--kn-bg-elevated), inset 0 0 0 5px var(--kn-line-strong);
+}
+.kn-field {
+  display: grid;
+  gap: 8px;
+}
+.kn-field__label {
+  font-family: var(--kn-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--kn-gold);
+}
+.kn-input {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--kn-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--kn-text);
+  font: inherit;
+  font-size: 17px;
+  transition: border-color 0.3s;
+}
+.kn-input::placeholder { color: var(--kn-text-dim); }
+.kn-input:focus {
+  outline: none;
+  border-bottom-color: var(--kn-emerald);
+}
+.kn-input:focus-visible { box-shadow: 0 1px 0 0 var(--kn-emerald); }
+select.kn-input option {
+  background: var(--kn-bg-elevated);
+  color: var(--kn-text);
+}
+.kn-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.kn-btn {
+  padding: 14px 12px;
+  border: 1px solid var(--kn-gold);
+  border-radius: var(--kn-radius);
+  background: transparent;
+  color: var(--kn-text-soft);
+  font-family: var(--kn-font-caps);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.kn-btn:hover:not(:disabled),
+.kn-btn.is-active {
+  background: var(--kn-emerald);
+  border-color: var(--kn-emerald);
+  color: var(--kn-ivory);
+}
+.kn-btn:focus-visible {
+  outline: 2px solid var(--kn-emerald);
+  outline-offset: 3px;
+}
+.kn-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.kn-btn--solid {
+  background: var(--kn-gold);
+  border-color: var(--kn-gold);
+  color: var(--kn-ivory);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+}
+.kn-form__error {
+  margin: 0;
+  font-size: 15px;
+  text-align: center;
+  color: var(--kn-error);
+}
+.kn-rsvp__thanks {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 12px;
+}
+.kn-rsvp__thanks-title { font-size: 32px; }
+.kn-rsvp__check {
+  width: 64px;
+  height: 64px;
+}
+.kn-rsvp__check .kn-draw {
+  stroke: var(--kn-emerald);
+  stroke-width: 1.6;
+}

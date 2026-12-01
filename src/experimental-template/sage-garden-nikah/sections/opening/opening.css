@@ -1,0 +1,230 @@
+/* Opening — sunlit portico plate. Text lives in the plaster niche between the jali pilasters. */
+
+.sgn-opening {
+  min-height: 100svh;
+  justify-content: flex-start;
+  padding: 0 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, #fbf9f4, transparent 70%),
+    linear-gradient(180deg, #f3eee4, #ece4d4);
+}
+.sgn-opening .sgn-opening__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: transparent;
+}
+@media (min-width: 720px) {
+  .sgn-opening .sgn-opening__media {
+    left: 50%;
+    right: auto;
+    width: min(100%, 64svh);
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+.sgn-opening__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(290px, 72vw);
+  margin-top: clamp(56px, 10.5svh, 120px);
+}
+/* soft limewash bloom behind the text so the diagonal gobo shadows never fight the ink */
+.sgn-opening__glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: -1;
+  width: 150%;
+  height: 112%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(251, 249, 244, 0.78) 0%, rgba(251, 249, 244, 0.5) 45%, rgba(251, 249, 244, 0) 72%);
+  pointer-events: none;
+}
+
+.sgn-opening__mono {
+  position: relative;
+  display: block;
+  width: clamp(76px, 11.5svh, 96px);
+  height: clamp(76px, 11.5svh, 96px);
+  margin-bottom: clamp(2px, 0.8svh, 8px);
+  filter: drop-shadow(0 8px 12px rgba(120, 92, 50, 0.22));
+}
+.sgn-opening__mono img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* centred on the medallion's empty enamel disc (48.6% / 50.8% of the art) */
+.sgn-opening__mono .sgn-opening__initials {
+  position: absolute;
+  left: 48.6%;
+  top: 50.8%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(15px, 2.3svh, 19px);
+  line-height: 1;
+}
+.sgn-opening__initials {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--sgn-font-caps);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--sgn-sage-deep);
+}
+.sgn-opening__initials i {
+  font-family: var(--sgn-font-display);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--sgn-gold);
+}
+
+.sgn-opening__eyebrow {
+  margin-bottom: clamp(4px, 1svh, 10px);
+  color: var(--sgn-gold-deep);
+}
+.sgn-opening__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--sgn-font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: min(14vw, 7.2svh, 68px);
+  line-height: 0.98;
+  color: var(--sgn-text);
+  text-shadow: 0 1px 0 rgba(255, 253, 246, 0.8), 0 0 22px rgba(251, 249, 244, 0.9);
+}
+.sgn-opening__amp {
+  margin: 2px 0 4px;
+  font-family: var(--sgn-font-caps);
+  font-size: 0.34em;
+  font-style: normal;
+  color: var(--sgn-gold);
+}
+.sgn-opening__rule {
+  margin: clamp(8px, 1.8svh, 18px) 0 clamp(6px, 1.2svh, 12px);
+  max-width: 100%;
+}
+.sgn-opening__date {
+  margin: 0;
+  font-family: var(--sgn-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  white-space: normal;
+  text-wrap: balance;
+  color: var(--sgn-text-soft);
+}
+.sgn-opening__place {
+  margin: 4px 0 0;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-size: clamp(14px, 2.1svh, 16px);
+  color: var(--sgn-text-muted);
+}
+
+.sgn-opening__verse {
+  margin-bottom: clamp(10px, 2.2svh, 22px);
+  padding-bottom: clamp(6px, 1.4svh, 12px);
+  border-bottom: 1px solid var(--sgn-line);
+  width: 84%;
+}
+.sgn-opening__arabic {
+  font-size: clamp(20px, 3svh, 26px);
+  line-height: 1.85;
+  color: var(--sgn-gold-deep);
+}
+.sgn-opening__translation {
+  margin: 0;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-size: clamp(14px, 2.1svh, 16px);
+  line-height: 1.35;
+  color: var(--sgn-text-soft);
+}
+.sgn-opening__cite {
+  margin: 4px 0 0;
+  font-family: var(--sgn-font-caps);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: var(--sgn-gold);
+}
+
+/* Video-only gate: a brass seal, tapped to open */
+.sgn-opening__cta {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 0 16svh;
+  border: 0;
+  background: transparent;
+  color: var(--sgn-sage-deep);
+  font: inherit;
+  cursor: pointer;
+}
+.sgn-opening__cta:focus-visible {
+  outline: 2px solid var(--sgn-sage);
+  outline-offset: -8px;
+}
+.sgn-opening__cta-seal {
+  animation: sgn-seal-breathe 2.8s ease-in-out infinite;
+}
+.sgn-opening__cta-text {
+  font-family: var(--sgn-font-caps);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+@keyframes sgn-seal-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* Scroll hint: sits on the marble floor, centred between the plinths */
+.sgn-opening__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  font-family: var(--sgn-font-caps);
+  font-size: 9.5px;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  text-transform: uppercase;
+  color: var(--sgn-text-soft);
+}
+.sgn-opening__hint i {
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(to bottom, var(--sgn-gold), transparent);
+  transform-origin: top;
+  animation: sgn-hint 2.2s ease-in-out infinite;
+}
+@keyframes sgn-hint {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}

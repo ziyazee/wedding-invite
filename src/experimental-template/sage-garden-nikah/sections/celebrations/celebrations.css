@@ -1,0 +1,230 @@
+/* Celebrations — toran-hung limestone event cards, cusped date plaques, event emblems. */
+
+.sgn-celebrations {
+  padding-top: 112px;
+  padding-bottom: 120px;
+}
+.sgn-celebrations__head {
+  max-width: 400px;
+}
+.sgn-celebrations__head .sgn-lede {
+  font-size: 18px;
+}
+.sgn-celebrations__list {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 30px;
+}
+.sgn-celebrations__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* silk thread with a star between cards */
+.sgn-celebrations__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0 0;
+}
+.sgn-celebrations__link i {
+  display: block;
+  width: 1px;
+  height: 20px;
+  background: var(--sgn-gold);
+  opacity: 0.6;
+}
+.sgn-celebrations__link svg {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0;
+  overflow: visible;
+}
+.sgn-celebrations__link path {
+  fill: rgba(154, 120, 64, 0.16);
+  stroke: var(--sgn-gold);
+  stroke-width: 1;
+}
+
+/* ── Event card. Padding reserves room under the toran and above the lower sprigs. ── */
+.sgn-ev {
+  position: relative;
+  width: 100%;
+  margin-top: 64px;
+  padding: 128px 26px 58px;
+  border: 1px solid rgba(154, 120, 64, 0.42);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255, 253, 246, 1), transparent 70%),
+    linear-gradient(180deg, #fbf9f4 0%, #f1eadc 100%);
+  box-shadow:
+    inset 0 0 0 7px #fbf9f4,
+    inset 0 0 0 8px rgba(154, 120, 64, 0.3),
+    0 20px 36px -26px rgba(47, 58, 39, 0.55);
+}
+.sgn-ev__toran {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  z-index: 3;
+  width: calc(100% + 32px);
+  max-width: none;
+  height: auto;
+  margin-left: calc(-50% - 16px);
+  transform-origin: 50% 8%;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgba(47, 58, 39, 0.14));
+}
+.sgn-ev__corner {
+  position: absolute;
+  z-index: 1;
+  width: 56px;
+  pointer-events: none;
+}
+.sgn-ev__corner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sgn-ev__corner--bl { bottom: -6px; left: -6px; transform-origin: 0 100%; }
+.sgn-ev__corner--br { bottom: -6px; right: -6px; transform-origin: 100% 100%; }
+.sgn-ev__corner--bl img { transform: scaleY(-1); }
+.sgn-ev__corner--br img { transform: scale(-1, -1); }
+
+/* cusped date plaque */
+.sgn-ev__plaque {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 86px;
+  margin: 0 auto 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+}
+.sgn-ev__plaque svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(78, 91, 49, 0.2));
+}
+.sgn-ev__plaque-stone {
+  fill: var(--sgn-sage);
+  stroke: var(--sgn-gold-bright);
+  stroke-width: 1.2;
+}
+.sgn-ev__plaque-line {
+  fill: none;
+  stroke: rgba(245, 223, 176, 0.55);
+  stroke-width: 0.8;
+}
+.sgn-ev__wd,
+.sgn-ev__mo {
+  position: relative;
+  font-family: var(--sgn-font-caps);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: #efe2c0;
+}
+.sgn-ev__day {
+  position: relative;
+  margin: 1px 0;
+  font-family: var(--sgn-font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  color: #fffdf6;
+}
+
+.sgn-ev__body {
+  position: relative;
+  z-index: 2;
+}
+.sgn-ev__title {
+  margin: 0;
+  font-family: var(--sgn-font-display);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--sgn-text);
+  overflow-wrap: anywhere;
+}
+.sgn-ev__emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0 10px;
+}
+.sgn-ev__emblem i {
+  display: block;
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sgn-gold));
+}
+.sgn-ev__emblem i:last-child {
+  background: linear-gradient(90deg, var(--sgn-gold), transparent);
+}
+.sgn-ev__emblem svg {
+  width: 44px;
+  height: 32px;
+  overflow: visible;
+}
+.sgn-ev__emblem path,
+.sgn-ev__emblem circle {
+  fill: none;
+  stroke: var(--sgn-sage);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sgn-ev__emblem circle {
+  fill: var(--sgn-sage);
+  stroke: none;
+}
+.sgn-ev__when {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  color: var(--sgn-gold-deep);
+}
+.sgn-ev__sep {
+  margin: 0 8px;
+  opacity: 0.6;
+}
+.sgn-ev__venue {
+  margin: 12px 0 0;
+  font-family: var(--sgn-font-display);
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--sgn-text-soft);
+  overflow-wrap: anywhere;
+}
+.sgn-ev__address {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sgn-text-muted);
+  overflow-wrap: anywhere;
+}
+.sgn-ev__desc {
+  margin: 12px auto 0;
+  max-width: 290px;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--sgn-text-muted);
+}
+.sgn-ev .sgn-actions {
+  margin-top: 18px;
+}

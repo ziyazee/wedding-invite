@@ -1,0 +1,159 @@
+/* Countdown — painted nadumuttam scene; copy lives in the clear lime-wash wall between the pillars. */
+
+.kn-countdown {
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 9 / 16;
+  justify-content: flex-start;
+  overflow: hidden;
+  background: var(--kn-bg-deep);
+}
+/* Overscan: the scene lags the page, so it is taller than the section and starts above it. */
+.kn-countdown__scene {
+  position: absolute;
+  left: 0;
+  top: -9%;
+  width: 100%;
+  height: 118%;
+  z-index: 0;
+}
+.kn-countdown__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Lantern swell, centred on the two painted lanterns (x 9% / 91%, about 26% down the painting). */
+.kn-countdown__lamp {
+  position: absolute;
+  top: 29%;
+  width: 24%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  opacity: 0.65;
+  background: radial-gradient(circle, rgba(255, 214, 128, 0.7) 0%, rgba(242, 178, 92, 0.22) 42%, rgba(242, 178, 92, 0) 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.kn-countdown__lamp--l { left: 9%; }
+.kn-countdown__lamp--r { left: 91%; }
+/* Edge masks: the painting dissolves into the neighbouring chunam sections. */
+.kn-countdown::before,
+.kn-countdown::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 7%;
+  pointer-events: none;
+}
+.kn-countdown::before { top: 0; background: linear-gradient(to bottom, var(--kn-bg), rgba(251, 246, 236, 0)); }
+.kn-countdown::after { bottom: 0; background: linear-gradient(to top, var(--kn-bg), rgba(251, 246, 236, 0)); }
+
+.kn-countdown__inner {
+  position: relative;
+  z-index: 2;
+  width: 76%;
+  margin-top: 21%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.kn-countdown__arabic {
+  margin: 0;
+  font-family: var(--kn-font-arabic);
+  font-size: clamp(26px, 7.4vw, 32px);
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--kn-emerald);
+}
+.kn-countdown__title {
+  margin: 2px 0 0;
+  font-family: var(--kn-font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 6.8vw, 30px);
+  line-height: 1.1;
+  color: var(--kn-text);
+}
+.kn-countdown__line {
+  margin: 8px 0 0;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--kn-text-muted);
+}
+.kn-countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  gap: 6px;
+  margin-top: 20px;
+}
+.kn-unit {
+  position: relative;
+  width: 100%;
+}
+.kn-unit__plaque {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Content sits in the arched niche, below the finial. */
+.kn-unit__body {
+  position: absolute;
+  inset: 31% 15% 13%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.kn-unit__num {
+  display: block;
+  overflow: hidden;
+  font-family: var(--kn-font-display);
+  font-weight: 600;
+  font-size: clamp(19px, 5.6vw, 24px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--kn-emerald-deep);
+}
+/* A single gold thread of beads: the share of the unit already gone. */
+.kn-unit__bead {
+  display: block;
+  width: 80%;
+  height: 3px;
+  background: radial-gradient(circle, var(--kn-line-strong) 1px, transparent 1.4px) 0 0 / 4px 3px repeat-x;
+}
+.kn-unit__bead i {
+  display: block;
+  height: 100%;
+  background: radial-gradient(circle, var(--kn-gold) 1.2px, transparent 1.6px) 0 0 / 4px 3px repeat-x;
+  transform-origin: left;
+  transition: transform 0.95s linear;
+}
+.kn-unit__label {
+  font-family: var(--kn-font-caps);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kn-text-muted);
+}
+.kn-countdown__ended {
+  margin: 28px 0 0;
+  font-family: var(--kn-font-display);
+  font-size: 26px;
+  color: var(--kn-emerald);
+}
+.kn-countdown__rail {
+  margin-top: 16px;
+  overflow: visible;
+}
+.kn-countdown__rail .kn-draw { stroke: var(--kn-gold); }
+@media (prefers-reduced-motion: reduce) {
+  .kn-unit__bead i { transition: none; }
+}

@@ -1,0 +1,134 @@
+/* Couple — a silk valance hung from the Opening cornice, then two marble family cards.
+   Each card is content-driven; the crest overlaps its top edge and the corners sit inside the stitch line. */
+
+.mw-couple {
+  padding-top: 0;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 30%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(to bottom, var(--mw-bg) 0%, var(--mw-bg-elevated) 45%, var(--mw-bg) 100%);
+}
+.mw-couple__valance {
+  display: block;
+  width: min(100% + 48px, 560px);
+  max-width: none;
+  height: auto;
+  margin: 0 -24px 40px;
+  filter: drop-shadow(0 10px 14px rgba(30, 45, 34, 0.14));
+}
+.mw-couple__heading {
+  margin: 0 0 72px;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(21px, 5.8vw, 24px);
+  line-height: 1.45;
+  color: var(--mw-text-soft);
+  text-wrap: balance;
+}
+
+/* ── Family card ── */
+.mw-family {
+  padding: 92px 34px 46px;
+  margin-top: 64px;
+}
+.mw-family__crest {
+  position: absolute;
+  top: -62px;
+  left: 50%;
+  z-index: 2;
+  width: 240px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 8px 10px rgba(30, 45, 34, 0.16));
+}
+.mw-family__crest img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mw-family__initial {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--mw-gold-deep);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.mw-family__corner {
+  position: absolute;
+  z-index: 1;
+  width: 78px;
+  height: auto;
+  pointer-events: none;
+}
+/* the source flourish is a bottom-left corner */
+.mw-family__corner--tl {
+  top: 8px;
+  left: 8px;
+  transform: scaleY(-1);
+}
+.mw-family__corner--br {
+  right: 8px;
+  bottom: 8px;
+  transform: scaleX(-1);
+}
+.mw-family__text {
+  position: relative;
+  z-index: 2;
+}
+.mw-family__name {
+  margin: 0 0 22px;
+  font-family: var(--mw-font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 8vw, 34px);
+  line-height: 1.12;
+  color: var(--mw-text);
+  overflow-wrap: anywhere;
+}
+.mw-family__label {
+  margin: 0 0 12px;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--mw-gold);
+}
+.mw-family__parent {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--mw-text-muted);
+}
+.mw-family__amp {
+  margin: 0;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--mw-gold);
+}
+
+/* ── Laurel join ── */
+.mw-couple__join {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 40px 0 0;
+}
+.mw-couple__join svg {
+  display: block;
+  overflow: visible;
+}
+.mw-couple__join-amp {
+  position: absolute;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--mw-gold);
+}

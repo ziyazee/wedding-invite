@@ -1,0 +1,154 @@
+/* RSVP — an envelope still life over a marble reply card. Inputs are hairline-underlined on marble;
+   choices are ivory pills that fill with gold leaf when chosen. */
+
+.mw-rsvp {
+  background:
+    radial-gradient(ellipse 70% 30% at 50% 12%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(to bottom, var(--mw-bg), var(--mw-bg-deep));
+}
+/* sits between RSVP (ending on bgDeep) and Closing (starting on bgDeep): fill it so no page ivory shows */
+.mw-divider--seal {
+  background: var(--mw-bg-deep);
+}
+.mw-rsvp__envelope {
+  display: block;
+  width: min(86%, 320px);
+  height: auto;
+  margin: 0 auto 28px;
+  filter: drop-shadow(0 14px 18px rgba(30, 45, 34, 0.18));
+}
+.mw-rsvp__lede {
+  margin: 14px 0 36px;
+}
+.mw-rsvp__card {
+  padding: 40px 30px 36px;
+}
+
+/* ── Form ── */
+.mw-form {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 26px;
+  text-align: left;
+}
+.mw-form__extra {
+  display: grid;
+  gap: 26px;
+}
+.mw-field {
+  display: grid;
+  gap: 6px;
+}
+.mw-field__label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--mw-gold);
+}
+.mw-input {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--mw-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--mw-text);
+  font-family: var(--mw-font-display);
+  font-size: 19px;
+  transition: border-color 0.3s;
+}
+.mw-input::placeholder {
+  color: var(--mw-text-dim);
+  font-style: italic;
+}
+.mw-input:focus {
+  outline: none;
+  border-bottom-color: var(--mw-gold);
+}
+.mw-input:focus-visible {
+  box-shadow: 0 1px 0 0 var(--mw-gold);
+}
+select.mw-input option {
+  background: var(--mw-bg-elevated);
+  color: var(--mw-text);
+}
+.mw-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mw-btn {
+  min-height: 46px;
+  padding: 12px 10px;
+  border: 1px solid var(--mw-line-strong);
+  border-radius: 999px;
+  background: rgba(251, 249, 244, 0.9);
+  color: var(--mw-text-soft);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
+}
+.mw-btn:hover:not(:disabled),
+.mw-btn.is-active {
+  border-color: var(--mw-gold);
+  background: linear-gradient(180deg, var(--mw-gold-bright), var(--mw-gold));
+  color: #fffdf6;
+}
+.mw-btn:focus-visible {
+  outline: 2px solid var(--mw-gold);
+  outline-offset: 3px;
+}
+.mw-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mw-btn--solid {
+  margin-top: 4px;
+  border-color: var(--mw-gold-dim);
+  background: linear-gradient(180deg, var(--mw-gold), var(--mw-gold-dim));
+  color: #fffdf6;
+}
+.mw-form__error {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--mw-error);
+}
+
+/* ── Thanks ── */
+.mw-rsvp__thanks {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.mw-rsvp__seal {
+  width: 84px;
+  height: 84px;
+  filter: drop-shadow(0 6px 10px rgba(90, 67, 24, 0.35));
+}
+.mw-rsvp__seal .mw-draw {
+  stroke: #4a3712;
+  stroke-width: 1.6;
+}
+.mw-rsvp__thanks-title {
+  margin: 8px 0 0;
+  font-family: var(--mw-font-display);
+  font-weight: 400;
+  font-size: 34px;
+  color: var(--mw-text);
+}
+.mw-rsvp__thanks-sign {
+  margin: 8px 0 0;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--mw-gold);
+}

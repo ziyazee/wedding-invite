@@ -5,6 +5,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, reveal, Words, EASE } from '../../core'
 import type { SectionPlugin, SectionProps } from '../../core'
+import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
 import CoupleDivider from './Divider'
 import valanceSrc from '../../assets/generated/couple-phulkari-valance.webp'
 import crestSrc from '../../assets/generated/family-deorhi-crest.webp'
@@ -21,16 +22,17 @@ interface FamilyProps {
 }
 
 function Family({ label, father, mother, name, place, side }: FamilyProps) {
+  const who = side === 'groom' ? 'Groom' : 'Bride'
   return (
     <div className={`ph-family ph-family--${side}`}>
       <img className="ph-family__crest" src={crestSrc} alt="" width={720} height={233} loading="lazy" decoding="async" />
       <img className="ph-family__corner ph-family__corner--l" src={cornerSrc} alt="" width={400} height={395} loading="lazy" decoding="async" />
       <img className="ph-family__corner ph-family__corner--r" src={cornerSrc} alt="" width={400} height={395} loading="lazy" decoding="async" />
-      <p className="ph-family__label">{label}</p>
-      <p className="ph-family__parent">{father}</p>
-      <p className="ph-family__amp">&amp;</p>
-      <p className="ph-family__parent">{mother}</p>
-      <h2 className="ph-family__name">{name}</h2>
+      {father || mother ? <p className="ph-family__label"><CatalogText field={`couple.${side}-label`} label={`${who} family label`}>{label}</CatalogText></p> : null}
+      {father ? <p className="ph-family__parent"><CatalogText field={`couple.${side}-father`} label={`${who} family`}>{father}</CatalogText></p> : null}
+      {father && mother ? <p className="ph-family__amp">&amp;</p> : null}
+      {mother ? <p className="ph-family__parent"><CatalogText field={`couple.${side}-mother`} label={`${who} family, continued`}>{mother}</CatalogText></p> : null}
+      <h2 className="ph-family__name"><CatalogText field={`couple.${side}`} label={`${who} name`}>{name}</CatalogText></h2>
       {place ? <p className="ph-family__place">{place}</p> : null}
     </div>
   )
@@ -39,7 +41,28 @@ function Family({ label, father, mother, name, place, side }: FamilyProps) {
 function Couple({ data, ctx }: SectionProps) {
   const { couple } = data
   const ref = useRef<HTMLElement>(null)
+  const sectionId = useCatalogSection('couple')
   const heading = data.heading ?? 'With the blessings of our elders, we invite you to the wedding of our beloved'
+  const groomCard = (
+    <Family
+      side="groom"
+      label={couple.groomParentLabel ?? 'Son of'}
+      father={couple.groomFather}
+      mother={couple.groomMother}
+      name={couple.groomFullName}
+      place={couple.groomPlace}
+    />
+  )
+  const brideCard = (
+    <Family
+      side="bride"
+      label={couple.brideParentLabel ?? 'Daughter of'}
+      father={couple.brideFather}
+      mother={couple.brideMother}
+      name={couple.brideFullName}
+      place={couple.bridePlace}
+    />
+  )
 
   useGSAP(
     () => {
@@ -68,22 +91,15 @@ function Couple({ data, ctx }: SectionProps) {
   )
 
   return (
-    <section ref={ref} className="ph-section ph-couple" aria-label="Families">
+    <section ref={ref} className="ph-section ph-couple" aria-label="Families" {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       <img className="ph-couple__valance" src={valanceSrc} alt="" width={1200} height={413} decoding="async" />
       <div className="ph-section__inner">
         <p className="ph-couple__jodi">Jodi</p>
         <p className="ph-couple__heading">
-          <Words text={heading} />
+          {sectionId ? <CatalogText field="couple.heading" label="Invitation line">{heading}</CatalogText> : <Words text={heading} />}
         </p>
 
-        <Family
-          side="groom"
-          label={couple.groomParentLabel ?? 'Son of'}
-          father={couple.groomFather}
-          mother={couple.groomMother}
-          name={couple.groomFullName}
-          place={couple.groomPlace}
-        />
+        {data.brideFirst ? brideCard : groomCard}
 
         <div className="ph-couple__paranda" aria-hidden="true">
           <svg viewBox="0 0 240 40" width="240" height="40">
@@ -95,14 +111,7 @@ function Couple({ data, ctx }: SectionProps) {
           <span className="ph-couple__paranda-mark">&amp;</span>
         </div>
 
-        <Family
-          side="bride"
-          label={couple.brideParentLabel ?? 'Daughter of'}
-          father={couple.brideFather}
-          mother={couple.brideMother}
-          name={couple.brideFullName}
-          place={couple.bridePlace}
-        />
+        {data.brideFirst ? groomCard : brideCard}
       </div>
     </section>
   )

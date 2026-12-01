@@ -82,6 +82,29 @@ templateInvitationData[18] = {
   })),
 }
 
+templateInvitationData[19] = {
+  ...examples[1],
+  template: 19,
+  groom: 'Arjun',
+  bride: 'Simran',
+  date: '2027-02-14',
+  time: '11:00',
+  venue: 'Sandhu Haveli',
+  address: 'Pind Ghanaur, Patiala, Punjab',
+  groomFamily: 'Mr. Rajinder Sandhu\nMrs. Harjeet Sandhu',
+  brideFamily: 'Mr. Ashok Khanna\nMrs. Neelam Khanna',
+  message: 'Jug jug jeeo. May your home always be full, your fields always golden, and your hearts always together.',
+  dressCode: 'Festive Punjabi attire',
+  giftNote: 'Your blessings are the gift.',
+  events: [
+    { id: 'roka', title: 'Roka & Shagun', date: '2027-02-10', time: '11:00', venue: 'Sandhu Haveli', address: 'Pind Ghanaur, Patiala, Punjab', map: '' },
+    { id: 'maiyan', title: 'Maiyan & Vatna', date: '2027-02-11', time: '10:00', venue: 'Khanna Residence', address: 'Model Town, Jalandhar, Punjab', map: '' },
+    { id: 'mehndi', title: 'Mehndi & Giddha', date: '2027-02-12', time: '16:00', venue: 'The Garden Courtyard', address: 'Model Town, Jalandhar, Punjab', map: '' },
+    { id: 'jaago', title: 'Jaago & Sangeet', date: '2027-02-13', time: '20:00', venue: 'Sandhu Haveli', address: 'Pind Ghanaur, Patiala, Punjab', map: '' },
+    { id: 'wedding', title: 'Milni & The Wedding Ceremony', date: '2027-02-14', time: '11:00', venue: 'Sandhu Haveli', address: 'Pind Ghanaur, Patiala, Punjab', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }

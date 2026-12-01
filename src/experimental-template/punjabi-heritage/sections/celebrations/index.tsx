@@ -6,6 +6,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, reveal, formatDayMonth, formatEventDate, EASE } from '../../core'
 import type { CelebrationEvent, SectionPlugin, SectionProps } from '../../core'
+import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
 import CelebrationsDivider from './Divider'
 import { downloadIcs, getGoogleCalendarUrl, getMapLinks } from './links'
 import toranSrc from '../../assets/generated/celebration-toran.webp'
@@ -55,8 +56,10 @@ function Actions({ event, hosts }: { event: CelebrationEvent; hosts: string }) {
 
 function Card({ event, hosts }: { event: CelebrationEvent; hosts: string }) {
   const { day, month } = formatDayMonth(event.date)
+  const sectionId = useCatalogSection(`event-${event.id}`)
+  const field = (name: string) => `event-${event.id}.${name}`
   return (
-    <article className="ph-slip" data-event-id={event.id}>
+    <article className="ph-slip" data-event-id={event.id} {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       <img className="ph-slip__corner ph-slip__corner--l" src={cornerSrc} alt="" width={340} height={386} loading="lazy" decoding="async" />
       <img className="ph-slip__corner ph-slip__corner--r" src={cornerSrc} alt="" width={340} height={386} loading="lazy" decoding="async" />
       <header className="ph-slip__head">
@@ -66,15 +69,15 @@ function Card({ event, hosts }: { event: CelebrationEvent; hosts: string }) {
           <span className="ph-slip__month">{month}</span>
         </div>
         <div className="ph-slip__titles">
-          <h3 className="ph-slip__title">{event.title}</h3>
-          <p className="ph-slip__when">{formatEventDate(event.date)}</p>
-          {event.time ? <p className="ph-slip__time">{event.time}</p> : null}
+          <h3 className="ph-slip__title"><CatalogText field={field('title')} label="Celebration name">{event.title}</CatalogText></h3>
+          <p className="ph-slip__when"><CatalogText field={field('date')} label="Celebration date">{formatEventDate(event.date)}</CatalogText></p>
+          {event.time ? <p className="ph-slip__time"><CatalogText field={field('time')} label="Celebration time">{event.time}</CatalogText></p> : null}
         </div>
       </header>
       <img className="ph-slip__motif" src={motifFor(event)} alt="" width={300} height={240} loading="lazy" decoding="async" />
-      <p className="ph-slip__venue">{event.venue}</p>
-      <p className="ph-slip__address">{event.address}</p>
-      {event.description ? <p className="ph-slip__desc">{event.description}</p> : null}
+      <p className="ph-slip__venue"><CatalogText field={field('venue')} label="Celebration venue">{event.venue}</CatalogText></p>
+      <p className="ph-slip__address"><CatalogText field={field('address')} label="Celebration address">{event.address}</CatalogText></p>
+      {event.description ? <p className="ph-slip__desc"><CatalogText field={field('description')} label="Celebration note">{event.description}</CatalogText></p> : null}
       <Actions event={event} hosts={hosts} />
     </article>
   )
@@ -82,7 +85,10 @@ function Card({ event, hosts }: { event: CelebrationEvent; hosts: string }) {
 
 function Celebrations({ data, ctx }: SectionProps) {
   const ref = useRef<HTMLElement>(null)
-  const hosts = `${data.couple.groomName} & ${data.couple.brideName}`
+  const sectionId = useCatalogSection('celebrations')
+  const hosts = data.brideFirst
+    ? `${data.couple.brideName} & ${data.couple.groomName}`
+    : `${data.couple.groomName} & ${data.couple.brideName}`
 
   useGSAP(
     () => {
@@ -108,7 +114,7 @@ function Celebrations({ data, ctx }: SectionProps) {
   )
 
   return (
-    <section ref={ref} className="ph-section ph-celebrations" aria-label="Celebrations">
+    <section ref={ref} className="ph-section ph-celebrations" aria-label="Celebrations" {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       <img className="ph-celebrations__toran" src={toranSrc} alt="" width={960} height={410} decoding="async" />
       <div className="ph-celebrations__head">
         <p className="ph-eyebrow">The celebrations</p>

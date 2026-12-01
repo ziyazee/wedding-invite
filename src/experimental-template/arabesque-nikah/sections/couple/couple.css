@@ -1,0 +1,78 @@
+.an-house {
+  color: var(--an-bg-deep);
+  background: var(--an-text);
+  padding: 0 clamp(22px, 7vw, 50px) 85px;
+}
+.an-house__valance {
+  display: block;
+  width: min(118%, 650px);
+  height: clamp(105px, 33vw, 184px);
+  object-fit: fill;
+  pointer-events: none;
+}
+.an-house h2 {
+  margin: 18px 0 8px;
+  font: 500 clamp(36px, 9vw, 50px)/1.05 var(--an-font-display);
+}
+.an-house__invitation {
+  margin: 12px auto clamp(72px, 19vw, 92px);
+  max-width: 29ch;
+  font: italic 500 clamp(19px, 5vw, 24px)/1.4 var(--an-font-display);
+}
+.an-household {
+  position: relative;
+  padding: 54px clamp(28px, 9vw, 56px) 46px;
+  background: #fff6e7;
+  border: 1px solid var(--an-gold-dim);
+  outline: 1px dashed var(--an-gold-dim);
+  outline-offset: -6px;
+  overflow-wrap: anywhere;
+}
+.an-household__crest {
+  position: absolute;
+  inset: -42px 0 auto;
+  margin: auto;
+  width: 48%;
+  height: 80px;
+  object-fit: contain;
+}
+.an-household h3 {
+  margin: 0;
+  font: 500 clamp(29px, 8vw, 41px)/1.07 var(--an-font-display);
+}
+.an-household p {
+  margin: 0;
+  font: 400 17px/1.45 var(--an-font-body);
+}
+.an-household .an-household__relation {
+  margin-bottom: 4px;
+  font: italic 17px/1.3 var(--an-font-display);
+}
+.an-household__rule {
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 14px auto 10px;
+  background: var(--an-gold-dim);
+}
+.an-household__corner {
+  position: absolute;
+  width: clamp(35px, 12%, 55px);
+  height: auto;
+  bottom: 5px;
+  left: 5px;
+}
+.an-household__corner--right {
+  left: auto;
+  right: 5px;
+  transform: scaleX(-1);
+}
+.an-house__vine {
+  display: block;
+  width: 80px;
+  margin: 12px auto 48px;
+  stroke: var(--an-gold-deep);
+  fill: none;
+  stroke-width: 1.4;
+  stroke-dasharray: 1;
+}

@@ -1,0 +1,185 @@
+/* RSVP — hospitality tray on a limestone card; inscribed fields, arched choice tablets. */
+
+.sgn-rsvp {
+  padding-top: 108px;
+  padding-bottom: 120px;
+  background: linear-gradient(to bottom, var(--sgn-bg), var(--sgn-bg-deep));
+}
+.sgn-rsvp__note {
+  max-width: 330px;
+  margin: 16px auto 0;
+}
+.sgn-rsvp__by {
+  margin: 16px 0 0;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--sgn-text-soft);
+}
+.sgn-rsvp__by strong {
+  font-weight: 500;
+  color: var(--sgn-sage-deep);
+}
+
+.sgn-rsvp__card {
+  position: relative;
+  margin-top: 124px;
+  padding: 64px 24px 30px;
+  border: 1px solid rgba(154, 120, 64, 0.42);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255, 253, 246, 1), transparent 70%),
+    linear-gradient(180deg, #fbf9f4, #f1eadc);
+  box-shadow:
+    inset 0 0 0 7px #fbf9f4,
+    inset 0 0 0 8px rgba(154, 120, 64, 0.3),
+    0 24px 40px -28px rgba(47, 58, 39, 0.55);
+}
+.sgn-rsvp__tray {
+  position: absolute;
+  top: -104px;
+  left: 50%;
+  width: min(250px, 74%);
+  height: auto;
+  margin-left: calc(min(250px, 74%) / -2);
+  pointer-events: none;
+  filter: drop-shadow(0 10px 10px rgba(47, 58, 39, 0.18));
+}
+
+.sgn-form {
+  display: grid;
+  gap: 24px;
+  text-align: left;
+}
+.sgn-field {
+  display: grid;
+  gap: 6px;
+}
+.sgn-field__label {
+  font-family: var(--sgn-font-caps);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sgn-gold-deep);
+}
+.sgn-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--sgn-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sgn-text);
+  font: inherit;
+  font-family: var(--sgn-font-display);
+  font-size: 19px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.sgn-input::placeholder {
+  font-style: italic;
+  color: var(--sgn-text-dim);
+}
+.sgn-input:focus {
+  outline: none;
+  border-bottom-color: var(--sgn-sage);
+  box-shadow: 0 1px 0 0 var(--sgn-sage);
+}
+select.sgn-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1 L6 6 L11 1' fill='none' stroke='%239A7840' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 4px center;
+}
+select.sgn-input option {
+  background: var(--sgn-bg-elevated);
+  color: var(--sgn-text);
+}
+
+.sgn-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+.sgn-btn {
+  min-height: 48px;
+  padding: 13px 12px;
+  border: 1px solid var(--sgn-gold);
+  border-radius: var(--sgn-radius);
+  background: rgba(251, 249, 244, 0.8);
+  color: var(--sgn-text-soft);
+  font: inherit;
+  font-family: var(--sgn-font-caps);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
+}
+.sgn-btn--tablet {
+  border-radius: 28px 28px 3px 3px;
+  padding-top: 16px;
+}
+.sgn-btn:hover:not(:disabled) {
+  border-color: var(--sgn-sage);
+  color: var(--sgn-sage-deep);
+}
+.sgn-btn.is-active {
+  border-color: var(--sgn-sage-deep);
+  background: var(--sgn-sage);
+  color: var(--sgn-jasmine);
+  box-shadow: inset 0 0 0 3px var(--sgn-sage), inset 0 0 0 4px rgba(245, 223, 176, 0.55);
+}
+.sgn-btn:focus-visible {
+  outline: 2px solid var(--sgn-sage);
+  outline-offset: 3px;
+}
+.sgn-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sgn-btn--solid {
+  margin-top: 4px;
+  border-color: var(--sgn-sage-deep);
+  background: var(--sgn-sage-deep);
+  color: var(--sgn-jasmine);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  box-shadow: inset 0 0 0 3px var(--sgn-sage-deep), inset 0 0 0 4px rgba(197, 165, 106, 0.7);
+}
+.sgn-btn--solid:hover:not(:disabled) {
+  background: var(--sgn-sage);
+  color: var(--sgn-jasmine);
+}
+.sgn-form__error {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--sgn-error);
+}
+
+.sgn-rsvp__thanks {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 6px 0 4px;
+}
+.sgn-rsvp__seal {
+  width: 76px;
+  height: 76px;
+  overflow: visible;
+}
+.sgn-rsvp__seal .sgn-draw {
+  stroke-width: 1.3;
+}
+.sgn-rsvp__thanks-title {
+  margin: 4px 0 0;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 30px;
+  color: var(--sgn-sage-deep);
+}

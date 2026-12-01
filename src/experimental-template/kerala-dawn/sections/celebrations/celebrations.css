@@ -1,0 +1,227 @@
+/* Celebrations — morning awakening in the pandal (#0E251B → #173827 → #112A1E).
+   Flexible kasavu-bordered slips with top still-life vignettes and thamara lotus corners. */
+
+.kd-celebrations {
+  padding-top: 0;
+  padding-bottom: 100px;
+  background: linear-gradient(180deg, #0E251B 0%, #153525 38%, #1A3E2B 70%, #112A1E 100%);
+}
+.kd-celebrations__toranwrap {
+  width: min(100%, 520px);
+  margin: 20px auto 24px;
+}
+.kd-celebrations__toran {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kd-celebrations__head {
+  margin-bottom: 92px;
+}
+.kd-celebrations__eyebrow {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--kd-gold-bright);
+}
+.kd-celebrations .kd-title {
+  color: var(--kd-ivory);
+}
+.kd-celebrations__sub {
+  margin: 12px 0 0;
+  font-family: var(--kd-font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--kd-text-soft);
+}
+
+.kd-slips {
+  width: 100%;
+  max-width: 420px;
+}
+.kd-slips__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.kd-celebrations__rule {
+  margin: 30px 0 86px;
+  overflow: visible;
+}
+.kd-celebrations__rule .kd-draw {
+  stroke: var(--kd-gold-bright);
+}
+
+/* Flexible celebration card — grows cleanly with long venues, addresses, and descriptions */
+.kd-slip {
+  position: relative;
+  width: 100%;
+  padding: 98px 26px 28px;
+  text-align: center;
+  background: linear-gradient(180deg, #143225 0%, #0D231A 100%);
+  border: 1px solid var(--kd-gold);
+  box-shadow:
+    inset 0 0 0 4px #10281E,
+    inset 0 0 0 5px var(--kd-line-strong),
+    0 20px 42px -18px rgba(0, 0, 0, 0.6);
+}
+.kd-slip__still {
+  position: absolute;
+  top: -66px;
+  left: 50%;
+  width: 158px;
+  margin-left: -79px;
+  pointer-events: none;
+  z-index: 2;
+}
+.kd-slip__motif {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+.kd-slip__corner {
+  position: absolute;
+  bottom: 2px;
+  width: 64px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+.kd-slip__corner--l {
+  left: 2px;
+}
+.kd-slip__corner--r {
+  right: 2px;
+  scale: -1 1;
+}
+
+.kd-slip__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.kd-slip__plaque {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.kd-slip__plaque img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.kd-slip__day,
+.kd-slip__month {
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+.kd-slip__day {
+  font-family: var(--kd-font-display);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--kd-ivory);
+}
+.kd-slip__month {
+  margin-top: 3px;
+  font-family: var(--kd-font-caps);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--kd-gold-bright);
+}
+.kd-slip__title {
+  margin: 0;
+  font-family: var(--kd-font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 6.6vw, 29px);
+  line-height: 1.16;
+  color: var(--kd-ivory);
+  overflow-wrap: anywhere;
+}
+.kd-slip__when {
+  margin: 7px 0 0;
+  font-size: 14.5px;
+  color: var(--kd-text-soft);
+}
+.kd-slip__time {
+  margin: 4px 0 0;
+  font-family: var(--kd-font-caps);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--kd-gold-bright);
+}
+.kd-slip__venue {
+  margin: 18px 0 0;
+  font-family: var(--kd-font-caps);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--kd-ivory);
+  overflow-wrap: anywhere;
+}
+.kd-slip__address {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--kd-text-muted);
+  overflow-wrap: anywhere;
+}
+.kd-slip__desc {
+  margin: 12px 0 0;
+  font-family: var(--kd-font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.52;
+  color: var(--kd-text-soft);
+}
+
+.kd-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  /* Keep action pills clear of the bottom thamara lotus corners */
+  padding: 0 42px 34px;
+}
+.kd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 1px solid var(--kd-line-strong);
+  border-radius: 999px;
+  background: #0D2219;
+  color: var(--kd-text-soft);
+  font-family: var(--kd-font-caps);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+.kd-pill:hover {
+  background: var(--kd-gold);
+  border-color: var(--kd-gold-bright);
+  color: #091B14;
+}
+.kd-pill:focus-visible {
+  outline: 2px solid var(--kd-gold-bright);
+  outline-offset: 2px;
+}
+.kd-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -6,6 +6,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, useDepthParallax, reveal, drawOn, Words, EASE } from '../../core'
 import type { SectionPlugin, SectionProps } from '../../core'
+import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
 import farSrc from '../../assets/generated/closing-far.jpg'
 import nearSrc from '../../assets/generated/closing-near.webp'
 import './closing.css'
@@ -18,7 +19,12 @@ function Closing({ data, ctx }: SectionProps) {
   const ref = useRef<HTMLElement>(null)
   useDepthParallax(ref, ctx.reducedMotion)
   const { couple } = data
+  const sectionId = useCatalogSection('closing')
+  const notesSection = useCatalogSection('closing-notes')
   const blessing = data.blessing ?? 'Jug jug jeeo. May your home be full and your hearts always together.'
+  const names = data.brideFirst
+    ? `${couple.brideName} & ${couple.groomName}`
+    : `${couple.groomName} & ${couple.brideName}`
 
   useGSAP(
     () => {
@@ -36,7 +42,8 @@ function Closing({ data, ctx }: SectionProps) {
   )
 
   return (
-    <section ref={ref} className="ph-section ph-closing" aria-label="Closing">
+    <>
+    <section ref={ref} className="ph-section ph-closing" aria-label="Closing" {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       {/* Far plate (sky, field) drifts slower than the arch frame; the blessing floats ahead of both. */}
       <img className="ph-closing__layer ph-depth" data-depth="0.13" src={farSrc} alt="" width={1080} height={1920} loading="lazy" decoding="async" />
       <img className="ph-closing__layer ph-depth" data-depth="0.07" src={nearSrc} alt="" width={1080} height={1920} loading="lazy" decoding="async" />
@@ -47,14 +54,24 @@ function Closing({ data, ctx }: SectionProps) {
           <path className="ph-draw" pathLength="1" d="M60 0 L65 5 L60 10 L55 5 Z" />
         </svg>
         <p className="ph-closing__blessing">
-          <Words text={blessing} />
+          {sectionId ? <CatalogText field="closing.blessing" label="Blessing">{blessing}</CatalogText> : <Words text={blessing} />}
         </p>
         <p className="ph-closing__sign">
-          {couple.groomName} &amp; {couple.brideName}
+          <CatalogText field="closing.names" label="Couple names">{names}</CatalogText>
         </p>
-        <p className="ph-closing__date">{formatLong(data.weddingDate)}</p>
+        <p className="ph-closing__date"><CatalogText field="closing.date" label="Wedding date">{formatLong(data.weddingDate)}</CatalogText></p>
       </div>
     </section>
+    {data.notes?.length ? (
+      <section className="ph-closing__notes" aria-label="Notes" {...(notesSection ? { 'data-invite-section': notesSection } : {})}>
+        {data.notes.map(note => (
+          <p key={note.id} className="ph-closing__note">
+            <CatalogText field={`closing.${note.id}`} label={note.label}>{note.text}</CatalogText>
+          </p>
+        ))}
+      </section>
+    ) : null}
+    </>
   )
 }
 

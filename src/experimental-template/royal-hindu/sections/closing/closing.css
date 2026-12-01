@@ -1,0 +1,140 @@
+/* Closing — blessing on silk, then the jharokha scene with the benediction in the arch sky. */
+
+.rh-closing {
+  padding: 72px 0 0;
+  background: var(--rh-bg-deep);
+}
+.rh-closing__prelude {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  padding: 0 28px 56px;
+}
+.rh-closing__blessing {
+  margin: 0;
+  font-family: var(--rh-font-display);
+  font-style: italic;
+  font-size: clamp(19px, 5.4vw, 23px);
+  line-height: 1.5;
+  color: var(--rh-text-soft);
+}
+.rh-closing__note {
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--rh-text-muted);
+}
+.rh-closing__elders {
+  margin-top: 26px;
+}
+.rh-closing__darshan {
+  margin: 0;
+  font-size: 18px;
+  color: var(--rh-sindoor);
+}
+.rh-closing__families {
+  margin: 2px 0 0;
+  font-family: var(--rh-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--rh-gold);
+}
+
+.rh-closing__scene {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rh-closing__far,
+.rh-closing__near {
+  position: absolute;
+  left: 0;
+  top: -5%;
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+}
+.rh-closing__far { z-index: 0; }
+.rh-closing__near { z-index: 1; }
+/* The top edge dissolves into the silk above. */
+.rh-closing__scene::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--rh-bg-deep), rgba(234, 216, 184, 0));
+}
+.rh-closing__glow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 14%;
+  height: 36%;
+  z-index: 2;
+  opacity: 0.6;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(251, 244, 230, 0.85) 0%, rgba(251, 244, 230, 0.45) 45%, rgba(251, 244, 230, 0) 72%);
+}
+.rh-closing__inner {
+  position: relative;
+  z-index: 3;
+  width: 62%;
+  margin-top: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.rh-closing__mangalam {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: clamp(14px, 4vw, 19px);
+  line-height: 1.65;
+  color: var(--rh-alta);
+}
+.rh-closing__mangalam span {
+  display: block;
+}
+.rh-closing__rule {
+  width: min(100%, 160px);
+  height: auto;
+  margin: 10px 0 12px;
+  overflow: visible;
+}
+.rh-closing__sign {
+  margin: 0;
+  font-family: var(--rh-font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 7.6vw, 38px);
+  line-height: 1.12;
+  color: var(--rh-text);
+  text-shadow: 0 0 18px rgba(251, 244, 230, 0.9);
+  overflow-wrap: anywhere;
+}
+.rh-closing__amp {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.62em;
+  color: var(--rh-sindoor);
+}
+.rh-closing__date {
+  margin: 10px 0 0;
+  font-family: var(--rh-font-caps);
+  font-size: clamp(11px, 3vw, 13px);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--rh-text-soft);
+}

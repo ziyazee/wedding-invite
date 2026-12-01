@@ -51,9 +51,15 @@ The reference depicts a cinematic pre-dawn Kerala landscape rendered in a painte
 8. Mountain ridgelines (2--3 layers)
 9. Sky
 
-### Interactive element
+### Interactive element / Video watermark note
 
-A **four-pointed star icon** is visible at bottom-center (~50% x, ~93% y) in all frames -- approximately 30x30px, light gray/white (#C8C8C8). This is the touch-to-start interaction target referenced in the brief.
+A small four-pointed diamond sparkle is baked into the lower-right corner of the generated reference video (an AI video watermark, not a centered interactive button). In the Opening section, a subtle corner vignette softens that lower-right edge while a dedicated brass *Nilavilakku* & *Kasavu* seal button sits cleanly in the lower-center foreground paddy zone (`~75svh`) to unlock playback and audio.
+
+### Measured Placement Bands (390×844 / 9:16 Stage)
+
+- **Quiet upper sky band (`10%–36%` Y):** Deep starry pre-dawn teal-black (`#0A1A1A` → `#0F2832`) with zero architecture or trees. Place the Malayalam invocation (`ഹരിഃ ശ്രീ ഗണപതയേ നമഃ`), Groom & Bride names, drawn *kasavu* ornament, and ceremony date inside `12svh–35svh`.
+- **Protected focal band (`38%–72%` Y):** Western Ghats ridgelines, illuminated temple *gopuram* (`45%–60%` Y), riverside *mandapam* with progressively lit oil lamps (`48%–70%` Y), and shimmering water reflections. **Never place text or buttons over `38%–72%` Y.**
+- **Lower foreground paddy band (`73%–94%` Y):** Dark soft-focus paddy terraces. Place the Tap-to-Open brass *nilavilakku* seal and post-reveal scroll hint here (`~76svh`).
 
 ---
 

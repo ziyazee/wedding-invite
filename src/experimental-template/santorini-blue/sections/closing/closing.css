@@ -1,0 +1,112 @@
+/* Closing — shell, blessing and note on paper; the terrace painting carries the sign-off in its sky. */
+
+.sb-closing {
+  padding-bottom: 0;
+  background: var(--sb-bg);
+}
+.sb-closing .sb-section__inner {
+  position: relative;
+  z-index: 2;
+}
+.sb-closing__shell {
+  display: block;
+  margin: 0 auto 26px;
+  overflow: visible;
+}
+.sb-closing__shell .sb-draw {
+  stroke: var(--sb-gold);
+}
+.sb-closing__blessing {
+  margin: 0 0 22px;
+  font-family: var(--sb-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(23px, 6.6vw, 28px);
+  line-height: 1.42;
+  color: var(--sb-text);
+}
+.sb-closing__note {
+  max-width: 330px;
+  margin: 0 auto;
+  font-size: 15px;
+  color: var(--sb-text-muted);
+}
+
+/* ── Vista ── */
+.sb-closing__vista {
+  position: relative;
+  width: calc(100% + 48px);
+  max-width: 520px;
+  margin: 20px -24px 0;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+}
+.sb-closing__vista.is-plain {
+  aspect-ratio: auto;
+  padding: 40px 0 72px;
+}
+.sb-closing__vista img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+}
+.sb-closing__sky {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12% 24px 0;
+}
+.sb-closing__vista.is-plain .sb-closing__sky {
+  padding-top: 0;
+}
+.sb-closing__thanks {
+  margin: 0 0 6px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--sb-text-soft);
+}
+.sb-closing__sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 10px;
+  margin: 0;
+  font-size: clamp(44px, 13vw, 58px);
+  line-height: 1.1;
+  color: var(--sb-text);
+}
+.sb-closing__sign .sb-script {
+  overflow-wrap: anywhere;
+}
+.sb-closing__amp {
+  font-family: var(--sb-font-display);
+  font-style: italic;
+  font-size: 0.5em;
+  color: var(--sb-dawn);
+}
+.sb-closing__date {
+  margin: 6px 0 0;
+  font-family: var(--sb-font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--sb-text);
+}
+.sb-closing__foot {
+  margin: 10px 0 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sb-text-soft);
+}

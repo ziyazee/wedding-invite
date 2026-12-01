@@ -1,0 +1,118 @@
+/* Countdown — on the sage wall of the draped archway scene. Content stays in the open upper wall;
+   the arch, chandelier and floor roses show below it. Ink text on sage, lifted by an ivory glow. */
+
+.mw-countdown {
+  min-height: max(100svh, 780px);
+  justify-content: flex-start;
+  padding-top: 88px;
+  padding-bottom: 0;
+  background: var(--mw-sage);
+}
+.mw-host[data-section='countdown'] > .mw-media--background {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.mw-host[data-section='countdown'] {
+  background: var(--mw-bg);
+}
+.mw-countdown__glow {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: 150%;
+  max-width: 720px;
+  height: 420px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 45%, rgba(251, 249, 244, 0.62), rgba(251, 249, 244, 0) 66%);
+  pointer-events: none;
+}
+.mw-countdown .mw-section__inner {
+  position: relative;
+}
+.mw-countdown .mw-eyebrow {
+  color: var(--mw-gold-deep);
+}
+.mw-countdown .mw-title {
+  color: var(--mw-text);
+  text-shadow: 0 0 18px rgba(251, 249, 244, 0.7);
+}
+.mw-countdown__orn {
+  display: block;
+  margin: 22px auto 18px;
+  overflow: visible;
+}
+.mw-countdown__orn .mw-draw {
+  stroke: var(--mw-gold-deep);
+}
+
+/* ── The band: one ivory strip, four figures, gold hairlines between ── */
+.mw-countdown__band {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  border-top: 1px solid var(--mw-line-strong);
+  border-bottom: 1px solid var(--mw-line-strong);
+  background: linear-gradient(180deg, rgba(251, 249, 244, 0.9), rgba(244, 239, 227, 0.84));
+  box-shadow: 0 0 0 4px rgba(251, 249, 244, 0.35), 0 16px 28px -22px rgba(30, 45, 34, 0.55);
+}
+.mw-unit {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 4px 16px;
+}
+.mw-unit + .mw-unit::before {
+  content: '';
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 0;
+  width: 1px;
+  background: var(--mw-line-strong);
+}
+.mw-unit__num {
+  display: block;
+  font-family: var(--mw-font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 9vw, 40px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--mw-text);
+}
+.mw-unit--days .mw-unit__num {
+  color: var(--mw-gold-deep);
+}
+.mw-unit__label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  text-transform: uppercase;
+  color: var(--mw-text-muted);
+}
+.mw-unit__bar {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 8px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--mw-gold-dim), var(--mw-gold-bright));
+  transform-origin: left center;
+  transition: transform 0.95s linear;
+}
+.mw-countdown__date {
+  margin: 22px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mw-text-soft);
+  text-shadow: 0 0 10px rgba(251, 249, 244, 0.8);
+}
+.mw-countdown__ended {
+  margin: 8px 0 0;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--mw-text);
+}

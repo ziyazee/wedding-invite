@@ -1,0 +1,88 @@
+/* Closing — over the aisle scene. The section is tall enough that the scene's open sage wall holds the
+   text; a soft ivory veil joins it to the RSVP above, and the doorway and roses stay clear below. */
+
+.mw-closing {
+  min-height: max(150svh, 1220px);
+  justify-content: flex-start;
+  padding-top: 72px;
+  padding-bottom: 0;
+  background: var(--mw-sage);
+}
+/* The text block is taller than the scene's open wall, so an ivory mist carries on from the RSVP
+   and holds the text; the drapes, doorway and aisle emerge from it below. */
+.mw-closing__veil {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 820px;
+  background: linear-gradient(
+    to bottom,
+    var(--mw-bg-deep) 0%,
+    rgba(236, 230, 214, 0.96) 58%,
+    rgba(236, 230, 214, 0.7) 74%,
+    rgba(236, 230, 214, 0) 100%
+  );
+  pointer-events: none;
+}
+.mw-closing .mw-section__inner {
+  position: relative;
+}
+.mw-closing__arch {
+  display: block;
+  margin: 0 auto 26px;
+  overflow: visible;
+}
+.mw-closing__arch .mw-draw {
+  stroke: var(--mw-gold-deep);
+}
+.mw-closing__blessing {
+  margin: 0 0 20px;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(22px, 6.4vw, 27px);
+  line-height: 1.42;
+  color: var(--mw-text);
+  text-shadow: 0 0 14px rgba(251, 249, 244, 0.85);
+  text-wrap: balance;
+}
+.mw-closing__note {
+  margin: 0 auto 40px;
+  max-width: 34ch;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--mw-text-soft);
+  text-shadow: 0 0 10px rgba(251, 249, 244, 0.9);
+}
+.mw-closing__sign {
+  margin: 0;
+  font-family: var(--mw-font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(40px, 12vw, 50px);
+  line-height: 1.1;
+  color: var(--mw-gold-deep);
+  text-shadow: 0 0 22px rgba(251, 249, 244, 0.9);
+}
+.mw-closing__amp {
+  font-size: 0.7em;
+  color: var(--mw-gold);
+}
+.mw-closing__date {
+  margin: 16px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  text-transform: uppercase;
+  color: var(--mw-text-soft);
+  text-shadow: 0 0 10px rgba(251, 249, 244, 0.9);
+}
+.mw-closing__foot {
+  margin: 14px 0 0;
+  font-family: var(--mw-font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--mw-text-muted);
+  text-shadow: 0 0 10px rgba(251, 249, 244, 0.9);
+}

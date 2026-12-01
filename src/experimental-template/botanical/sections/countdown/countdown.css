@@ -1,0 +1,138 @@
+/* Countdown — 9:16 arch stage; content sits inside the plaster (x 13–86%, y 30–87% of the wall).
+   Everything is sized in container units of the stage so it stays inside the arch at any width. */
+
+.bt-countdown {
+  padding: 0;
+}
+.bt-countdown__stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+.bt-countdown__wall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.bt-countdown__content {
+  position: absolute;
+  left: 13%;
+  right: 14%;
+  top: 32%;
+  bottom: 22.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6cqw;
+  text-align: center;
+}
+.bt-countdown__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bt-countdown__inshallah {
+  margin: 0 0 1.2cqw;
+  font-size: max(17px, 5.4cqw);
+  line-height: 1.5;
+  color: var(--bt-olive);
+}
+.bt-countdown .bt-eyebrow {
+  margin-bottom: 2.4cqw;
+  color: var(--bt-head);
+}
+.bt-countdown__title {
+  font-size: max(30px, 9.6cqw);
+  color: var(--bt-text);
+}
+
+/* ── Rail + plaques ── */
+.bt-countdown__board {
+  position: relative;
+  width: 100%;
+}
+.bt-countdown__rail {
+  display: block;
+  width: 100%;
+  height: 6cqw;
+  overflow: visible;
+}
+.bt-countdown__rail .bt-draw {
+  stroke: var(--bt-olive);
+  stroke-width: 1.2;
+}
+.bt-countdown__node {
+  fill: var(--bt-gold-bright);
+}
+.bt-countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.4cqw;
+  margin-top: -2.6cqw;
+}
+.bt-plaque {
+  position: relative;
+  aspect-ratio: 220 / 348;
+  filter: drop-shadow(0 2cqw 2.4cqw rgba(54, 63, 40, 0.22));
+}
+.bt-plaque__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the blank face below the seal: 17%–96% of the plaque */
+.bt-plaque__face {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 22%;
+  bottom: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+}
+.bt-plaque__num {
+  display: block;
+  font-family: var(--bt-font-display);
+  font-weight: 500;
+  font-size: max(24px, 8.4cqw);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--bt-text);
+}
+.bt-plaque__label {
+  font-size: max(7px, 2cqw);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bt-gold);
+}
+
+.bt-countdown__date {
+  margin: 2.6cqw 0 0;
+  max-width: 92%;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: max(14px, 4.2cqw);
+  line-height: 1.4;
+  color: var(--bt-text-soft);
+  text-shadow: 0 0 8px rgba(214, 219, 196, 0.9);
+}
+.bt-countdown__ended {
+  margin: 0;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: max(20px, 6.4cqw);
+  color: var(--bt-olive);
+}

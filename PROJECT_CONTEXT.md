@@ -370,6 +370,10 @@ These names are reusable instructions for future edits. Naming a rule with a tem
 
 Example requests: “Apply Names Fit to Bloom's opening”, “Apply Safe Text Area to Secret Garden's celebration cards”, or “Apply Family Under Name to Majestic's welcome”. These are project instructions, not implemented global switches; apply the necessary source changes when requested.
 
+## Punjabi Heritage catalogue entry
+
+Punjabi Heritage is template ID 19 (`punjabi-heritage`). The experimental route `/experimental/punjabi-heritage` still renders the fixed sample. Catalogue orders use the same sections through `goldenOrder.ts` and `catalogText.tsx`: order names, a two-line family block, events, the welcome message as the closing blessing, dress and gift notes, and the selected song. Text ids are `t19.*`. Preview route: `/punjabi-heritage`. Migration `202612010001_add_punjabi_heritage_template.sql` inserts the row with `is_active=false` and has not been applied, so the landing page and client catalogue do not offer it yet. `/edits` has a local inactive fallback. Place names and the long sample parent labels stay design copy. No build or browser verification performed.
+
 ## Golden experimental template
 
 `src/experimental-template/_golden/` is the base every new experimental template is cloned from (see the `new-template` skill). Route: `/experimental/golden` (`?opening=image` switches the Opening to image mode). It is experimental only, with no text IDs, editor wiring, or DB template. It was derived from amrit-glow (midnight and gold, particles, dividers) and kerala-dawn (video tap-to-open, dawn warmth); both stay untouched.
@@ -389,3 +393,45 @@ Example requests: “Apply Names Fit to Bloom's opening”, “Apply Safe Text A
 - Template screenshots should represent the real opening screen. Preserve functional live previews.
 - Source edits, builds, commits, and deployments are separate actions. Report only what actually happened.
  
+
+## Kerala Nikah experimental template
+
+`src/experimental-template/kerala-nikah/` (route `/experimental/kerala-nikah`, prefix `kn`, component `KeralaNikah`). A Kerala Muslim (Mappila, Malabar Shafi'i) nikah: teak jharokha over the backwater, kasavu zari, khatam lattice, mulla jasmine and hung lanterns. Experimental only: no text IDs, editor wiring or DB template. Planning docs are in `kerala-nikah/planning/`.
+
+- **Depth parallax** on every section via `data-depth` + `useDepthParallax` (`--kn-depth`); far plates are overscanned.
+- **Aniconic by design:** no people, hands, animals or birds, and no Hindu or Mughal/Urdu symbols. Arabic (Bismillah, ما شاء الله, إن شاء الله, أهلاً وسهلاً, the nikah dua) is live text in `Scheherazade New` with `dir="rtl" lang="ar"`; it is never raster-baked, never split into letters, never tracked or uppercased.
+- **Copy rule:** no rukhsati/vidaai grief copy (Malabar matriliny differs North/South). Palette avoids blue/cyan/teal so chroma-keyed art has no spill.
+
+## Kerala Dawn experimental template
+
+`src/experimental-template/kerala-dawn/` (route `/experimental/kerala-dawn`, prefix `kd`, component `KeralaDawn`). A Kerala Hindu wedding (Malayali Vivaham) that moves from night to sunrise: a pre-dawn river mandapam in the Opening film, a lamp-lit poomukham, the temple pond, the morning pandal, then a golden sunrise over the backwater. It was rebuilt on the golden plug-in engine with depth parallax (`--kd-depth`). Experimental only: no text IDs, editor wiring or DB template. Planning docs are in `kerala-dawn/planning/` (`cultural-direction.md` is current; older blueprint/motion/design-bible docs are pre-rebuild).
+
+- **Opening:** `public/templates/kerala-dawn/kerala.mp4` plays muted; the music is the original Kerala song (`/templates/kerala/assets/music.mp3`). A tap on the brass nilavilakku seal opens the invitation; names sit in the sky band (10–36%) and the reveal has ended/error/timeout fallbacks. `?opening=image` uses the lit still.
+- **Seamless dark-to-dawn backgrounds:** section gradients meet edge to edge, and dividers overlap neighbours with no background of their own, so no near-black bands appear. Countdown (temple pond) and Closing (sunrise backwater) are 9:16 painted scenes with measured quiet bands for text.
+- **Script and orientation rules:** Malayalam (`ഹരിഃ ശ്രീ ഗണപതയേ നമഃ`, once at the Opening top; section eyebrows) is live `Noto Serif Malayalam` text with `lang="ml"`, never split, tracked or uppercased. Elephant corners must face inward (the right corner is mirrored). Chroma-keyed art carries no blue.
+
+## Muslim Wed experimental template
+
+`src/experimental-template/muslim-wed/` (route `/experimental/muslim-wed`, prefix `mw`, component `MuslimWed`). A modern-royal Indian Muslim Nikah and Walima set in a contemporary marble palace, taken from the user's Opening film: ivory marble, silk drapes, white roses and peonies, crystal candle chandeliers, gold-leaf hairlines and a couple monogram seal. Experimental only: no text IDs, editor wiring or DB template. Planning docs are in `muslim-wed/planning/` (`decision-log.md` records the direction reset).
+
+- **No stereotypical "Muslim" props (user rule):** no lanterns/fanoos, rosewater sprinklers or attar trays, star pendants, khatam/shamsa star motifs or Mughal garden scenes. Indo-Islamic geometry may only be a quiet structural detail. The Bismillah appears once, top-centre on the Opening, as live Amiri text with an opacity-only fade.
+- **Opening:** the film plays muted, with its own audio as music. Tap a gold wax monogram seal (couple initials); text is ink on the sage wall with an ivory glow. Countdown and Closing use background-slot scenes (draped archway; rose-lined aisle). Closing holds its text on an ivory mist and lets the doorway vista emerge below.
+- **Content-flexible cards:** family cards and event cards are CSS marble panels with separate crest, garland and mirrored corner art; event motifs are chosen by id (mehendi rose, nikah rings, rukhsati ribbon, walima chandelier) with a fallback cycle.
+
+## Palace Walk experimental template
+
+`src/experimental-template/palace-walk/` (route `/experimental/palace-walk`, prefix `pw`, component `PalaceWalk`). The same modern-royal Nikah brief and bans as Muslim Wed, but structurally new (not a golden clone): the guest walks through one palace and each doorway opens onto the next room. Experimental only: no text IDs, editor wiring or DB template. Planning docs are in `palace-walk/planning/`.
+
+- **Rooms, in order:** gate at dusk (Bismillah once, curtain + tap seal, names on the steps) → entrance hall (families) → fountain courtyard (countdown) → arched gallery (one panel per event, 1–N) → durbar hall (RSVP) → moonlit balcony (blessing, sign-off; no doorway). The light is one evening deepening as you walk: sunset gate → deep-sunset courtyard → blue-hour gallery → night durbar → moonlit balcony; any regenerated plate must fit its place in that sequence (never daylight). `?events=N` previews the gallery with N events.
+- **Engine (`core/Walk.tsx`, maths in `core/camera.ts`):** a sticky phone-shaped stage holds 9:16 plates (wall with doorway keyed out, optional foreground frame); a normal-flow track of rest blocks + 140svh travel blocks drives it, so forms stay native. Travel zooms the room about its doorway until the opening fills the stage; the next room grows inside the opening and is never smaller than it. `overlay` content is painted in plate coordinates and zooms/fades with its room; `content` scrolls over the still room; `dress` draws living details on the plate (the courtyard's wavering pool and fountain, `rooms/CourtWater.tsx`). Every room further along is nested in the previous doorway, so no opening is ever empty. The gate urns were shrunk and the hall and courtyard foreground flowers removed at the user's request. Reduced motion snaps between rooms with no zoom.
+- **Assets:** keyed with `tools/door_key.py` (flood-fills only the doorway from a seed so the pool's blue survives, despills a band, prints the door box; `--global` for foreground frames). Door boxes live in `config/rooms.tsx`. A new room = a 9:16 wall with a flat-blue centred doorway, keyed and measured, plus its content.
+
+## Botanical experimental template
+
+`src/experimental-template/botanical/` (route `/experimental/botanical`, prefix `bt`, component `Botanical`). A British/diaspora Sunni Nikah in cotton-rag stationery and an English orangery: ivory paper, walnut ink, antique-gold wax seals, olive, gypsophila and sage linen. Inspired by the cambridgedream "botanical" layout; all 14 assets are newly generated (no user media, no music). Experimental only: no text IDs, editor wiring or DB template. Planning docs are in `botanical/planning/`.
+
+- **Light theme:** the only experimental template on paper rather than a dark ground. Fonts: Cormorant Garamond (display), Libre Baskerville (body), Imperial/Pinyon Script (at most one or two words per section), Amiri (Arabic, live text, `dir="rtl" lang="ar"`).
+- **Registered stages:** Opening, Countdown and Closing place text in percentages of a 9:16 stage (Opening covers the viewport; the others use `aspect-ratio` + container units), so copy stays inside the painted card, arch and oval at any phone aspect. Measured quiet bands are in the section CSS headers.
+- **Families section has no envelope/stationery cues** (no wax seals, ribbons or bows): an olive-rose-gypsophila garland, a carved limestone pediment with a stone laurel wreath, and olive-gypsophila corners. The envelope motif belongs to the Opening and RSVP only.
+- **Content-flexible cards:** family cards and event folios are CSS paper with separate pediment/garland and mirrored corner pieces; event still lifes are matched by keyword (mehndi/tea, nikah, walima/dinner) with a drawn olive sprig fallback.
+- **Extra optional data** (in `botanical/core/types.ts`): `hosts`, `coverVerse`, `bismillahEnglish`, `verse`, `closingLine`, `rsvpBy`, `dressPalette`.

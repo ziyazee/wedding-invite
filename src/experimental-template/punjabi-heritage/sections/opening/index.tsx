@@ -5,6 +5,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, useDepthParallax, EASE } from '../../core'
 import type { SectionPlugin, SectionProps } from '../../core'
+import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
 import OpeningDivider from './Divider'
 import farSrc from '../../assets/generated/opening-far.jpg'
 import './opening.css'
@@ -20,6 +21,9 @@ function Opening({ data, ctx }: SectionProps) {
   const { couple, weddingDate } = data
   const media = ctx.media
   const sectionRef = useRef<HTMLElement>(null)
+  const sectionId = useCatalogSection('opening')
+  const groomName = <span className="ph-opening__name--groom"><CatalogText field="opening.groom" label="Groom name">{couple.groomName}</CatalogText></span>
+  const brideName = <span className="ph-opening__name--bride"><CatalogText field="opening.bride" label="Bride name">{couple.brideName}</CatalogText></span>
   useDepthParallax(sectionRef, ctx.reducedMotion)
 
   useGSAP(
@@ -58,7 +62,7 @@ function Opening({ data, ctx }: SectionProps) {
   )
 
   return (
-    <section ref={sectionRef} className="ph-section ph-opening" aria-label="Wedding invitation" data-depth-origin="top" data-depth-clamp="1200">
+    <section ref={sectionRef} className="ph-section ph-opening" aria-label="Wedding invitation" data-depth-origin="top" data-depth-clamp="1200" {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       {/* Two painted planes: the far plate (sky, field, tree seen through the doorway) lags the page
           more than the near plate (gateway, toran, steps), so the doorway opens up as you scroll. */}
       <div className="ph-opening__stage" role="img" aria-label={media?.alt}>
@@ -73,16 +77,16 @@ function Opening({ data, ctx }: SectionProps) {
       <div className="ph-opening__content">
         <p className="ph-opening__eyebrow">Jee Aayan Nu</p>
         <h1 className="ph-opening__names">
-          <span className="ph-opening__name--groom">{couple.groomName}</span>
+          {data.brideFirst ? brideName : groomName}
           <span className="ph-opening__amp">&amp;</span>
-          <span className="ph-opening__name--bride">{couple.brideName}</span>
+          {data.brideFirst ? groomName : brideName}
         </h1>
         <svg className="ph-opening__orn" width="180" height="12" viewBox="0 0 180 12" aria-hidden="true">
           <path className="ph-draw" pathLength="1" d="M0 6 H70" />
           <path className="ph-draw" pathLength="1" d="M90 1 L95 6 L90 11 L85 6 Z" />
           <path className="ph-draw" pathLength="1" d="M110 6 H180" />
         </svg>
-        <p className="ph-opening__date">{formatDotDate(weddingDate)}</p>
+        <p className="ph-opening__date"><CatalogText field="opening.date" label="Wedding date">{formatDotDate(weddingDate)}</CatalogText></p>
       </div>
 
       <div className="ph-opening__hint" aria-hidden="true">

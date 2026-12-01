@@ -1,0 +1,113 @@
+/* Closing — rill scene. The section is exactly one 9:16 plate tall so the image's quiet zones map
+   to fixed percentages: open sky inside the wide arch (6–60%). */
+
+@media (min-width: 720px) {
+  .sgn-host[data-section='closing'] > .sgn-media--background {
+    width: min(100%, 56.25svh);
+  }
+}
+.sgn-host[data-section='closing'] > .sgn-media--background .sgn-media__el {
+  transform-origin: 50% 20%;
+}
+
+.sgn-closing {
+  height: 100svh;
+  min-height: 600px;
+  padding: 0 24px;
+}
+
+.sgn-closing__sky {
+  position: absolute;
+  top: 15.5%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(292px, 75vw, 42svh);
+  transform: translateX(-50%);
+}
+/* a warm limewash glow so ink holds on the peach sky */
+.sgn-closing__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 150%;
+  height: 130%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 246, 232, 0.72), rgba(255, 246, 232, 0.4) 45%, rgba(255, 246, 232, 0) 72%);
+  pointer-events: none;
+}
+/* the dua, whole, high in the sky: never cropped or split */
+.sgn-closing__dua {
+  font-size: clamp(19px, 2.9svh, 25px);
+  line-height: 1.9;
+  text-wrap: balance;
+  color: var(--sgn-sage-deep);
+}
+.sgn-closing__meaning {
+  margin: 2px 0 0;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-size: clamp(13.5px, 1.95svh, 16px);
+  line-height: 1.4;
+  color: var(--sgn-text-soft);
+}
+.sgn-closing__rule {
+  margin: clamp(6px, 1.2svh, 12px) 0;
+  overflow: visible;
+}
+.sgn-closing__rule .sgn-draw {
+  stroke: var(--sgn-gold-deep);
+}
+.sgn-closing__names {
+  margin: 0;
+  font-family: var(--sgn-font-display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(32px, 5svh, 46px);
+  line-height: 1.05;
+  color: var(--sgn-text);
+  text-shadow: 0 0 18px rgba(255, 246, 232, 0.9);
+  white-space: nowrap;
+}
+.sgn-closing__names span {
+  font-family: var(--sgn-font-caps);
+  font-style: normal;
+  font-size: 0.5em;
+  color: var(--sgn-gold-deep);
+}
+.sgn-closing__date {
+  margin: 6px 0 0;
+  font-family: var(--sgn-font-caps);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  text-transform: uppercase;
+  color: var(--sgn-text);
+}
+
+.sgn-closing__blessing {
+  margin: clamp(14px, 2.6svh, 24px) 0 0;
+  font-family: var(--sgn-font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(17px, 2.4svh, 21px);
+  line-height: 1.25;
+  color: var(--sgn-sage-deep);
+  text-shadow: 0 0 14px rgba(251, 249, 244, 0.95);
+}
+.sgn-closing__sign {
+  margin: 8px auto 0;
+  max-width: 250px;
+  font-family: var(--sgn-font-caps);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--sgn-gold-deep);
+  text-shadow: 0 0 10px rgba(251, 249, 244, 0.95);
+}

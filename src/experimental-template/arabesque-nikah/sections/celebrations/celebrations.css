@@ -1,0 +1,84 @@
+.an-celebrations {
+  padding: 84px clamp(20px, 7vw, 40px);
+  background: var(--an-text);
+  color: var(--an-bg-deep);
+}
+.an-celebrations h2 {
+  margin: 0 0 48px;
+  font: 500 clamp(36px, 10vw, 52px)/1.05 var(--an-font-display);
+}
+.an-feasts {
+  display: grid;
+  gap: 45px;
+  position: relative;
+}
+.an-feasts::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 5px);
+  background: repeating-linear-gradient(45deg, transparent 0 6px, var(--an-gold-dim) 6px 7px, transparent 7px 11px),
+    repeating-linear-gradient(-45deg, transparent 0 6px, var(--an-gold-dim) 6px 7px, transparent 7px 11px);
+}
+.an-feast {
+  position: relative;
+  padding: 58px clamp(23px, 8vw, 46px) 46px;
+  border: 1px solid var(--an-gold-dim);
+  box-shadow: inset 0 0 0 5px #fff7eb, inset 0 0 0 6px var(--an-line-strong);
+  background: #fff7eb;
+  overflow-wrap: anywhere;
+}
+.an-feast__garland {
+  position: absolute;
+  width: 90%;
+  height: 70px;
+  inset: -17px 5% auto;
+  object-fit: fill;
+}
+.an-feast__date {
+  display: grid;
+  place-content: center;
+  position: relative;
+  margin: 0 auto;
+  width: 86px;
+  height: 89px;
+  background: url('../../assets/generated/date-plaque.webp') center / contain no-repeat;
+  color: #322c20;
+}
+.an-feast__date span { font: 500 27px/0.98 var(--an-font-display); }
+.an-feast__date small { font: 600 10px/1.4 var(--an-font-body); letter-spacing: .07em; }
+.an-feast__motif { display: block; width: 60px; height: 54px; object-fit: contain; margin: 7px auto; }
+.an-feast h3 { margin: 0 0 9px; font: 500 clamp(28px, 8.5vw, 39px)/1.1 var(--an-font-display); }
+.an-feast p { margin: 5px 0; font: 400 15px/1.55 var(--an-font-body); }
+.an-feast .an-feast__when { color: #71404b; font-size: 15px; }
+.an-feast .an-feast__venue { margin: 16px 0 1px; font: 600 20px/1.25 var(--an-font-display); }
+.an-feast__actions {
+  margin: 19px auto 0;
+  border-top: 1px solid var(--an-line-strong);
+  padding-top: 7px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.an-feast__actions a, .an-feast__actions button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 40px;
+  font: 600 13px/1.3 var(--an-font-body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--an-bg);
+  cursor: pointer;
+}
+.an-feast__actions :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.an-feast__corner {
+  position: absolute;
+  width: min(17%, 60px);
+  bottom: 5px;
+  left: 5px;
+  pointer-events: none;
+}
+.an-feast__corner--right { left: auto; right: 5px; transform: scaleX(-1); }

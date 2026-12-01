@@ -1,0 +1,189 @@
+/* Opening — the marble entrance film. Text sits in the measured quiet band of the sage fresco wall:
+   chandelier ends ~24%, floor roses start ~63% (at 390x844). Ink is cypress, not ivory: ivory on the
+   #9c9e7f wall is ~2.6:1. A soft alabaster candle-bloom sits behind the title only. */
+
+.mw-opening {
+  min-height: 100svh;
+  justify-content: flex-start;
+  padding: 27svh 24px 0;
+  overflow: hidden;
+}
+.mw-opening .mw-opening__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* the marble steps melt into the page ivory instead of ending on a hard seam */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 93%, transparent 100%);
+}
+.mw-opening__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(246, 242, 232, 0) 82%, rgba(246, 242, 232, 0.55) 100%);
+}
+.mw-opening__glow {
+  position: absolute;
+  left: 50%;
+  top: 25svh;
+  z-index: 2;
+  width: 120%;
+  height: 36svh;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(250, 247, 238, 0.62), rgba(250, 247, 238, 0.32) 45%, rgba(250, 247, 238, 0) 72%);
+}
+.mw-opening__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* once, top-centre, above the names; never cropped, never overlapped, only faded */
+.mw-opening__bismillah {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 6.2vw, 26px);
+  line-height: 1.9;
+  color: var(--mw-text);
+  text-shadow: 0 0 14px rgba(250, 247, 238, 0.9);
+}
+.mw-opening__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--mw-font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(48px, 14vw, 64px);
+  line-height: 0.98;
+  color: var(--mw-text);
+  text-shadow: 0 0 18px rgba(250, 247, 238, 0.85), 0 0 2px rgba(250, 247, 238, 0.6);
+}
+.mw-opening__amp {
+  margin: 2px 0 4px;
+  font-size: 0.42em;
+  font-style: normal;
+  color: var(--mw-gold-deep);
+}
+.mw-opening__orn {
+  margin: 14px 0 10px;
+  overflow: visible;
+}
+.mw-opening__orn .mw-draw {
+  stroke: var(--mw-gold-deep);
+  stroke-width: 1;
+}
+.mw-opening__orn .mw-fill-gold {
+  fill: var(--mw-gold-deep);
+}
+.mw-opening__date {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--mw-text-soft);
+  text-shadow: 0 0 10px rgba(250, 247, 238, 0.9);
+}
+
+/* ── Tap seal: centred at ~55% between the chandelier and the floor roses ── */
+.mw-opening__cta {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: calc(55svh - 46px) 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--mw-text);
+  font: inherit;
+  cursor: pointer;
+}
+.mw-opening__cta:focus-visible {
+  outline: 2px solid var(--mw-gold);
+  outline-offset: -8px;
+}
+.mw-opening__cta-seal {
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 8px 16px rgba(30, 45, 34, 0.32));
+  animation: mw-seal-breathe 3.2s ease-in-out infinite;
+}
+.mw-opening__seal {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mw-opening__seal-mono {
+  font-family: var(--mw-font-display);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 500;
+  fill: #4a3712;
+  letter-spacing: 0;
+}
+.mw-opening__seal-amp {
+  font-size: 12px;
+  fill: #5a4318;
+}
+.mw-opening__cta-text {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  text-transform: uppercase;
+  color: var(--mw-text);
+  text-shadow: 0 0 10px rgba(250, 247, 238, 0.95), 0 0 3px rgba(250, 247, 238, 0.9);
+}
+@keyframes mw-seal-breathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.035) rotate(0deg); }
+}
+
+/* ── Scroll hint: over the lit marble step ── */
+.mw-opening__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 4svh;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  text-transform: uppercase;
+  color: var(--mw-text-soft);
+}
+.mw-opening__hint i {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--mw-gold-deep), transparent);
+  transform-origin: top;
+  animation: mw-hint 2.2s ease-in-out infinite;
+}
+@keyframes mw-hint {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ── Cornice divider: sits below the film on ivory, so it must not overlap the video edge ── */
+.mw-divider--cornice {
+  margin: 0;
+  padding: 28px 0 4px;
+  background: var(--mw-bg);
+}

@@ -11,7 +11,7 @@ import './rsvp.css'
 
 function Rsvp({ ctx }: SectionProps) {
   const ref = useRef<HTMLElement>(null)
-  const { form, update, submit, status, canSubmit, sent } = useRsvp(ctx.onRsvp)
+  const { form, update, submit, status, error, canSubmit, sent } = useRsvp(ctx.onRsvp)
 
   useGSAP(
     () => {
@@ -122,7 +122,7 @@ function Rsvp({ ctx }: SectionProps) {
             ) : null}
 
             {status === 'error' ? (
-              <p className="ph-form__error" role="alert">Something went wrong. Please try again.</p>
+              <p className="ph-form__error" role="alert">{error || 'Something went wrong. Please try again.'}</p>
             ) : null}
 
             <button type="submit" className="ph-btn ph-btn--solid" disabled={!canSubmit}>
