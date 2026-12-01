@@ -21,9 +21,6 @@ import './ClientDashboard.css'
 import EventLocationPicker from './EventLocationPicker'
 import OrderPreviewStep from './OrderPreviewStep'
 import OrderProgressBar from './OrderProgressBar'
-import InvitationSetupPanel from './InvitationSetupPanel'
-import type { InvitationSetupPlan } from './InvitationSetupPanel'
-
 const OrderTextEditor = lazy(() => import('./OrderTextEditor'))
 
 type Order = { id: number; groom_name: string; bride_name: string; status: string; created_at: string; form_data: InvitationData; published_path: string | null; published_url: string | null; management_id: string; published_at: string | null; expires_at: string | null; rejection_reason: string | null; template_code: string; phone_number: string; price?: number | null; invitations?: Array<{ id: number; name: string; published_path: string; published_url: string }> }
@@ -76,8 +73,6 @@ function ClientWorkspace({ showHiddenTemplates = false }: { showHiddenTemplates?
   const [coupleRows, setCoupleRows] = useState<CoupleTableRow[]>([])
   const [viewOrder, setViewOrder] = useState<Order | null>(null)
   const [orderPublishError, setOrderPublishError] = useState('')
-  const [invitationSetupOrder, setInvitationSetupOrder] = useState<Order | null>(null)
-  const [invitationSetupPlans, setInvitationSetupPlans] = useState<InvitationSetupPlan[]>([])
   const [allTemplates, setAllTemplates] = useState<Template[]>([])
   const [templateSettings, setTemplateSettings] = useState<Record<number, TemplateSettings>>({})
   const [companyLogo, setCompanyLogo] = useState('/logo.png')
@@ -139,58 +134,18 @@ function ClientWorkspace({ showHiddenTemplates = false }: { showHiddenTemplates?
     const ordersResult = await supabase.from(company.is_test_account ? 'test_order' : 'orders').select('*').eq('company_id', company.id).order('created_at', { ascending: false })
     if (ordersResult.error) setError(ordersResult.error.message)
     const loadedOrders = ((ordersResult.data || []) as Order[]).map(withCurrentInviteUrl)
-    let loadedCoupleRows: CoupleTableRow[] = []
-    if (company.is_test_account) {
-      const testRsvpResult = await supabase.from('test_order_rsvps').select('order_id')
-      if (testRsvpResult.error) setError(testRsvpResult.error.message)
-      const counts = new Map<number, number>()
-      for (const response of testRsvpResult.data || []) counts.set(response.order_id, (counts.get(response.order_id) || 0) + 1)
-      loadedCoupleRows = loadedOrders.map(order => ({
-        id: order.id,
-        groom_name: order.groom_name,
-        bride_name: order.bride_name,
-        phone_number: order.phone_number,
-        created_at: order.created_at,
-        invitations: [{ id: order.id, name: invitationEventLabel(order.form_data), status: order.status, template_code: order.template_code, form_data: order.form_data, published_path: order.published_path, published_url: order.published_url, expires_at: order.expires_at, rsvp_count: counts.get(order.id) || 0, legacy_order: order }],
-      }))
-    } else {
-      const [couplesResult, rsvpsResult] = await Promise.all([
-        supabase.from('couple_orders').select('id,groom_name,bride_name,phone_number,created_at,invitations(id,legacy_order_id,invitation_name,template_code,form_data,status,published_path,published_url,expires_at)').eq('company_id', company.id).order('created_at', { ascending: false }),
-        supabase.from('order_rsvps').select('order_id,invitation_id'),
-      ])
-      if (couplesResult.error) setError(couplesResult.error.message)
-      if (rsvpsResult.error) setError(rsvpsResult.error.message)
-      const ordersById = new Map(loadedOrders.map(order => [order.id, order]))
-      const coupleRecords = (couplesResult.data || []) as Array<{ id: number; groom_name: string; bride_name: string; phone_number: string; created_at: string; invitations: Array<{ id: number; legacy_order_id: number | null; invitation_name: string; template_code: string; form_data: InvitationData; status: string; published_path: string | null; published_url: string | null; expires_at: string | null }> }>
-      const invitationForOrder = new Map<number, number>()
-      for (const couple of coupleRecords) for (const invitation of couple.invitations || []) {
-        if (invitation.legacy_order_id !== null) invitationForOrder.set(invitation.legacy_order_id, invitation.id)
-      }
-      const counts = new Map<number, number>()
-      for (const response of rsvpsResult.data || []) {
-        const invitationId = response.invitation_id ?? invitationForOrder.get(response.order_id)
-        if (invitationId !== undefined && invitationId !== null) counts.set(invitationId, (counts.get(invitationId) || 0) + 1)
-      }
-      loadedCoupleRows = coupleRecords.map(couple => ({
-        id: couple.id,
-        groom_name: couple.groom_name,
-        bride_name: couple.bride_name,
-        phone_number: couple.phone_number,
-        created_at: couple.created_at,
-        invitations: (couple.invitations || []).map(invitation => ({
-          id: invitation.id,
-          name: invitation.invitation_name || invitationEventLabel(invitation.form_data),
-          status: invitation.status,
-          template_code: invitation.template_code,
-          form_data: invitation.form_data,
-          published_path: invitation.published_path,
-          published_url: invitation.published_path ? inviteUrl(invitation.published_path) : invitation.published_url,
-          expires_at: invitation.expires_at,
-          rsvp_count: counts.get(invitation.id) || 0,
-          legacy_order: invitation.legacy_order_id === null ? null : ordersById.get(invitation.legacy_order_id) || null,
-        })),
-      }))
-    }
+    const rsvpResult = await supabase.from(company.is_test_account ? 'test_order_rsvps' : 'order_rsvps').select('order_id')
+    if (rsvpResult.error) setError(rsvpResult.error.message)
+    const counts = new Map<number, number>()
+    for (const response of rsvpResult.data || []) counts.set(response.order_id, (counts.get(response.order_id) || 0) + 1)
+    const loadedCoupleRows: CoupleTableRow[] = loadedOrders.map(order => ({
+      id: order.id,
+      groom_name: order.groom_name,
+      bride_name: order.bride_name,
+      phone_number: order.phone_number,
+      created_at: order.created_at,
+      invitations: [{ id: order.id, name: invitationEventLabel(order.form_data), status: order.status, template_code: order.template_code, form_data: order.form_data, published_path: order.published_path, published_url: order.published_url, expires_at: order.expires_at, rsvp_count: counts.get(order.id) || 0, legacy_order: order }],
+    }))
     let activeTemplates = templatesResult.data
     if (company.catalog_restricted) {
       const { data: access, error: accessError } = await supabase.from('company_template_access').select('template_id').eq('company_id', company.id)
@@ -532,36 +487,16 @@ function ClientWorkspace({ showHiddenTemplates = false }: { showHiddenTemplates?
       if (company?.is_test_account) {
         ({ data, error: publishError } = await supabase.rpc('publish_test_order', { p_order_id: order.id }))
       } else {
-        if (invitationSetupOrder?.id === order.id) {
-          if (!invitationSetupPlans.length || invitationSetupPlans.some(plan => !plan.name.trim() || !plan.eventIndexes.length)) {
-            throw new Error('Name each invitation and choose at least one event.')
-          }
-          const { error: configureError } = await supabase.rpc('configure_order_invitations', {
-            p_order_id: order.id,
-            p_plans: invitationSetupPlans.map(plan => ({ name: plan.name.trim(), event_indexes: plan.eventIndexes })),
-          })
-          if (configureError) throw configureError
-        }
-        const { data: couple, error: coupleError } = await supabase.from('couple_orders').select('invitations(id,legacy_order_id)').eq('legacy_order_id', order.id).single()
-        if (coupleError || !couple) throw coupleError || new Error('Couple order was not found.')
-        const invitationRows = (couple.invitations || []) as Array<{ id:number; legacy_order_id:number|null }>
-        const candidateSets = Object.fromEntries(invitationRows.map(row => [String(row.id), newInvitationPathCandidates(order.groom_name, order.bride_name, order.form_data.brideFirst)]))
-        ;({ data, error: publishError } = await supabase.rpc('publish_couple_order_with_candidates', { p_order_id: order.id, p_candidates: candidateSets }))
+        ;({ data, error: publishError } = await supabase.rpc('publish_company_order_with_candidates', { p_order_id: order.id, p_candidate_paths: newInvitationPathCandidates(order.groom_name, order.bride_name, order.form_data.brideFirst) }))
       }
       if (publishError) throw publishError
-      const publishedInvitations = (data?.invitations || []) as Array<{ id:number; name:string; published_path:string; published_url:string }>
-      const primaryPublished = publishedInvitations[0]
-      const path = data?.published_path || primaryPublished?.published_path
+      const path = data?.published_path
       if (!path) throw new Error('Publishing did not return an invitation URL. Please refresh the order and try again.')
-      const published = { ...order, status: 'READY', published_path: path, published_url: inviteUrl(path), published_at: data?.published_at || new Date().toISOString(), invitations: publishedInvitations.map(item => ({...item, published_url: inviteUrl(item.published_path)})) }
+      const published = { ...order, status: 'READY', published_path: path, published_url: inviteUrl(path), published_at: data?.published_at || new Date().toISOString() }
       setViewOrder(published)
       setOrders(current => current.map(item => item.id === order.id ? published : item))
-      if (invitationSetupOrder?.id === order.id) {
-        setInvitationSetupOrder(null)
-        setInvitationSetupPlans([])
-      }
-      setNotice(publishedInvitations.length > 1 ? 'Your invitations are live and ready to share.' : 'Your invitation is live and ready to share.')
-      await refresh().catch(() => setError('Your invitations were published, but the Orders list could not be refreshed. Please reload the page.'))
+      setNotice('Your invitation is live and ready to share.')
+      await refresh().catch(() => setError('Your invitation was published, but the Orders list could not be refreshed. Please reload the page.'))
     } catch (cause) {
       setViewOrder(order)
       const msg = cause instanceof Error ? cause.message : (cause && typeof cause === 'object' && 'message' in cause && typeof (cause as {message:unknown}).message === 'string' ? (cause as {message:string}).message : 'Unable to publish this invitation.')
@@ -735,15 +670,8 @@ Additional rules:
       if (!companyRow.is_test_account) {
         if (reserveError) throw reserveError
         if (!publishedPath) throw new Error('The order was created, but its invitation URL could not be reserved.')
-        const { error: configureError } = await supabase.rpc('configure_order_invitations', { p_order_id: createdOrder.id, p_plans: [{ name: 'Wedding', event_indexes: formData.events.map((_, index) => index) }] })
-        if (configureError) throw configureError
-        const pendingSetup = { ...createdOrder, published_path: publishedPath, published_url: null }
-        setInvitationSetupOrder(pendingSetup)
-        setInvitationSetupPlans([{ name: 'Wedding', eventIndexes: formData.events.map((_, index) => index) }])
-        setViewOrder(pendingSetup)
-      } else {
-        setViewOrder({ ...createdOrder, published_path: publishedPath, published_url: null })
       }
+      setViewOrder({ ...createdOrder, published_path: publishedPath, published_url: null })
       setShowOrderPreview(false); setCopyingOrderId(null); setSelected(null); setDetails(initial); setPhoneNumber(defaultPhoneNumber); setWeddingEventTitle(initialWeddingEvent); setExtraEvents(initialExtraEvents); setShowDetails(false); setFormStep(0); setTab('Orders'); setReview(false); setPdfPrefilled(false); setPdfBrideFirst(false); await refresh()
       }
     } catch (cause) {
@@ -815,7 +743,7 @@ Additional rules:
     {waError&&<p className="wa-error" role="alert">{waError}</p>}
   </div>
 </section>:viewOrder.status!=='CREATED'&&viewOrder.status!=='READY'&&viewOrder.expires_at&&new Date(viewOrder.expires_at)<=new Date()?<p className="workspace-alert">This invitation link has expired. Contact Shaadi Invites to renew it.</p>:viewOrder.status!=='CREATED'&&viewOrder.status!=='READY'&&<p className="form-note">Your invitation is being prepared. The public link will appear here after publication.</p>}
-{!(viewOrder.status==='READY'&&viewOrder.published_url&&(!viewOrder.expires_at||new Date(viewOrder.expires_at)>new Date()))&&<dl><dt>Wedding date</dt><dd>{viewOrder.form_data.date} · {viewOrder.form_data.time}</dd><dt>Venue</dt><dd>{viewOrder.form_data.venue}, {viewOrder.form_data.address}</dd><dt>Celebrations</dt><dd><ul className="publish-celebration-list">{viewOrder.form_data.events?.length ? viewOrder.form_data.events.map((event,index)=><li key={index}>{event.title} · {event.date} · {event.venue}</li>) : <li>Wedding</li>}</ul></dd><dt><span className="publish-whatsapp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.4 7.8L3 21l1.6-4.7A9 9 0 1 1 21 11.5Z"/><path d="m8 7 2 3-1 1a8 8 0 0 0 4 4l1-1 3 1c-1 3-4 2-6 0s-5-5-3-8Z"/></svg>WhatsApp</span></dt><dd>{viewOrder.phone_number?.trim().replace(/^\+91\s*/, '+91 ') || '—'}</dd></dl>}{viewOrder.rejection_reason&&<p className="workspace-alert"><strong>Studio note:</strong> {viewOrder.rejection_reason}</p>}{viewOrder.status==='CREATED'&&<div className="client-publish-prompt">{invitationSetupOrder?.id===viewOrder.id&&<InvitationSetupPanel events={viewOrder.form_data.events||[]} plans={invitationSetupPlans} disabled={busy} onChange={setInvitationSetupPlans}/ >}{company?.slug&&<><button type="button" className="secondary-action" disabled={busy} onClick={()=>void previewOrder(viewOrder)}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>{busy?'Opening preview…':'Preview invitation'}</button><p className="form-note">Opens in a new tab. Review the invitation before publishing.</p></>}<label>Wedding invitation URL<input readOnly value={viewOrder.published_url || (viewOrder.published_path ? inviteUrl(viewOrder.published_path) : 'Will be assigned when published')}/></label><p>Publish this invitation to make the link live.</p><button type="button" className="primary-action" disabled={busy} onClick={()=>void publishClientOrder(viewOrder)}>{busy?'Publishing…':'Publish invitation →'}</button></div>}</section></div>}
+{!(viewOrder.status==='READY'&&viewOrder.published_url&&(!viewOrder.expires_at||new Date(viewOrder.expires_at)>new Date()))&&<dl><dt>Wedding date</dt><dd>{viewOrder.form_data.date} · {viewOrder.form_data.time}</dd><dt>Venue</dt><dd>{viewOrder.form_data.venue}, {viewOrder.form_data.address}</dd><dt>Celebrations</dt><dd><ul className="publish-celebration-list">{viewOrder.form_data.events?.length ? viewOrder.form_data.events.map((event,index)=><li key={index}>{event.title} · {event.date} · {event.venue}</li>) : <li>Wedding</li>}</ul></dd><dt><span className="publish-whatsapp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.4 7.8L3 21l1.6-4.7A9 9 0 1 1 21 11.5Z"/><path d="m8 7 2 3-1 1a8 8 0 0 0 4 4l1-1 3 1c-1 3-4 2-6 0s-5-5-3-8Z"/></svg>WhatsApp</span></dt><dd>{viewOrder.phone_number?.trim().replace(/^\+91\s*/, '+91 ') || '—'}</dd></dl>}{viewOrder.rejection_reason&&<p className="workspace-alert"><strong>Studio note:</strong> {viewOrder.rejection_reason}</p>}{viewOrder.status==='CREATED'&&<div className="client-publish-prompt">{company?.slug&&<><button type="button" className="secondary-action" disabled={busy} onClick={()=>void previewOrder(viewOrder)}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>{busy?'Opening preview…':'Preview invitation'}</button><p className="form-note">Opens in a new tab. Review the invitation before publishing.</p></>}<label>Wedding invitation URL<input readOnly value={viewOrder.published_url || (viewOrder.published_path ? inviteUrl(viewOrder.published_path) : 'Will be assigned when published')}/></label><p>Publish this invitation to make the link live.</p><button type="button" className="primary-action" disabled={busy} onClick={()=>void publishClientOrder(viewOrder)}>{busy?'Publishing…':'Publish invitation →'}</button></div>}</section></div>}
       {tab === 'Overview' && <div className="overview-dashboard"><section className="client-overview-welcome"><div><span className="workspace-kicker">WELCOME BACK</span><h2>Your invitation studio</h2><p>Create beautiful digital wedding invitations and manage all your orders in one place.</p></div><button type="button" className="client-overview-primary" onClick={() => { setTab('Templates'); setSelected(chosen?.id || allTemplates[0]?.id || null) }}>＋ Create an invitation</button></section><div className="metric-grid">{[
         {label:'Total orders',value:counts.total,icon:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10h8M8 14h5"/></svg>,tone:'blue',change:monthOrderChange},
         {label:'Total revenue',value:formatRevenue(datedOrders),icon:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M6 6h9a3 3 0 0 1 0 6H6M8 12h8a3 3 0 0 1 0 6H6"/></svg>,tone:'green',change:revenueCoverage(datedOrders,revenueChangeLabel(monthRevenue,previousMonthRevenue,'last month'))},
@@ -1035,7 +963,7 @@ function CoupleOrderTable({ couples, onSelect, onEdit, onCopy, onCreate }: { cou
         const primaryOrder = couple.invitations.find(invitation => invitation.legacy_order)?.legacy_order
         return <Fragment key={couple.id}>
           <tr className="couple-order-row">
-            <td><strong>{couple.groom_name} &amp; {couple.bride_name}</strong><small style={{ display: 'block', color: 'var(--client-muted)', marginTop: 4 }}>Couple order #{couple.id}</small></td>
+            <td><strong>{couple.groom_name} &amp; {couple.bride_name}</strong><small style={{ display: 'block', color: 'var(--client-muted)', marginTop: 4 }}>Order #{couple.id}</small></td>
             <td>{couple.phone_number?.replace(/^\+91\s*/, '+91 ') || '—'}</td>
             <td><strong>{couple.invitations.length} {couple.invitations.length === 1 ? 'invitation' : 'invitations'}</strong><small style={{ display: 'block', color: 'var(--client-muted)', marginTop: 4 }}>{published} published</small></td>
             <td>{responseCount}</td>
