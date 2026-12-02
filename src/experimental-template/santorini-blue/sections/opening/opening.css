@@ -1,0 +1,235 @@
+/* Opening — watercolour caldera, Save the Date in the sky band, whitewashed arch plaque as the gate. */
+
+.sb-opening {
+  min-height: 100svh;
+  justify-content: flex-start;
+  padding: 0 24px;
+  overflow: hidden;
+  background: var(--sb-bg);
+}
+.sb-opening .sb-opening__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--sb-bg);
+}
+.sb-opening__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(250, 248, 243, 0.55), rgba(250, 248, 243, 0.12) 30%, rgba(250, 248, 243, 0) 42%),
+    linear-gradient(to top, rgba(250, 248, 243, 0.9), rgba(250, 248, 243, 0) 14%);
+}
+
+/* ── Save the Date, in the quiet sky (≈ 7–36% of the painting) ── */
+.sb-opening__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(48px, 8svh, 76px);
+}
+.sb-opening__content.is-veiled {
+  visibility: hidden;
+}
+.sb-opening__eyebrow {
+  margin-bottom: 8px;
+  color: var(--sb-text-soft);
+}
+.sb-opening__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.18em;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(44px, 12.6vw, 64px);
+  line-height: 1.12;
+  color: var(--sb-text);
+}
+.sb-opening__names .sb-script {
+  max-width: 92vw;
+  overflow-wrap: anywhere;
+  padding: 0 0.08em;
+}
+.sb-opening__amp {
+  font-family: var(--sb-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.5em;
+  color: var(--sb-dawn);
+}
+.sb-opening__orn {
+  margin: 10px 0 10px;
+  overflow: visible;
+}
+.sb-opening__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--sb-text-soft);
+}
+.sb-opening__date-full {
+  font-family: var(--sb-font-display);
+  font-size: 21px;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--sb-text);
+}
+
+/* ── Gate: lime-wash cover with an arched plaque ── */
+.sb-opening__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(90% 60% at 50% 45%, rgba(250, 248, 243, 0.72), rgba(250, 248, 243, 0.94) 75%),
+    rgba(250, 248, 243, 0.4);
+}
+.sb-opening__plaque {
+  position: relative;
+  width: min(300px, 84vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 26px 30px;
+  border-radius: 150px 150px 4px 4px;
+  background: var(--sb-bg-elevated);
+  box-shadow:
+    0 0 0 6px var(--sb-bg-elevated),
+    0 0 0 7px var(--sb-line-strong),
+    0 24px 50px rgba(19, 49, 92, 0.16);
+  text-align: center;
+}
+/* Inner hairline arch, like a painted window reveal. */
+.sb-opening__plaque::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--sb-line);
+  border-radius: 140px 140px 2px 2px;
+  pointer-events: none;
+}
+.sb-opening__emblem {
+  overflow: visible;
+  margin-bottom: 14px;
+}
+.sb-opening__emblem .sb-draw {
+  stroke: var(--sb-text);
+}
+.sb-emb--fill {
+  fill: var(--sb-gold-bright);
+}
+.sb-emb--heart {
+  fill: var(--sb-dawn);
+}
+.sb-opening__cover-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-size: clamp(38px, 11vw, 46px);
+  line-height: 1.05;
+  color: var(--sb-text);
+  overflow-wrap: anywhere;
+}
+.sb-opening__cover-names span {
+  font-family: var(--sb-font-display);
+  font-style: italic;
+  font-size: 0.5em;
+  color: var(--sb-dawn);
+}
+.sb-opening__cover-rule {
+  margin: 14px 0 10px;
+  overflow: visible;
+}
+.sb-opening__cover-date {
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--sb-text-soft);
+}
+.sb-opening__cover-invite {
+  margin: 8px 0 22px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--sb-text-muted);
+}
+.sb-opening__cta {
+  min-width: 132px;
+  min-height: 44px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sb-text);
+  color: var(--sb-bg);
+  font-family: var(--sb-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(19, 49, 92, 0.25);
+  animation: sb-cta-breathe 2.8s ease-in-out infinite;
+}
+.sb-opening__cta:hover {
+  background: var(--sb-gold);
+}
+.sb-opening__cta:focus-visible {
+  outline: 2px solid var(--sb-gold-bright);
+  outline-offset: 4px;
+}
+@keyframes sb-cta-breathe {
+  0%, 100% { box-shadow: 0 8px 20px rgba(19, 49, 92, 0.25), 0 0 0 0 rgba(62, 127, 196, 0.35); }
+  50% { box-shadow: 0 8px 20px rgba(19, 49, 92, 0.25), 0 0 0 12px rgba(62, 127, 196, 0); }
+}
+
+.sb-opening__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--sb-text);
+}
+.sb-opening__hint i {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--sb-text), transparent);
+  transform-origin: top;
+  animation: sb-hint 2s ease-in-out infinite;
+}
+@keyframes sb-hint {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}

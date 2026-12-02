@@ -45,6 +45,7 @@ Source: `src/App.tsx`
 | `/muslim-royal` | `MuslimRoyalPreview` | Muslim Royal (template 25, inactive until its catalog migration is applied) |
 | `/punjabi-wedding` | `PunjabiWeddingPreview` | Punjabi Wedding (template 26, inactive until its catalog migration is applied) |
 | `/royal-hindu` | `RoyalHinduPreview` | Royal Hindu (template 27, inactive until its catalog migration is applied) |
+| `/santorini-blue` | `SantoriniBluePreview` | Santorini Blue (template 28, inactive until its catalog migration is applied) |
 | `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
 
 ## Testing Template Routes

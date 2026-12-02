@@ -1,0 +1,260 @@
+/* Celebrations — garland, cobalt spine with ceramic beads, whitewashed event cards with tile corners. */
+
+.sb-celebrations {
+  background: linear-gradient(to bottom, var(--sb-bg), var(--sb-bg-deep) 40%, var(--sb-bg-deep) 70%, var(--sb-bg));
+}
+.sb-host.has-media .sb-celebrations {
+  background: transparent;
+}
+/* Dress code and gift note (catalogue orders only), below the event cards. */
+.sb-celebrations__notes {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  text-align: center;
+}
+.sb-celebrations__note {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sb-celebrations__note .sb-eyebrow {
+  margin-bottom: 6px;
+}
+.sb-celebrations__accent {
+  font-size: 1.15em;
+  color: var(--sb-dawn);
+}
+.sb-celebrations__garland {
+  display: block;
+  width: min(320px, 86%);
+  height: auto;
+  margin: 18px auto 24px;
+  pointer-events: none;
+}
+
+/* ── Spine ── */
+.sb-spine {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+.sb-spine__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: repeating-linear-gradient(to bottom, var(--sb-gold) 0 10px, transparent 10px 16px);
+  transform-origin: top;
+  opacity: 0.6;
+}
+.sb-spine__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sb-spine__bead {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 24px 0;
+}
+.sb-spine__bead svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sb-spine__bead circle {
+  fill: var(--sb-bg-elevated);
+  stroke: var(--sb-gold);
+  stroke-width: 1.2;
+}
+.sb-spine__bead path {
+  fill: var(--sb-gold-bright);
+}
+
+/* ── Event card ── */
+.sb-event {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 30px 34px;
+  border-radius: 4px;
+  background: var(--sb-bg-elevated);
+  box-shadow:
+    inset 0 0 0 6px var(--sb-bg-elevated),
+    inset 0 0 0 7px var(--sb-line),
+    0 16px 34px rgba(19, 49, 92, 0.1);
+  text-align: center;
+}
+.sb-event__corner {
+  position: absolute;
+  width: 74px;
+  height: auto;
+  pointer-events: none;
+}
+.sb-event__corner--bl {
+  left: -8px;
+  bottom: -8px;
+  transform-origin: 0% 100%;
+}
+.sb-event__corner--tr {
+  right: -8px;
+  top: -8px;
+  rotate: 180deg;
+}
+.sb-event__motif {
+  margin-bottom: 10px;
+  overflow: visible;
+}
+.sb-event__motif .sb-draw {
+  stroke: var(--sb-gold-bright);
+  stroke-width: 1.5;
+}
+.sb-motif__dot {
+  fill: var(--sb-dawn);
+}
+.sb-event__title {
+  margin: 0;
+  max-width: 260px;
+  font-family: var(--sb-font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.12;
+  color: var(--sb-text);
+  overflow-wrap: anywhere;
+}
+
+/* Split date plaque: weekday | big day | month + year */
+.sb-event__plaque {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0 10px;
+  min-width: 220px;
+}
+.sb-event__plaque-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+  border-top: 1px solid var(--sb-line-strong);
+  border-bottom: 1px solid var(--sb-line-strong);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--sb-text-soft);
+}
+.sb-event__plaque-side small {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--sb-text-dim);
+}
+.sb-event__plaque-day {
+  font-family: var(--sb-font-display);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--sb-gold);
+}
+.sb-event__time {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sb-dawn);
+}
+.sb-event__venue {
+  margin: 14px 0 0;
+  font-family: var(--sb-font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--sb-text);
+  overflow-wrap: anywhere;
+}
+.sb-event__address {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sb-text-muted);
+  overflow-wrap: anywhere;
+}
+.sb-event__desc {
+  margin: 12px 0 0;
+  max-width: 280px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sb-text-muted);
+}
+
+/* ── Actions ── */
+.sb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.sb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--sb-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sb-text);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.sb-pill--solid {
+  border-color: var(--sb-text);
+  background: var(--sb-text);
+  color: var(--sb-bg);
+}
+.sb-pill:hover {
+  background: rgba(62, 127, 196, 0.1);
+  border-color: var(--sb-gold-bright);
+  color: var(--sb-gold);
+}
+.sb-pill--solid:hover {
+  background: var(--sb-gold);
+  color: var(--sb-bg);
+}
+.sb-pill:focus-visible {
+  outline: 2px solid var(--sb-gold-bright);
+  outline-offset: 2px;
+}
+.sb-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -254,6 +254,27 @@ templateInvitationData[27] = {
   ],
 }
 
+templateInvitationData[28] = {
+  ...examples[1],
+  template: 28,
+  groom: 'Aarav',
+  bride: 'Kritika',
+  date: '2027-11-17',
+  time: '18:30',
+  venue: 'Rocabella Cliffside Terrace',
+  address: 'Imerovigli, Santorini, Greece',
+  groomFamily: 'Mr. Sunil Kapoor\nMrs. Sarita Kapoor',
+  brideFamily: 'Mr. Rakesh Srivastava\nMrs. Poonam Srivastava',
+  message: 'May your days be as bright as island sunlight, and your love as deep as the Aegean.',
+  dressCode: 'Island formal: whites, blues and linen',
+  giftNote: 'Your presence by the sea is the greatest gift.',
+  events: [
+    { id: 'welcome', title: 'Aegean Welcome Sundowner', date: '2027-11-15', time: '17:00', venue: 'Caldera Terrace, Canaves Oia', address: 'Oia, Santorini, Greece', map: '' },
+    { id: 'sangeet', title: 'Mehendi & Sangeet by the Sea', date: '2027-11-16', time: '16:00', venue: 'Santo Wines Estate', address: 'Pyrgos Kallistis, Santorini, Greece', map: '' },
+    { id: 'wedding', title: 'The Wedding Ceremony', date: '2027-11-17', time: '18:30', venue: 'Rocabella Cliffside Terrace', address: 'Imerovigli, Santorini, Greece', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }
