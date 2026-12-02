@@ -29,6 +29,7 @@ const Pearl = lazy(() => import('./pages/pearl/Pearl'))
 const KeralaDawnPreview = lazy(() => import('./pages/KeralaDawnPreview'))
 const PunjabiHeritagePreview = lazy(() => import('./pages/PunjabiHeritagePreview'))
 const ArabesqueNikahPreview = lazy(() => import('./pages/ArabesqueNikahPreview'))
+const TamilWeddingPreview = lazy(() => import('./pages/TamilWeddingPreview'))
 // Testing templates
 const MaroonLetter = lazySitePage(() => import('./pages/MaroonLetter'))
 const EmeraldParchment = lazySitePage(() => import('./pages/EmeraldParchment'))
@@ -157,6 +158,7 @@ export default function App() {
       <Route path="/kerala-dawn" element={<KeralaDawnPreview />} />
       <Route path="/punjabi-heritage" element={<PunjabiHeritagePreview />} />
       <Route path="/arabesque-nikah" element={<ArabesqueNikahPreview />} />
+      <Route path="/tamil-wedding" element={<TamilWeddingPreview />} />
       {/* Testing templates */}
       <Route path="/maroon-letter" element={<MaroonLetter />} />
       <Route path="/emerald-parchment" element={<EmeraldParchment />} />

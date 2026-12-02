@@ -148,6 +148,27 @@ templateInvitationData[22] = {
   ],
 }
 
+templateInvitationData[23] = {
+  ...examples[1],
+  template: 23,
+  groom: 'Karthik',
+  bride: 'Meenakshi',
+  date: '2027-02-14',
+  time: '07:30',
+  venue: 'Sri Meenakshi Kalyana Mandapam',
+  address: 'West Masi Street, Madurai, Tamil Nadu',
+  groomFamily: 'Thiru. Sundaram\nThirumathi. Valli Sundaram',
+  brideFamily: 'Thiru. Arunachalam\nThirumathi. Janaki Arunachalam',
+  message: 'May this union be blessed with love, laughter and a lifetime of togetherness.',
+  dressCode: 'Traditional silks',
+  giftNote: 'Your blessings are the greatest gift.',
+  events: [
+    { id: 'nichayathartham', title: 'Nichayathartham', date: '2027-02-12', time: '10:30', venue: 'Arunachalam Illam', address: 'Kanadukathan, Karaikudi, Tamil Nadu', map: '' },
+    { id: 'reception', title: 'Mappillai Azhaippu & Reception', date: '2027-02-13', time: '18:30', venue: 'Sri Meenakshi Kalyana Mandapam', address: 'West Masi Street, Madurai, Tamil Nadu', map: '' },
+    { id: 'muhurtham', title: 'Subha Muhurtham', date: '2027-02-14', time: '07:30', venue: 'Sri Meenakshi Kalyana Mandapam', address: 'West Masi Street, Madurai, Tamil Nadu', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }
