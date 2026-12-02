@@ -129,7 +129,16 @@ function EditsWorkspace() {
           preview_url: '/kerala-dawn',
           is_active: false,
         }]
-        setTemplates([...data, ...tajmahal, ...keralaDawn].sort((a, b) => a.id - b.id))
+        const punjabiHeritage = data.some(template => template.id === 21) ? [] : [{
+          id: 21,
+          template_code: 'punjabi-heritage',
+          name: 'Punjabi Heritage',
+          category: 'Indian',
+          thumbnail_url: '/templates/punjabi-heritage/opening-near.webp',
+          preview_url: '/punjabi-heritage',
+          is_active: false,
+        }]
+        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage].sort((a, b) => a.id - b.id))
       }
     }).catch(fetchError => {
       if (!cancelled) setError(fetchError instanceof Error ? fetchError.message : 'Could not load templates.')
