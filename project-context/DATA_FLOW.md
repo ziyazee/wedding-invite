@@ -121,11 +121,11 @@ sequenceDiagram
     participant S as Supabase
 
     H->>OM: /{orderId}-{16-char-code}
-    OM->>S: get_order_management_data RPC
+    OM->>S: get_order_management RPC (orders + order_rsvps)
     S-->>OM: {orderId, status, details, responses[]}
     
-    Note over OM: Edit details
-    OM->>S: update_order_details RPC
+    Note over OM: Edit details (writes orders.form_data, shown live immediately)
+    OM->>S: update_order_management RPC
     S-->>OM: updated
     
     Note over OM: View RSVPs
@@ -201,7 +201,7 @@ sequenceDiagram
 | Template pricing | `company_template_settings` table | Per company |
 | RSVP responses | `order_rsvps` table | Submission token |
 | Draft state | `localStorage` | User-specific key |
-| Published invitations | `get_published_invitation` RPC | Security definer |
+| Published invitations | `get_published_invitation` RPC (reads `orders` only) | Security definer |
 | Music selection | `orders.form_data.music` | String path/URL |
 | Subdomain slugs | `orders` + subdomain reservation | Unique constraint |
 | Local dev invitations | `.invitation-data/invitations.json` | File-based |

@@ -106,16 +106,36 @@ Source: `202610180001_company_template_settings.sql`
 | `message` | text | |
 | `created_at` | timestamptz | |
 | `updated_at` | timestamptz | |
+| `order_link_id` | bigint | FK → order_links, nullable (extension links) |
 
 Source: `202610180003_order_rsvps.sql`
 
 **RLS:** Owning company + admins can read. Public can submit via RPC.
 
+### `order_links`
+
+Extension URLs for an order (rare). Not yet read by any lookup.
+
+| Column | Type | Constraints |
+|--------|------|-------------|
+| `id` | bigint | PK |
+| `order_id` | bigint | FK → orders, on delete cascade |
+| `path` | text | UNIQUE; must not collide with `orders.published_path` |
+| `details` | jsonb | Included celebrations, optional settings |
+| `created_at` | timestamptz | |
+
+Source: `202612020001_orders_single_source.sql`. **RLS:** owning company + admins can read.
+
+### Archived: `couple_orders`, `invitations`
+
+Detached on 2026-12-02 (no foreign keys, not read by code). Rows kept until dropped. `orders` is the single source of truth.
+
 ## Key RPC Functions
 
 | Function | Access | Purpose |
 |----------|--------|---------|
-| `get_published_invitation(p_path)` | anon, authenticated | Returns published order by path (security definer) |
+| `get_published_invitation(p_path)` | anon, authenticated | Returns published order by path from `orders` only (security definer) |
+| `get_order_management(p_management_id)` | anon, authenticated | Order details + RSVPs from `orders`/`order_rsvps` |
 | `submit_order_rsvp(...)` | anon | Submit/update RSVP with token |
 | `resolve_subdomain(p_slug)` | anon | Determine if slug is store or invitation |
 | `current_user_is_admin()` | authenticated | Check admin role from JWT |

@@ -55,7 +55,7 @@ export function companyWhatsAppURL(phone?: string): string | undefined {
   const number = digits.length === 10 ? `91${digits}` : digits.length >= 11 && digits.length <= 15 ? digits : ''
   return number ? `https://wa.me/${number}?text=${encodeURIComponent(COMPANY_WHATSAPP_MESSAGE)}` : undefined
 }
-export interface SavedInvitation { slug: string; details: InvitationData; createdAt: string; orderId?: string; invitationId?: string }
+export interface SavedInvitation { slug: string; details: InvitationData; createdAt: string; orderId?: string }
 export const weddingISO = (d: InvitationData) => `${d.date}T${d.time || '00:00'}:00${d.offset}`
 export const formatDate = (date: string, options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' })
 export const formatTime = (time: string) => { if (!time) return ''; return new Date(`2000-01-01T${time}:00Z`).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) }
