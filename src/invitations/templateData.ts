@@ -191,6 +191,27 @@ templateInvitationData[24] = {
   ],
 }
 
+templateInvitationData[25] = {
+  ...examples[1],
+  template: 25,
+  groom: 'Ayaan',
+  bride: 'Zoya',
+  date: '2027-04-17',
+  time: '18:00',
+  venue: 'The Grand Palace Hall',
+  address: 'Agra, Uttar Pradesh',
+  groomFamily: 'Mr. Imran Qureshi\nMrs. Nazia Qureshi',
+  brideFamily: 'Mr. Farhan Siddiqui\nMrs. Rukhsar Siddiqui',
+  message: 'May Allah bless you both, shower His blessings upon you, and unite you in goodness.',
+  dressCode: 'Royal festive: emerald, ivory and gold',
+  giftNote: 'Your presence and duas are the finest gift.',
+  events: [
+    { id: 'mehndi', title: 'Mehndi Evening', date: '2027-04-15', time: '16:00', venue: 'The Rose Courtyard', address: 'Agra, Uttar Pradesh', map: '' },
+    { id: 'nikah', title: 'The Nikah Ceremony', date: '2027-04-17', time: '18:00', venue: 'The Grand Palace Hall', address: 'Agra, Uttar Pradesh', map: '' },
+    { id: 'walima', title: 'Walima Reception', date: '2027-04-18', time: '20:00', venue: 'The Royal Gardens', address: 'Agra, Uttar Pradesh', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }
