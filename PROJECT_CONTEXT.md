@@ -283,6 +283,10 @@ Standalone iframe designs commonly use `index.html`, `interactions.js`, `interac
 
 `src/experimental-template/muslim-royal/` (prefix `mr`), preview route `/muslim-royal`. A Muslim royal wedding: a white marble iwan at dusk opening onto the Taj Mahal, emerald and zardozi, roses and Arabic calligraphy; aniconic by design. Two-plane image opening with a tap-to-open seal, no default music. Orders render through `MuslimRoyalOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t25.*`). The Bismillah and the closing dua stay as design copy; the per-family place line has no order field and is hidden on orders. Dress and gift notes sit after the celebration cards, because the closing text overlays a painted plate. Thumbnail is the far opening plate. Migration `202612030005_add_muslim_royal_template.sql` inserts the row with `is_active=false`.
 
+## Punjabi Wedding (template 26)
+
+`src/experimental-template/punjabi-wedding/` (prefix `pb`, "Bagh-e-Anand"), preview route `/punjabi-wedding`. A sunlit Anand Karaj: a rose-draped golden pavilion on a palace lawn, pearl-ivory and rosewater silk, Ik Onkar. Video opening (`assets/opening.mp4`, the experimental `?opening=image` toggle still works) with its own `assets/music.mp3`. Orders render through `PunjabiWeddingOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t26.*`). Dress and gift notes sit after the celebrations timeline, because the closing text overlays the pavilion scene. Distinct from Punjabi Heritage (template 21). Migration `202612030006_add_punjabi_wedding_template.sql` inserts the row with `is_active=false`.
+
 ## Design 18
 
 - Mandap at Dusk uses `/design18/scratch.png` as the scratchable canvas coating in `HeartDateReveal`, revealing the entered wedding date beneath. Its transparent silhouette masks the card; scratching 40% reveals the rest, with the existing tap alternative and confetti preserved. Other templates retain their original coating.

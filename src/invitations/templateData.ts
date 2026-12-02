@@ -212,6 +212,27 @@ templateInvitationData[25] = {
   ],
 }
 
+templateInvitationData[26] = {
+  ...examples[1],
+  template: 26,
+  groom: 'Angad',
+  bride: 'Meher',
+  date: '2027-02-20',
+  time: '10:00',
+  venue: 'Gurdwara Sahib & Bagh-e-Anand Lawns',
+  address: 'Ajnala Road, Amritsar, Punjab',
+  groomFamily: 'S. Harpreet Singh Gill\nSardarni Jaswinder Kaur Gill',
+  brideFamily: 'S. Gurmeet Singh Sandhu\nSardarni Paramjit Kaur Sandhu',
+  message: 'May Waheguru bless this union with love, humility and a lifetime of togetherness. Chardi Kala.',
+  dressCode: 'Festive Punjabi: phulkari and pastels',
+  giftNote: 'Your blessings are the greatest gift.',
+  events: [
+    { id: 'chooda', title: 'Chooda & Kalire', date: '2027-02-19', time: '10:00', venue: 'Sandhu Residence', address: 'Model Town, Amritsar, Punjab', map: '' },
+    { id: 'jaggo', title: 'Jaggo & Sangeet', date: '2027-02-19', time: '19:30', venue: 'Bagh-e-Anand Lawns', address: 'Ajnala Road, Amritsar, Punjab', map: '' },
+    { id: 'anand-karaj', title: 'Milni & Anand Karaj', date: '2027-02-20', time: '10:00', venue: 'Gurdwara Sahib & Bagh-e-Anand Lawns', address: 'Ajnala Road, Amritsar, Punjab', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }
