@@ -1,5 +1,5 @@
 /* Santorini Blue — page layout. The Opening is fixed first and configured separately.
-   The Opening is an image with a tap gate (cover plaque -> caldera vista). */
+   The Opening is an image with a tap gate (blue door cover -> caldera vista). */
 
 import type { GoldenConfig, MediaSpec } from '../core'
 import openingScene from '../assets/generated/opening-caldera-scene.jpg'

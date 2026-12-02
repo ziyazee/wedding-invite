@@ -5,6 +5,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, reveal, drawOn, useDepthParallax } from '../../core'
 import type { SectionPlugin, SectionProps } from '../../core'
+import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
 import dawnBackwaterSrc from '../../assets/generated/closing-dawn-backwater.jpg'
 import './closing.css'
 
@@ -17,6 +18,11 @@ function formatClosingDate(iso: string): string {
 function Closing({ data, ctx }: SectionProps) {
   const ref = useRef<HTMLElement>(null)
   const { couple, weddingDate } = data
+  const sectionId = useCatalogSection('closing')
+  const notesSection = useCatalogSection('closing-notes')
+  const names = data.brideFirst
+    ? `${couple.brideName} & ${couple.groomName}`
+    : `${couple.groomName} & ${couple.brideName}`
   const bg = ctx.media?.src ?? dawnBackwaterSrc
   const alt =
     ctx.media?.alt ??
@@ -48,7 +54,8 @@ function Closing({ data, ctx }: SectionProps) {
   )
 
   return (
-    <footer ref={ref} className="kd-section kd-closing" aria-label="Closing blessing">
+    <>
+    <footer ref={ref} className="kd-section kd-closing" aria-label="Closing blessing" {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       <img
         className="kd-closing__layer kd-depth"
         data-depth="0.11"
@@ -72,14 +79,29 @@ function Closing({ data, ctx }: SectionProps) {
           <path className="kd-draw" pathLength="1" d="M96 8 H156" />
         </svg>
 
-        {data.blessing ? <p className="kd-closing__blessing">&ldquo;{data.blessing}&rdquo;</p> : null}
+        {data.blessing ? (
+          <p className="kd-closing__blessing">
+            &ldquo;<CatalogText field="closing.blessing" label="Blessing">{data.blessing}</CatalogText>&rdquo;
+          </p>
+        ) : null}
 
         <p className="kd-closing__sign">
-          {couple.groomName} &amp; {couple.brideName}
+          <CatalogText field="closing.names" label="Couple names">{names}</CatalogText>
         </p>
-        <p className="kd-closing__date">{formatClosingDate(weddingDate)}</p>
+        <p className="kd-closing__date"><CatalogText field="closing.date" label="Wedding date">{formatClosingDate(weddingDate)}</CatalogText></p>
       </div>
     </footer>
+    {data.notes?.length ? (
+      <section className="kd-closing__notes" aria-label="Notes" {...(notesSection ? { 'data-invite-section': notesSection } : {})}>
+        {data.notes.map(note => (
+          <p key={note.id} className="kd-closing__note">
+            <span className="kd-closing__note-label">{note.label}</span>
+            <CatalogText field={`closing.${note.id}`} label={note.label}>{note.text}</CatalogText>
+          </p>
+        ))}
+      </section>
+    ) : null}
+    </>
   )
 }
 

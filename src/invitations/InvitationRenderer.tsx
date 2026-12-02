@@ -29,6 +29,7 @@ const Design17 = lazy(() => import('../pages/Design17'))
 const MandapAtDusk = lazy(() => import('../pages/MandapAtDusk'))
 const Tajmahal = lazy(() => import('../templates/Tajmahal'))
 const PunjabiHeritageOrder = lazy(() => import('../experimental-template/punjabi-heritage').then(module => ({ default: module.PunjabiHeritageOrder })))
+const KeralaDawnOrder = lazy(() => import('../experimental-template/kerala-dawn').then(module => ({ default: module.KeralaDawnOrder })))
 const Kerala = lazy(() => import('../templates/Kerala'))
 const TextLayoutLayer = lazy(() => import('./TextLayoutLayer'))
 const BloomNative = lazy(() => import('../pages/bloom/Bloom'))
@@ -104,6 +105,7 @@ function renderTemplate(details: InvitationData, animatedDetails: InvitationData
   if (template === 1) return <RoyalGrace />
   if (template === 17) return <TextLayoutLayer details={details} layout={details.textOverrides}><Tajmahal rsvpTarget={rsvpTarget} /></TextLayoutLayer>
   if (template === 19) return <TextLayoutLayer details={details} layout={details.textOverrides}><PunjabiHeritageOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
+  if (template === 20) return <TextLayoutLayer details={details} layout={details.textOverrides}><KeralaDawnOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
 
   // Page components or AnimatedInvitation, wrapped in SiteFonts + TextLayoutLayer
   const Component = templateComponent[template]

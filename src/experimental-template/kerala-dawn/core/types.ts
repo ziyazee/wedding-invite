@@ -43,6 +43,10 @@ export interface WeddingData {
   heading?: string
   blessing?: string
   personalNote?: string
+  /** Catalogue orders show the bride's card and opening name first. */
+  brideFirst?: boolean
+  /** Dress code and gift note. Absent on the experimental sample. */
+  notes?: { id: string; label: string; text: string }[]
 }
 
 export interface RSVPFormData {

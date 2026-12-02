@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, MediaSlot, EASE } from '../../core'
 import type { SectionPlugin, SectionProps } from '../../core'
+import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
 import OpeningDivider from './Divider'
 import './opening.css'
 
@@ -26,6 +27,9 @@ function Opening({ data, ctx }: SectionProps) {
   const gate = (ctx.options.gate as 'tap' | 'none' | undefined) ?? (isVideo ? 'tap' : 'none')
   const revealAtSec = (ctx.options.revealAtSec as number | undefined) ?? 5.8
   const needsTap = gate === 'tap' && isVideo && !ctx.reducedMotion
+  const sectionId = useCatalogSection('opening')
+  const groomName = <span className="kd-opening__name--groom"><CatalogText field="opening.groom" label="Groom name">{couple.groomName}</CatalogText></span>
+  const brideName = <span className="kd-opening__name--bride"><CatalogText field="opening.bride" label="Bride name">{couple.brideName}</CatalogText></span>
 
   const sectionRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -97,7 +101,7 @@ function Opening({ data, ctx }: SectionProps) {
   })
 
   return (
-    <section ref={sectionRef} className="kd-section kd-opening" aria-label="Wedding invitation">
+    <section ref={sectionRef} className="kd-section kd-opening" aria-label="Wedding invitation" {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       {media ? (
         <MediaSlot
           className="kd-opening__media"
@@ -123,9 +127,9 @@ function Opening({ data, ctx }: SectionProps) {
           {invocation ?? 'ഹരിഃ ശ്രീ ഗണപതയേ നമഃ'}
         </p>
         <h1 className="kd-opening__names">
-          <span className="kd-opening__name--groom">{couple.groomName}</span>
+          {data.brideFirst ? brideName : groomName}
           <span className="kd-opening__amp" aria-hidden="true">&amp;</span>
-          <span className="kd-opening__name--bride">{couple.brideName}</span>
+          {data.brideFirst ? groomName : brideName}
         </h1>
         {/* Chased kasavu rule with central nilavilakku flame */}
         <svg className="kd-opening__orn" width="224" height="24" viewBox="0 0 224 24" aria-hidden="true">
@@ -139,7 +143,7 @@ function Opening({ data, ctx }: SectionProps) {
           />
           <path className="kd-draw" pathLength="1" d="M132 15 H218" />
         </svg>
-        <p className="kd-opening__date">{formatCeremonyDate(weddingDate)}</p>
+        <p className="kd-opening__date"><CatalogText field="opening.date" label="Wedding date">{formatCeremonyDate(weddingDate)}</CatalogText></p>
       </div>
 
       {needsTap && !opened ? (

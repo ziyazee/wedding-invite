@@ -26,6 +26,7 @@ const Mahal = lazySitePage(() => import('./templates/Mahal'))
 const Tajmahal = lazySitePage(() => import('./templates/Tajmahal'))
 const Kerala = lazySitePage(() => import('./templates/Kerala'))
 const PunjabiHeritagePreview = lazy(() => import('./pages/PunjabiHeritagePreview'))
+const KeralaDawnPreview = lazy(() => import('./pages/KeralaDawnPreview'))
 // Testing templates
 const MaroonLetter = lazySitePage(() => import('./pages/MaroonLetter'))
 const EmeraldParchment = lazySitePage(() => import('./pages/EmeraldParchment'))
@@ -171,6 +172,7 @@ export default function App() {
       <Route path="/tajmahal" element={<Tajmahal />} />
       <Route path="/kerala" element={<Kerala />} />
       <Route path="/punjabi-heritage" element={<PunjabiHeritagePreview />} />
+      <Route path="/kerala-dawn" element={<KeralaDawnPreview />} />
       {/* Testing templates */}
       <Route path="/maroon-letter" element={<MaroonLetter />} />
       <Route path="/emerald-parchment" element={<EmeraldParchment />} />

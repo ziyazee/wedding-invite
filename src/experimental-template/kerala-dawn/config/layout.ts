@@ -26,7 +26,7 @@ export const goldenConfig: GoldenConfig = {
   seed: 20270215,
   /* Video opening: tap kindles the film and starts the music; names materialize as the mandapam lamps bloom. */
   opening: { media: openingVideo, options: { revealAtSec: 5.8 } },
-  music: { src: '/templates/kerala/assets/music.mp3', volume: 0.45, startAt: 2 },
+  music: { src: '/templates/kerala/assets/music.mp3', volume: 0.45, startAt: 4 },
   layout: [
     { section: 'couple' },
     {

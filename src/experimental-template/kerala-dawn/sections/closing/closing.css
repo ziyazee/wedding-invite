@@ -103,3 +103,34 @@
   color: var(--kd-sunrise-muted);
   text-shadow: 0 1px 8px rgba(255, 244, 210, 0.9);
 }
+
+/* Dress code and gift note (catalogue orders only), on the dark sill below the sunrise. */
+.kd-closing__notes {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 30px 12% 52px;
+  text-align: center;
+  background: #3D3120;
+}
+.kd-closing__note {
+  margin: 0;
+  max-width: 34ch;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--kd-text-soft);
+}
+.kd-closing__note-label {
+  font-family: var(--kd-font-caps);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--kd-gold-bright);
+}

@@ -5,6 +5,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, reveal, drawOn, Words, useDepthParallax } from '../../core'
 import type { SectionPlugin, SectionProps } from '../../core'
+import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
 import valanceSrc from '../../assets/generated/couple-kuruthola-valance.webp'
 import crestSrc from '../../assets/generated/family-mukhappu-crest.webp'
 import gajaCornerSrc from '../../assets/generated/family-gaja-corner.webp'
@@ -24,14 +25,15 @@ interface FamilyCardProps {
 }
 
 function FamilyCard({ side, label, father, mother, fullName, place }: FamilyCardProps) {
+  const who = side === 'groom' ? 'Groom' : 'Bride'
   return (
     <article className={`kd-family kd-family--${side}`}>
       <img className="kd-family__crest" src={crestSrc} alt="" width="640" height="570" loading="lazy" decoding="async" />
-      <p className="kd-family__label">{label}</p>
-      <p className="kd-family__parent">{father}</p>
-      <p className="kd-family__amp" aria-hidden="true">&amp;</p>
-      <p className="kd-family__parent">{mother}</p>
-      <h3 className="kd-family__name">{fullName}</h3>
+      {father || mother ? <p className="kd-family__label"><CatalogText field={`couple.${side}-label`} label={`${who} family label`}>{label}</CatalogText></p> : null}
+      {father ? <p className="kd-family__parent"><CatalogText field={`couple.${side}-father`} label={`${who} family`}>{father}</CatalogText></p> : null}
+      {father && mother ? <p className="kd-family__amp" aria-hidden="true">&amp;</p> : null}
+      {mother ? <p className="kd-family__parent"><CatalogText field={`couple.${side}-mother`} label={`${who} family, continued`}>{mother}</CatalogText></p> : null}
+      <h3 className="kd-family__name"><CatalogText field={`couple.${side}`} label={`${who} name`}>{fullName}</CatalogText></h3>
       {place ? <p className="kd-family__place">{place}</p> : null}
       {/* Left elephant faces right (inward); right elephant mirrors (-1, 1) to face left (inward)! */}
       <img className="kd-family__corner kd-family__corner--l" src={gajaCornerSrc} alt="" width="380" height="388" loading="lazy" decoding="async" />
@@ -44,6 +46,27 @@ function Couple({ data, ctx }: SectionProps) {
   const { couple } = data
   const heading = data.heading ?? DEFAULT_HEADING
   const ref = useRef<HTMLElement>(null)
+  const sectionId = useCatalogSection('couple')
+  const groomCard = (
+    <FamilyCard
+      side="groom"
+      label={couple.groomParentLabel ?? 'Son of'}
+      father={couple.groomFather}
+      mother={couple.groomMother}
+      fullName={couple.groomFullName}
+      place={couple.groomPlace}
+    />
+  )
+  const brideCard = (
+    <FamilyCard
+      side="bride"
+      label={couple.brideParentLabel ?? 'Daughter of'}
+      father={couple.brideFather}
+      mother={couple.brideMother}
+      fullName={couple.brideFullName}
+      place={couple.bridePlace}
+    />
+  )
 
   useDepthParallax(ref, ctx.reducedMotion)
 
@@ -79,7 +102,7 @@ function Couple({ data, ctx }: SectionProps) {
   )
 
   return (
-    <section ref={ref} className="kd-section kd-couple" aria-labelledby="kd-couple-title">
+    <section ref={ref} className="kd-section kd-couple" aria-labelledby="kd-couple-title" {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       <div className="kd-couple__kasavu-weave kd-depth" data-depth="0.1" aria-hidden="true" />
 
       <div className="kd-couple__valancewrap kd-depth" data-depth="-0.03" aria-hidden="true">
@@ -92,17 +115,10 @@ function Couple({ data, ctx }: SectionProps) {
         <p className="kd-malayalam kd-couple__eyebrow" lang="ml">ശുഭ വിവാഹം</p>
         <h2 id="kd-couple-title" className="kd-couple__title">Two Tharavads, One Sacred Flame</h2>
         <p className="kd-couple__heading">
-          <Words text={heading} />
+          {sectionId ? <CatalogText field="couple.heading" label="Invitation line">{heading}</CatalogText> : <Words text={heading} />}
         </p>
 
-        <FamilyCard
-          side="groom"
-          label={couple.groomParentLabel ?? 'Son of'}
-          father={couple.groomFather}
-          mother={couple.groomMother}
-          fullName={couple.groomFullName}
-          place={couple.groomPlace}
-        />
+        {data.brideFirst ? brideCard : groomCard}
 
         {/* Sacred Kerala Aalila Thali strung on turmeric-dyed manjal charadu */}
         <div className="kd-couple__thali" aria-hidden="true">
@@ -121,14 +137,7 @@ function Couple({ data, ctx }: SectionProps) {
           <span className="kd-couple__thali-sub">Mangalya Suthram</span>
         </div>
 
-        <FamilyCard
-          side="bride"
-          label={couple.brideParentLabel ?? 'Daughter of'}
-          father={couple.brideFather}
-          mother={couple.brideMother}
-          fullName={couple.brideFullName}
-          place={couple.bridePlace}
-        />
+        {data.brideFirst ? groomCard : brideCard}
       </div>
     </section>
   )

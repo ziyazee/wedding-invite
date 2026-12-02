@@ -82,6 +82,19 @@ export default function Landing() {
   const filtered = templates.filter(t => (category === 'All Templates' || t.category === category) && `${t.name} ${t.category}`.toLowerCase().includes(query.toLowerCase()) && (sort !== 'favorites' || favorites.includes(t.id)))
   if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name))
   useEffect(() => {
+    // Homepage-only SEO head: title and canonical. Restored/removed on unmount so invitation pages are unaffected.
+    const previousTitle = document.title
+    document.title = 'Wedding Website Invitations | Shaadi Invites'
+    const canonical = document.createElement('link')
+    canonical.rel = 'canonical'
+    canonical.href = 'https://www.shaadiinvites.in/'
+    document.head.appendChild(canonical)
+    return () => {
+      document.title = previousTitle
+      canonical.remove()
+    }
+  }, [])
+  useEffect(() => {
     let cancelled = false
     loadTemplateCatalog(true).then(items => {
       if (cancelled) return

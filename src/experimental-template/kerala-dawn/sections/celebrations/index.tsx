@@ -6,6 +6,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, reveal, drawOn, formatEventDate, formatDayMonth, useDepthParallax } from '../../core'
 import type { CelebrationEvent, SectionPlugin, SectionProps } from '../../core'
+import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
 import { downloadIcs, getGoogleCalendarUrl, getMapLinks } from './links'
 import toranSrc from '../../assets/generated/celebration-mulla-toran.webp'
 import thamaraCornerSrc from '../../assets/generated/celebration-thamara-corner.webp'
@@ -75,8 +76,10 @@ function EventActions({ event, hosts }: { event: CelebrationEvent; hosts: string
 function EventSlip({ event, hosts }: { event: CelebrationEvent; hosts: string }) {
   const { day, month } = formatDayMonth(event.date)
   const motif = pickMotif(event)
+  const sectionId = useCatalogSection(`event-${event.id}`)
+  const field = (name: string) => `event-${event.id}.${name}`
   return (
-    <article className="kd-slip" data-event-id={event.id}>
+    <article className="kd-slip" data-event-id={event.id} {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       <div className="kd-slip__still kd-depth" data-depth="-0.035" aria-hidden="true">
         <img className="kd-slip__motif" src={motif.src} alt="" width={motif.w} height={motif.h} loading="lazy" decoding="async" />
       </div>
@@ -87,14 +90,14 @@ function EventSlip({ event, hosts }: { event: CelebrationEvent; hosts: string })
           <span className="kd-slip__day">{day}</span>
           <span className="kd-slip__month">{month}</span>
         </div>
-        <h3 className="kd-slip__title">{event.title}</h3>
-        <p className="kd-slip__when">{formatEventDate(event.date)}</p>
-        <p className="kd-slip__time">{event.time}</p>
+        <h3 className="kd-slip__title"><CatalogText field={field('title')} label="Celebration name">{event.title}</CatalogText></h3>
+        <p className="kd-slip__when"><CatalogText field={field('date')} label="Celebration date">{formatEventDate(event.date)}</CatalogText></p>
+        {event.time ? <p className="kd-slip__time"><CatalogText field={field('time')} label="Celebration time">{event.time}</CatalogText></p> : null}
       </header>
 
-      <p className="kd-slip__venue">{event.venue}</p>
-      <p className="kd-slip__address">{event.address}</p>
-      {event.description ? <p className="kd-slip__desc">{event.description}</p> : null}
+      <p className="kd-slip__venue"><CatalogText field={field('venue')} label="Celebration venue">{event.venue}</CatalogText></p>
+      {event.address ? <p className="kd-slip__address"><CatalogText field={field('address')} label="Celebration address">{event.address}</CatalogText></p> : null}
+      {event.description ? <p className="kd-slip__desc"><CatalogText field={field('description')} label="Celebration note">{event.description}</CatalogText></p> : null}
 
       <EventActions event={event} hosts={hosts} />
 
@@ -107,6 +110,7 @@ function EventSlip({ event, hosts }: { event: CelebrationEvent; hosts: string })
 function Celebrations({ data, ctx }: SectionProps) {
   const ref = useRef<HTMLElement>(null)
   const hosts = `${data.couple.groomName} & ${data.couple.brideName}`
+  const sectionId = useCatalogSection('celebrations')
 
   useDepthParallax(ref, ctx.reducedMotion)
 
@@ -134,7 +138,7 @@ function Celebrations({ data, ctx }: SectionProps) {
   if (!data.celebrations.length) return null
 
   return (
-    <section ref={ref} className="kd-section kd-celebrations" aria-labelledby="kd-celebrations-title">
+    <section ref={ref} className="kd-section kd-celebrations" aria-labelledby="kd-celebrations-title" {...(sectionId ? { 'data-invite-section': sectionId } : {})}>
       <div className="kd-celebrations__toranwrap kd-depth" data-depth="-0.03" aria-hidden="true">
         <img className="kd-celebrations__toran" src={toranSrc} alt="" width="960" height="392" loading="lazy" decoding="async" />
       </div>
@@ -142,7 +146,7 @@ function Celebrations({ data, ctx }: SectionProps) {
       <div className="kd-section__inner kd-celebrations__head">
         <p className="kd-malayalam kd-celebrations__eyebrow" lang="ml">മംഗള കർമ്മങ്ങൾ</p>
         <h2 id="kd-celebrations-title" className="kd-title">The Celebrations</h2>
-        <p className="kd-celebrations__sub">Four sacred gatherings from lamp-lit dusk to golden morning</p>
+        <p className="kd-celebrations__sub">Sacred gatherings from lamp-lit dusk to golden morning</p>
       </div>
 
       <div className="kd-slips">

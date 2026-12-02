@@ -105,6 +105,28 @@ templateInvitationData[19] = {
   ],
 }
 
+templateInvitationData[20] = {
+  ...examples[1],
+  template: 20,
+  groom: 'Arjun',
+  bride: 'Meera',
+  date: '2027-02-15',
+  time: '07:45',
+  venue: 'Sree Krishna Temple Auditorium',
+  address: 'Guruvayur, Thrissur, Kerala',
+  groomFamily: 'Sri. Krishnan Nair\nSmt. Radha Krishnan',
+  brideFamily: 'Sri. Gopala Menon\nSmt. Lakshmi Gopal',
+  message: 'May the light of the Nilavilakku guide your new home, and every dawn find you together.',
+  dressCode: 'Kerala traditional: kasavu mundu and set-saree',
+  giftNote: 'Your blessings are the gift.',
+  events: [
+    { id: 'nischayam', title: 'Nischayam', date: '2027-01-10', time: '11:00', venue: 'Vadakkedathu Tharavad', address: 'Ottapalam, Palakkad, Kerala', map: '' },
+    { id: 'mylanchi', title: 'Mylanchi & Haldi', date: '2027-02-14', time: '17:00', venue: 'Menon Residence', address: 'Thrissur, Kerala', map: '' },
+    { id: 'vivaham', title: 'Vivaham (Muhurtham)', date: '2027-02-15', time: '07:45', venue: 'Sree Krishna Temple Auditorium', address: 'Guruvayur, Thrissur, Kerala', map: '' },
+    { id: 'sadhya', title: 'Sadhya', date: '2027-02-15', time: '11:30', venue: 'Sree Krishna Temple Auditorium', address: 'Guruvayur, Thrissur, Kerala', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }

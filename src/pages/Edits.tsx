@@ -130,6 +130,15 @@ function EditsWorkspace() {
             preview_url: '/punjabi-heritage',
             is_active: false,
           },
+          data.some(template => template.id === 20) ? undefined : {
+            id: 20,
+            template_code: 'kerala-dawn',
+            name: 'Kerala Dawn',
+            category: 'Indian',
+            thumbnail_url: '/templates/kerala-dawn/opening-lit.jpg',
+            preview_url: '/kerala-dawn',
+            is_active: false,
+          },
         ].filter((template): template is NonNullable<typeof template> => Boolean(template))
         setTemplates([...data, ...localFallbacks].sort((a, b) => a.id - b.id))
       }
