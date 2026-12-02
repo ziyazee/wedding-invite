@@ -41,6 +41,7 @@ Source: `src/App.tsx`
 | `/punjabi-heritage` | `PunjabiHeritagePreview` | Punjabi Heritage (template 21, inactive until its catalog migration is applied) |
 | `/arabesque-nikah` | `ArabesqueNikahPreview` | Arabesque Nikah (template 22, inactive until its catalog migration is applied) |
 | `/tamil-wedding` | `TamilWeddingPreview` | Tamil Wedding (template 23, inactive until its catalog migration is applied) |
+| `/botanical` | `BotanicalPreview` | Botanical (template 24, inactive until its catalog migration is applied) |
 | `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
 
 ## Testing Template Routes

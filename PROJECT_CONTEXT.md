@@ -275,6 +275,10 @@ Standalone iframe designs commonly use `index.html`, `interactions.js`, `interac
 
 `src/experimental-template/tamil-wedding/` (prefix `tm`), preview route `/tamil-wedding`. A Tamil Hindu wedding on malli-ivory parchment: a painted gopuram, banana leaves and jasmine, a valavu countdown and a manavarai closing scene. Video opening (`assets/opening.mp4`, the experimental `?opening=image` toggle still works) with its own `assets/music.mp3`. Orders render through `TamilWeddingOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t23.*`). Dress and gift notes sit after the celebrations timeline, because the closing text overlaps the bottom-pinned manavarai artwork. Thumbnail `public/templates/tamil-wedding/opening-poster.jpg`. Migration `202612030003_add_tamil_wedding_template.sql` inserts the row with `is_active=false`.
 
+## Botanical (template 24)
+
+`src/experimental-template/botanical/` (prefix `bt`), preview route `/botanical`. An English-conservatory Nikah in cotton-rag stationery: a wax-sealed envelope opening, olive, gypsophila and sage linen, specimen-folio celebrations and an olive-sanctuary closing. Image opening, no default music. Orders render through `BotanicalOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t24.*`). The Bismillah, cover verse, closing verse and closing line stay as design copy; the hosts line, reply-by date and dress palette have no order field and are hidden on orders. Name and card order follow the order's bride-first setting (the experimental sample stays bride-first). Dress and gift notes use the dress-code block at the end of celebrations. Migration `202612030004_add_botanical_template.sql` inserts the row with `is_active=false`.
+
 ## Design 18
 
 - Mandap at Dusk uses `/design18/scratch.png` as the scratchable canvas coating in `HeartDateReveal`, revealing the entered wedding date beneath. Its transparent silhouette masks the card; scratching 40% reveals the rest, with the existing tap alternative and confetti preserved. Other templates retain their original coating.

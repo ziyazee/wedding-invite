@@ -1,0 +1,189 @@
+/* Opening — 9:16 stage that covers the viewport; every position is a percentage of the plate.
+   Plate measurements (of 576×1024): card hairline x 26–77%, top 21%; envelope flaps close the
+   card face from ~52% down to the seal; seal centre 50.9% / 70.5%, diameter ~17.4% of width. */
+
+.bt-opening {
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bt-bg);
+  container-type: size;
+}
+
+.bt-opening__stage {
+  --sw: max(100cqw, 100cqh * 0.5625);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sw);
+  height: calc(var(--sw) * 16 / 9);
+  translate: -50% -50%;
+  transform-origin: 50% 46%;
+  will-change: transform;
+}
+.bt-opening__media {
+  position: absolute;
+  inset: 0;
+  background: var(--bt-bg);
+}
+/* Melt the bottom of the plate into the paper of the next section. */
+.bt-opening__stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 7%;
+  background: linear-gradient(to bottom, rgba(243, 237, 228, 0), var(--bt-bg));
+  pointer-events: none;
+}
+
+/* ── Card face ── */
+.bt-opening__card {
+  position: absolute;
+  left: 27.5%;
+  width: 48.5%;
+  top: 22.6%;
+  height: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: var(--bt-text);
+  /* a breath of paper behind the ink so fibres never fight the letterforms */
+  text-shadow: 0 0 calc(var(--sw) * 0.02) rgba(250, 246, 239, 0.9);
+}
+.bt-opening__bismillah {
+  margin: 0;
+  font-size: max(14px, calc(var(--sw) * 0.04));
+  line-height: 1.5;
+  color: var(--bt-olive);
+}
+.bt-opening__verse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+.bt-opening__lead {
+  font-family: var(--bt-font-display);
+  font-weight: 500;
+  font-size: max(9px, calc(var(--sw) * 0.024));
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--bt-head);
+}
+.bt-opening__pairs {
+  margin-top: calc(var(--sw) * -0.004);
+  font-size: max(20px, calc(var(--sw) * 0.062));
+  line-height: 1.15;
+  color: var(--bt-text-soft);
+}
+.bt-opening__ref {
+  margin-top: calc(var(--sw) * 0.006);
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: max(10px, calc(var(--sw) * 0.024));
+  color: var(--bt-text-dim);
+}
+
+.bt-opening__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+}
+.bt-opening__name {
+  font-size: max(36px, calc(var(--sw) * 0.112));
+  line-height: 1.02;
+  color: var(--bt-text);
+  padding: 0 0.12em;
+}
+.bt-opening__amp {
+  margin: calc(var(--sw) * 0.004) 0;
+  font-family: var(--bt-font-display);
+  font-style: italic;
+  font-size: max(12px, calc(var(--sw) * 0.034));
+  letter-spacing: 0.08em;
+  color: var(--bt-gold);
+}
+
+.bt-opening__sprig {
+  width: 64%;
+  height: auto;
+  overflow: visible;
+}
+.bt-opening__sprig .bt-draw {
+  stroke: var(--bt-gold-dim);
+}
+.bt-opening__leaf {
+  fill: var(--bt-linen);
+  opacity: 0.85;
+}
+.bt-opening__date {
+  margin: 0;
+  font-family: var(--bt-font-display);
+  font-weight: 500;
+  font-size: max(11px, calc(var(--sw) * 0.03));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bt-gold);
+}
+
+/* ── Seal glint: a slow specular sweep clipped to the painted wax ── */
+.bt-opening__seal {
+  position: absolute;
+  left: 50.9%;
+  top: 70.5%;
+  width: 16.6%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+.bt-opening__glint {
+  position: absolute;
+  inset: -40% 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 214, 0.95), transparent);
+  opacity: 0;
+}
+
+/* ── Scroll hint on the open paper below the envelope ── */
+.bt-opening__hint {
+  position: absolute;
+  left: 50.9%;
+  bottom: 6.5%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: max(9px, calc(var(--sw) * 0.02));
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--bt-text-dim);
+  z-index: 2;
+}
+.bt-opening__hint svg {
+  width: 12px;
+  height: 22px;
+  fill: none;
+  stroke: var(--bt-gold-dim);
+  stroke-width: 1;
+  stroke-linecap: round;
+  animation: bt-opening-hint 2.6s ease-in-out infinite;
+}
+.bt-opening__hint svg path + path {
+  fill: var(--bt-linen);
+  stroke: none;
+  opacity: 0.7;
+}
+@keyframes bt-opening-hint {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
