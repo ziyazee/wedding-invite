@@ -37,6 +37,7 @@ Source: `src/App.tsx`
 | `/a-timeless-union` | `ATimelessUnionPreview` | A Timeless Union |
 | `/arjunbhavana` | `ATimelessUnion` | A Timeless Union (named) |
 | `/mandap-at-dusk` | `MandapAtDuskPreview` | Mandap at Dusk |
+| `/kerala-dawn` | `KeralaDawnPreview` | Kerala Dawn (template 20, inactive until its catalog migration is applied) |
 | `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
 
 ## Testing Template Routes

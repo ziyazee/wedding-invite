@@ -2,7 +2,7 @@ import { readTextLayout } from './textLayout.ts'
 import type { TextLayout } from './textLayout.ts'
 import { catalogMusicPath, isCatalogMusic } from './musicCatalog.ts'
 
-export const TEMPLATE_DISPLAY_ORDER: Record<number, number> = { 2:1, 6:2, 13:3, 14:4, 7:5, 5:6, 1:7, 3:8, 15:9, 4:10, 16:11, 17:12, 18:13, 19:14 }
+export const TEMPLATE_DISPLAY_ORDER: Record<number, number> = { 2:1, 6:2, 13:3, 14:4, 7:5, 5:6, 1:7, 3:8, 15:9, 4:10, 16:11, 17:12, 18:13, 19:14, 20:15 }
 export const designs = [
   { id: 1, name: 'Royal Grace', description: 'Sage and ivory stationery with pearls and delicate botanical relief.', route: '/royal-grace', image: '/templates/royal-grace/opening-poster.jpg', color: '#8b9274' },
   { id: 2, name: 'Majestic', description: 'Pearl accents, chandeliers and grand garden scenes.', route: '/majestic', image: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg', color: '#e9dfca' },
@@ -23,6 +23,7 @@ export const designs = [
   { id: 17, name: 'Tajmahal', description: 'A moonlit palace invitation with family blessings and a cinematic opening.', route: '/tajmahal', image: '/templates/tajmahal/assets/opening-poster.jpg', color: '#101a30' },
   { id: 18, name: 'Kerala', description: 'A lush tropical invitation with backwater serenity and Kerala wedding traditions.', route: '/kerala', image: '/templates/kerala/assets/opening-poster.jpg', color: '#0a1a0f' },
   { id: 19, name: 'Pearl', description: 'A pearl envelope tied with ribbon and ginkgo leaves, carrying Mehndi, Nikah and Walima in one invitation.', route: '/pearl', image: '/templates/pearl/share.jpg', color: '#ede3da' },
+  { id: 20, name: 'Kerala Dawn', description: 'A Malayali Vivaham from lamp-lit river night to golden sunrise, with kasavu, mulla and brass nilavilakku.', route: '/kerala-dawn', image: '/templates/kerala-dawn/opening-lit.jpg', color: '#081713' },
 ] as const
 export interface WeddingMoment { id: string; time: string; title: string; description: string; location: string }
 /** `time` stays a clock value (an estimate when the invitation only words it)
@@ -126,7 +127,7 @@ export function companyPreviewUrl(companySlug: string): string {
   }
   return `https://${companySlug}.shaadiinvites.in/preview`
 }
-export const reservedSlugs = new Set(['assets','images','fonts','dashboard','client','admin','login','create','preview','invite','newdesign','royal-grace','api','arjunmeera','rohankavya','aarongrace','danielsarah','vikramananya','nikhiladiti','embroidered-garden','secret-garden','majestic','bloom','the-artful-love-story','arjunbhavana','a-timeless-union','mandap-at-dusk','maroon-letter','emerald-parchment','royal-jodhpur','destination-wedding','raabta','qubool','blossom-and-oud','noor','sunehri','yasmin','maitri','kiran','ivory-arch','mangal','gulabi-mandap','viah','tajmahal','kerala','pearl','birthday','housewarming'])
+export const reservedSlugs = new Set(['assets','images','fonts','dashboard','client','admin','login','create','preview','invite','newdesign','royal-grace','api','arjunmeera','rohankavya','aarongrace','danielsarah','vikramananya','nikhiladiti','embroidered-garden','secret-garden','majestic','bloom','the-artful-love-story','arjunbhavana','a-timeless-union','mandap-at-dusk','maroon-letter','emerald-parchment','royal-jodhpur','destination-wedding','raabta','qubool','blossom-and-oud','noor','sunehri','yasmin','maitri','kiran','ivory-arch','mangal','gulabi-mandap','viah','tajmahal','kerala','pearl','kerala-dawn','birthday','housewarming'])
 export function validateDetails(value: unknown, allowRetired = false): InvitationData {
   if (!value || typeof value !== 'object') throw new Error('Invitation details are required.')
   const d = value as InvitationData

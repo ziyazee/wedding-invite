@@ -120,7 +120,16 @@ function EditsWorkspace() {
           preview_url: '/tajmahal',
           is_active: false,
         }]
-        setTemplates([...data, ...tajmahal].sort((a, b) => a.id - b.id))
+        const keralaDawn = data.some(template => template.id === 20) ? [] : [{
+          id: 20,
+          template_code: 'kerala-dawn',
+          name: 'Kerala Dawn',
+          category: 'Indian',
+          thumbnail_url: '/templates/kerala-dawn/opening-lit.jpg',
+          preview_url: '/kerala-dawn',
+          is_active: false,
+        }]
+        setTemplates([...data, ...tajmahal, ...keralaDawn].sort((a, b) => a.id - b.id))
       }
     }).catch(fetchError => {
       if (!cancelled) setError(fetchError instanceof Error ? fetchError.message : 'Could not load templates.')
