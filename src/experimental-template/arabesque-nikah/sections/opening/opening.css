@@ -1,0 +1,109 @@
+.an-opening {
+  min-height: max(100svh, 550px);
+  justify-content: flex-start;
+  padding: clamp(110px, 19svh, 192px) 0 54svh;
+  overflow: hidden;
+  color: var(--an-text);
+  background: var(--an-bg);
+}
+
+.an-opening__art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 95%, transparent);
+}
+
+.an-opening__painting,
+.an-opening__screen {
+  position: absolute;
+  display: block;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  object-position: center;
+}
+
+.an-opening__painting {
+  inset-block-start: -32px;
+  height: calc(100% + 36px);
+  object-fit: cover;
+}
+
+.an-opening__screen {
+  inset-block-start: -8px;
+  height: calc(100% + 102px);
+  object-fit: fill;
+}
+
+.an-opening__lettering {
+  position: relative;
+  width: min(64%, 28rem);
+  text-wrap: balance;
+  text-shadow: 0 2px 8px rgba(14, 40, 44, .75);
+}
+
+.an-opening__label,
+.an-opening__date {
+  font: 500 clamp(11px, 2.85vw, 14px)/1.45 var(--an-font-body);
+  letter-spacing: .17em;
+  color: var(--an-text-soft);
+}
+
+.an-opening__label {
+  margin: 0 0 .85em;
+  text-transform: uppercase;
+}
+
+.an-opening__date {
+  display: block;
+  margin-top: 1.15em;
+  letter-spacing: .09em;
+}
+
+.an-opening__names {
+  margin: 0;
+  font: 400 clamp(44px, 13.4vw, 82px)/.96 var(--an-font-display);
+  letter-spacing: -.035em;
+}
+
+.an-opening__name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.an-opening__join {
+  display: block;
+  margin-block: .12em;
+  color: var(--an-gold-bright);
+  font-size: .46em;
+  line-height: .95;
+  font-style: italic;
+}
+
+.an-divider.an-threshold {
+  margin: 0;
+  padding: 10px 0 18px;
+  background: var(--an-bg);
+}
+
+.an-threshold svg {
+  width: min(63%, 250px);
+  height: auto;
+}
+
+@media (max-height: 650px) {
+  .an-opening {
+    padding-block: 90px 48svh;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .an-opening {
+    padding: 14svh 0 45svh;
+  }
+  .an-opening__painting {
+    object-position: center 63%;
+  }
+}

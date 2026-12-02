@@ -1,0 +1,81 @@
+.an-countdown {
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(72px, 18vw, 115px) clamp(12px, 4vw, 24px) 0;
+  min-height: clamp(540px, 152vw, 760px);
+  background-color: var(--an-bg);
+}
+.an-countdown::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../../assets/generated/countdown-basin.webp') center bottom / cover no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, #000 11%, #000 92%, transparent);
+}
+.an-countdown__wall {
+  width: min(100%, 410px);
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 7vw, 32px);
+  margin: 0 auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .an-countdown::before {
+    inset-block: -28px;
+    translate: 0 var(--an-depth-y, 0px);
+  }
+}
+.an-countdown__heading {
+  color: var(--an-text);
+  font-size: clamp(38px, 9.3vw, 55px);
+  line-height: 1;
+  text-wrap: balance;
+  text-shadow: 0 1px 7px var(--an-bg-deep);
+}
+.an-countdown__units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1.6vw, 10px);
+  width: 100%;
+}
+.an-countdown__unit {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+.an-countdown__plaque {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: url('../../assets/generated/countdown-plaque.webp') center / contain no-repeat;
+}
+.an-countdown__number {
+  color: var(--an-text);
+  font: 500 clamp(23px, 6.9vw, 35px)/1 var(--an-font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-shadow: 0 1px 3px var(--an-bg-deep);
+}
+.an-countdown__number.is-long { font-size: clamp(18px, 4.8vw, 25px); }
+.an-countdown__label {
+  color: var(--an-text);
+  font-size: clamp(10px, 2.5vw, 12px);
+  letter-spacing: .08em;
+  font-weight: 500;
+  text-shadow: 0 1px 5px var(--an-bg-deep);
+}
+.an-countdown__waterline { width: 86%; height: auto; }
+.an-countdown__waterline .an-draw { stroke: var(--an-gold-bright); }
+.an-countdown__waterline path + path { opacity: .48; }
+.an-countdown__arrival {
+  margin: 0;
+  color: var(--an-text);
+  font: italic 28px/1.2 var(--an-font-display);
+}
+.an-countdown-divider {
+  margin: 0;
+  padding-block: 18px;
+  background: var(--an-bg);
+}
+.an-countdown-divider__reflection { opacity: .78; }

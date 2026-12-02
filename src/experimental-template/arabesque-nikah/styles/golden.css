@@ -1,0 +1,327 @@
+/* Golden — core styles. Prefix an- / --an-. Variables come from core/theme.ts via ThemeRoot.
+   No :root / html / body selectors. */
+
+.an-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--an-bg);
+  color: var(--an-text);
+  font-family: var(--an-font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+.an-page *,
+.an-page *::before,
+.an-page *::after {
+  box-sizing: border-box;
+}
+
+/* ── Host: wrapper the renderer puts around every section ── */
+.an-host {
+  position: relative;
+  overflow: hidden;
+}
+/* Independent translate preserves the sections' own entrance scales and fades. */
+@media (prefers-reduced-motion: no-preference) {
+  .an-house__valance,
+  .an-household__crest,
+  .an-feast__motif,
+  .an-feast__garland,
+  .an-reply__vessel {
+    translate: 0 var(--an-depth-y, 0px);
+  }
+}
+.an-host > .an-section,
+.an-host > .an-host__banner {
+  position: relative;
+  z-index: 2;
+}
+.an-host.has-media > .an-media--background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.an-host.has-media > .an-section {
+  background: transparent;
+}
+.an-host__banner {
+  padding: 56px 24px 0;
+}
+.an-host__banner .an-media {
+  max-width: 440px;
+  margin: 0 auto;
+  border: 1px solid var(--an-line);
+  padding: 6px;
+  background: var(--an-bg-deep);
+}
+
+/* ── Shared section frame ── */
+.an-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 24px;
+  text-align: center;
+}
+.an-section__inner {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── Shared type ── */
+.an-eyebrow {
+  margin: 0 0 20px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--an-gold);
+}
+.an-title {
+  margin: 0;
+  font-family: var(--an-font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 9vw, 46px);
+  line-height: 1.1;
+  color: var(--an-text);
+}
+.an-lede {
+  margin: 20px 0 0;
+  font-family: var(--an-font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--an-text-soft);
+}
+.an-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--an-text-muted);
+}
+.an-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* ── Divider frame + draw-on strokes ── */
+.an-divider {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  margin: -24px 0;
+  pointer-events: none;
+}
+.an-divider svg {
+  display: block;
+  overflow: visible;
+}
+.an-draw {
+  fill: none;
+  stroke: var(--an-gold);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+.an-fill-gold {
+  fill: var(--an-gold);
+}
+
+/* ── Media slot ── */
+.an-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--an-bg-deep);
+}
+.an-media--background {
+  width: 100%;
+  height: 100%;
+}
+.an-media__inner {
+  position: absolute;
+  inset: 0;
+}
+.an-media__inner.is-parallax {
+  inset: -8% 0;
+  will-change: transform;
+}
+.an-media__el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.an-media--banner {
+  aspect-ratio: 4 / 5;
+}
+.an-media__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.an-media__scrim--soft {
+  background: linear-gradient(to bottom, rgba(8, 12, 20, 0.55), rgba(8, 12, 20, 0.35) 40%, rgba(8, 12, 20, 0.65));
+}
+.an-media__scrim--strong {
+  background: linear-gradient(to bottom, rgba(8, 12, 20, 0.82), rgba(8, 12, 20, 0.7) 50%, rgba(8, 12, 20, 0.88));
+}
+
+/* ── Ambient particles ── */
+.an-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.an-particle {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.an-particle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Music button ── */
+.an-music {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--an-line-strong);
+  border-radius: 50%;
+  background: rgba(8, 12, 20, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--an-gold-bright);
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s;
+}
+.an-music:hover {
+  border-color: var(--an-gold-bright);
+}
+.an-music:focus-visible {
+  outline: 2px solid var(--an-gold-bright);
+  outline-offset: 3px;
+}
+.an-music__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.an-music__bars i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  background: currentColor;
+  transform-origin: bottom;
+}
+.an-music.is-playing .an-music__bars i {
+  animation: an-bars 1s ease-in-out infinite;
+}
+.an-music.is-playing .an-music__bars i:nth-child(2) { animation-delay: 0.18s; }
+.an-music.is-playing .an-music__bars i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes an-bars {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(2.4); }
+}
+
+/* ── Event card (shared rendering) ── */
+.an-events {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.an-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 20px;
+  text-align: left;
+}
+.an-event__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  border: 1px solid var(--an-line-strong);
+  background: var(--an-bg-deep);
+  z-index: 1;
+}
+.an-event__day {
+  font-family: var(--an-font-display);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--an-gold-bright);
+}
+.an-event__month {
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--an-text-muted);
+}
+.an-event__title {
+  margin: 0;
+  font-family: var(--an-font-display);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--an-text);
+}
+.an-event__when {
+  margin: 8px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--an-gold);
+}
+.an-event__sep {
+  margin: 0 8px;
+  opacity: 0.6;
+}
+.an-event__venue {
+  margin: 12px 0 0;
+  font-family: var(--an-font-display);
+  font-size: 18px;
+  color: var(--an-text-soft);
+}
+.an-event__address {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--an-text-dim);
+}
+.an-event__desc {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--an-text-muted);
+}
+
+/* ── Reduced motion: no ambient CSS animation anywhere in the page ── */
+@media (prefers-reduced-motion: reduce) {
+  .an-page *,
+  .an-page *::before,
+  .an-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

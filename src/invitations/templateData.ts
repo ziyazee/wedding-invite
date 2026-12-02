@@ -127,6 +127,27 @@ templateInvitationData[21] = {
   ],
 }
 
+templateInvitationData[22] = {
+  ...examples[1],
+  template: 22,
+  groom: 'Idris',
+  bride: 'Safiya',
+  date: '2027-02-13',
+  time: '17:30',
+  venue: 'The Jasmine Courtyard',
+  address: 'Old City, Hyderabad',
+  groomFamily: 'Yusuf Mirza\nMariam Mirza',
+  brideFamily: 'Ibrahim Rahman\nHana Rahman',
+  message: 'May Allah fill our home with kindness and our years together with love.',
+  dressCode: 'Festive formal',
+  giftNote: 'Your duas are the gift.',
+  events: [
+    { id: 'mehendi', title: 'Mehendi', date: '2027-02-12', time: '16:00', venue: 'The Rahman Residence', address: 'Banjara Hills, Hyderabad', map: '' },
+    { id: 'nikah', title: 'Nikah', date: '2027-02-13', time: '17:30', venue: 'The Jasmine Courtyard', address: 'Old City, Hyderabad', map: '' },
+    { id: 'walima', title: 'Walima', date: '2027-02-14', time: '19:00', venue: 'The Garden Pavilion', address: 'Jubilee Hills, Hyderabad', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }

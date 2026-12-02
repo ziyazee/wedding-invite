@@ -39,6 +39,7 @@ Source: `src/App.tsx`
 | `/mandap-at-dusk` | `MandapAtDuskPreview` | Mandap at Dusk |
 | `/kerala-dawn` | `KeralaDawnPreview` | Kerala Dawn (template 20, inactive until its catalog migration is applied) |
 | `/punjabi-heritage` | `PunjabiHeritagePreview` | Punjabi Heritage (template 21, inactive until its catalog migration is applied) |
+| `/arabesque-nikah` | `ArabesqueNikahPreview` | Arabesque Nikah (template 22, inactive until its catalog migration is applied) |
 | `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
 
 ## Testing Template Routes

@@ -1,0 +1,84 @@
+.an-reply {
+  padding: 38px clamp(26px, 8vw, 46px) 90px;
+  background: #efdfc8;
+  color: var(--an-bg-deep);
+}
+.an-reply__vessel {
+  display: block;
+  width: min(86%, 310px);
+  height: clamp(145px, 43vw, 207px);
+  object-fit: contain;
+  margin: auto;
+}
+.an-reply__head p {
+  margin: 14px 0 4px;
+  color: #6b4740;
+  font: 600 11px/1.4 var(--an-font-body);
+  letter-spacing: .24em;
+}
+.an-reply__head h2 {
+  margin: 0;
+  font: 500 clamp(36px, 9vw, 49px)/1.1 var(--an-font-display);
+}
+.an-reply__rule {
+  margin: 22px auto 30px;
+  width: 74px;
+  height: 5px;
+  border-block: 1px solid var(--an-gold-dim);
+}
+.an-reply__form {
+  margin: 0 auto;
+  width: min(100%, 354px);
+  display: grid;
+  gap: 21px;
+  text-align: start;
+}
+.an-reply__form label, .an-reply__form legend {
+  font: 500 16px/1.4 var(--an-font-body);
+}
+.an-reply__form > label {
+  display: grid;
+  gap: 6px;
+}
+.an-reply__form input:not([type=radio]), .an-reply__form select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: #fff6e8;
+  border: 1px solid #826f55;
+  border-radius: 0;
+  color: var(--an-bg-deep);
+  font: inherit;
+}
+.an-reply__attendance {
+  margin: 0;
+  padding: 6px 0 0;
+  border: 0;
+}
+.an-reply__attendance label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+  margin-inline-end: 12px;
+  cursor: pointer;
+}
+.an-reply__attendance input { margin: 0; accent-color: var(--an-bg); }
+.an-reply__form button {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--an-bg-deep);
+  background: var(--an-bg);
+  color: var(--an-text);
+  font: 500 18px/1.3 var(--an-font-body);
+  cursor: pointer;
+}
+.an-reply__form button:disabled { opacity: .58; cursor: default; }
+.an-reply__form :focus-visible { outline: 2px solid #743d47; outline-offset: 3px; }
+.an-reply__thanks h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: 500 32px/1.2 var(--an-font-display);
+}
+.an-reply__thanks p { margin: 10px auto; max-width: 28ch; line-height: 1.5; }
