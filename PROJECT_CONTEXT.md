@@ -263,6 +263,10 @@ Standalone iframe designs commonly use `index.html`, `interactions.js`, `interac
 
 `src/experimental-template/kerala-dawn/` (prefix `kd`), preview route `/kerala-dawn`. A Kerala Hindu wedding (Malayali Vivaham) that moves from a lamp-lit river night to sunrise, built on the golden section engine. Orders render through `KeralaDawnOrder`: `src/invitations/goldenOrder.ts` maps order data (names, two-line families, events, message as blessing, dress and gift notes, song) and `src/invitations/catalogText.tsx` adds `t20.*` text ids. Without an order song it plays `/templates/kerala/assets/music.mp3` from 4 seconds. Opening film: `public/templates/kerala-dawn/kerala.mp4`. Malayalam lines are live `Noto Serif Malayalam` text (`lang="ml"`), never split or tracked; elephant corners face inward. Migration `202612020002_add_kerala_dawn_template.sql` inserts the row with `is_active=false`; it appears in client dashboards only once the row exists and is active.
 
+## Punjabi Heritage (template 21)
+
+`src/experimental-template/punjabi-heritage/` (prefix `ph`), preview route `/punjabi-heritage`. A culture-led Punjabi wedding: a brick deorhi at winter dusk, phulkari, sarhon and brass lamplight, with no religious symbols by design. Orders render through `PunjabiHeritageOrder` with the same `goldenOrder.ts` / `catalogText.tsx` adapter as Kerala Dawn (text ids `t21.*`). It used ID 19 on `feature/misc`; on `main` 19 is Pearl, so it is 21 here. Migration `202612030001_add_punjabi_heritage_template.sql` inserts the row with `is_active=false`.
+
 ## Design 18
 
 - Mandap at Dusk uses `/design18/scratch.png` as the scratchable canvas coating in `HeartDateReveal`, revealing the entered wedding date beneath. Its transparent silhouette masks the card; scratching 40% reveals the rest, with the existing tap alternative and confetti preserved. Other templates retain their original coating.
