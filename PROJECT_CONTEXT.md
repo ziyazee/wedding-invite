@@ -279,6 +279,10 @@ Standalone iframe designs commonly use `index.html`, `interactions.js`, `interac
 
 `src/experimental-template/botanical/` (prefix `bt`), preview route `/botanical`. An English-conservatory Nikah in cotton-rag stationery: a wax-sealed envelope opening, olive, gypsophila and sage linen, specimen-folio celebrations and an olive-sanctuary closing. Image opening, no default music. Orders render through `BotanicalOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t24.*`). The Bismillah, cover verse, closing verse and closing line stay as design copy; the hosts line, reply-by date and dress palette have no order field and are hidden on orders. Name and card order follow the order's bride-first setting (the experimental sample stays bride-first). Dress and gift notes use the dress-code block at the end of celebrations. Migration `202612030004_add_botanical_template.sql` inserts the row with `is_active=false`.
 
+## Muslim Royal (template 25)
+
+`src/experimental-template/muslim-royal/` (prefix `mr`), preview route `/muslim-royal`. A Muslim royal wedding: a white marble iwan at dusk opening onto the Taj Mahal, emerald and zardozi, roses and Arabic calligraphy; aniconic by design. Two-plane image opening with a tap-to-open seal, no default music. Orders render through `MuslimRoyalOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t25.*`). The Bismillah and the closing dua stay as design copy; the per-family place line has no order field and is hidden on orders. Dress and gift notes sit after the celebration cards, because the closing text overlays a painted plate. Thumbnail is the far opening plate. Migration `202612030005_add_muslim_royal_template.sql` inserts the row with `is_active=false`.
+
 ## Design 18
 
 - Mandap at Dusk uses `/design18/scratch.png` as the scratchable canvas coating in `HeartDateReveal`, revealing the entered wedding date beneath. Its transparent silhouette masks the card; scratching 40% reveals the rest, with the existing tap alternative and confetti preserved. Other templates retain their original coating.
