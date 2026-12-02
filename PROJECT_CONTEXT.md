@@ -291,6 +291,10 @@ Standalone iframe designs commonly use `index.html`, `interactions.js`, `interac
 
 `src/experimental-template/royal-hindu/` (prefix `rh`, "Shubh Vivah"), preview route `/royal-hindu`. A pan-Indian royal Hindu wedding: a sandstone torana over a lotus sarovar at godhuli, in painted planes that separate in depth on scroll. Image opening (three planes), no default music. Orders render through `RoyalHinduOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t27.*`). Shri Ganeshaya Namah, the Rigveda verse and the closing mangalam stay as design copy; the family place line has no order field and is hidden on orders; family cards list the mother first. On orders the celebrations subtitle drops the sample's "Five … by the lotus lake". Dress and gift notes sit after the pavilions. `assets/raw/` holds unprocessed source images that nothing imports. Migration `202612030007_add_royal_hindu_template.sql` inserts the row with `is_active=false`.
 
+## Santorini Blue (template 28)
+
+`src/experimental-template/santorini-blue/` (prefix `sb`), preview route `/santorini-blue`. A watercolour Santorini destination wedding: whitewashed lanes, cobalt domes, bougainvillea and olive. Image opening behind a tap-to-open cover plaque; default music is the shared `/audios/general/bloom-wedding.mp3`. Orders render through `SantoriniBlueOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t28.*`). Family plaques show the first name in script on the crest; the full-name line is hidden when it matches (always, on orders). Dress and gift notes sit after the event cards. `assets/raw/` and `tools/key_green.py` are source material, not imported. Migration `202612030008_add_santorini_blue_template.sql` inserts the row with `is_active=false`.
+
 ## Design 18
 
 - Mandap at Dusk uses `/design18/scratch.png` as the scratchable canvas coating in `HeartDateReveal`, revealing the entered wedding date beneath. Its transparent silhouette masks the card; scratching 40% reveals the rest, with the existing tap alternative and confetti preserved. Other templates retain their original coating.

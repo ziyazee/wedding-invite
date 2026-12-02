@@ -1,0 +1,158 @@
+/* RSVP — shutter window header over a whitewashed letter card. */
+
+.sb-rsvp {
+  background: linear-gradient(to bottom, var(--sb-bg), var(--sb-bg-deep) 50%, var(--sb-bg));
+}
+.sb-rsvp__window {
+  display: block;
+  width: 190px;
+  height: auto;
+  margin: 0 auto 18px;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(19, 49, 92, 0.1));
+}
+.sb-rsvp__accent {
+  font-size: 1.15em;
+  color: var(--sb-dawn);
+}
+.sb-rsvp__lede {
+  margin: 12px 0 30px;
+  font-size: 19px;
+}
+.sb-rsvp__card {
+  position: relative;
+  padding: 32px 26px 30px;
+  border-radius: 4px;
+  background: var(--sb-bg-elevated);
+  box-shadow:
+    inset 0 0 0 6px var(--sb-bg-elevated),
+    inset 0 0 0 7px var(--sb-line),
+    0 16px 34px rgba(19, 49, 92, 0.1);
+}
+/* A painted cobalt band along the card's top edge, like a window lintel. */
+.sb-rsvp__card::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: -3px;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--sb-gold) 0 14px, var(--sb-gold-bright) 14px 16px);
+}
+.sb-form {
+  display: grid;
+  gap: 24px;
+  text-align: left;
+}
+.sb-field {
+  display: grid;
+  gap: 8px;
+}
+.sb-field__label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sb-gold);
+}
+.sb-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--sb-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sb-text);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+.sb-input::placeholder {
+  color: var(--sb-text-dim);
+}
+.sb-input:focus {
+  outline: none;
+  border-bottom-color: var(--sb-gold-bright);
+}
+.sb-input:focus-visible {
+  box-shadow: 0 1px 0 0 var(--sb-gold-bright);
+}
+select.sb-input option {
+  background: var(--sb-bg-elevated);
+  color: var(--sb-text);
+}
+.sb-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sb-btn {
+  min-height: 46px;
+  padding: 12px 10px;
+  border: 1px solid var(--sb-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sb-text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, opacity 0.3s, border-color 0.3s;
+}
+.sb-btn:hover:not(:disabled) {
+  border-color: var(--sb-text);
+}
+.sb-btn.is-active {
+  border-color: var(--sb-gold);
+  background: var(--sb-gold);
+  color: var(--sb-bg);
+}
+.sb-btn:focus-visible {
+  outline: 2px solid var(--sb-gold-bright);
+  outline-offset: 3px;
+}
+.sb-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.sb-btn--solid {
+  border-color: var(--sb-text);
+  background: var(--sb-text);
+  color: var(--sb-bg);
+  letter-spacing: 0.26em;
+}
+.sb-btn--solid:hover:not(:disabled) {
+  background: var(--sb-gold);
+}
+.sb-form__error {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--sb-error);
+}
+.sb-rsvp__thanks {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.sb-rsvp__wreath {
+  overflow: visible;
+}
+.sb-rsvp__wreath .sb-draw {
+  stroke: var(--sb-olive);
+  stroke-width: 1.5;
+}
+.sb-rsvp__tick-bg {
+  fill: var(--sb-gold);
+}
+.sb-rsvp__wreath .sb-rsvp__tick {
+  stroke: var(--sb-bg);
+  stroke-width: 2.4;
+}
+.sb-rsvp__thanks-title {
+  font-size: 32px;
+}

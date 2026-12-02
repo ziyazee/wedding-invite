@@ -1,0 +1,172 @@
+/* Couple — bougainvillea arch, announcement, two dome-crested whitewash plaques. */
+
+.sb-couple {
+  padding-top: 40px;
+  padding-bottom: 88px;
+  background: linear-gradient(to bottom, var(--sb-bg) 0%, var(--sb-bg-deep) 55%, var(--sb-bg) 100%);
+}
+.sb-couple__arch {
+  display: block;
+  width: min(440px, 108%);
+  height: auto;
+  margin: 0 auto -6px;
+  pointer-events: none;
+}
+.sb-couple__intro {
+  margin-top: 6px;
+  padding: 0 12px;
+}
+.sb-couple .sb-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+}
+.sb-couple__heading {
+  margin: 0 0 96px;
+  font-family: var(--sb-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.35;
+  color: var(--sb-text);
+}
+
+/* ── Family plaque ── */
+.sb-family {
+  position: relative;
+  margin: 0 6px;
+  padding: 112px 26px 40px;
+  border-radius: 4px;
+  background: var(--sb-bg-elevated);
+  box-shadow:
+    inset 0 0 0 5px var(--sb-bg-elevated),
+    inset 0 0 0 6px var(--sb-line-strong),
+    inset 0 0 0 9px var(--sb-bg-elevated),
+    inset 0 0 0 10px var(--sb-line),
+    0 18px 36px rgba(19, 49, 92, 0.1);
+}
+/* Cobalt stitch along the inner edge, like a painted tile border. */
+.sb-family::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border-radius: 2px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--sb-gold-dim) 0 6px, transparent 6px 12px) top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--sb-gold-dim) 0 6px, transparent 6px 12px) bottom / 100% 1px no-repeat;
+  opacity: 0.55;
+}
+.sb-family__crest {
+  position: absolute;
+  left: 50%;
+  top: -84px;
+  width: 220px;
+  margin-left: -110px;
+  z-index: 2;
+}
+.sb-family__crest img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(19, 49, 92, 0.12));
+}
+/* Name sits in the crest's empty scalloped plaque (≈ 40–88% of the art's height). */
+.sb-family__first {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 46%;
+  bottom: 14%;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: clamp(26px, 8.4vw, 36px);
+  line-height: 1;
+  color: var(--sb-text);
+  overflow-wrap: anywhere;
+}
+.sb-family__name {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-weight: 600;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--sb-text);
+  overflow-wrap: anywhere;
+}
+.sb-family__label {
+  position: relative;
+  z-index: 1;
+  margin: 16px 0 8px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--sb-dawn);
+}
+.sb-family__parents {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--sb-text-soft);
+}
+.sb-family__amp {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--sb-gold);
+}
+.sb-family__pot {
+  position: absolute;
+  bottom: -26px;
+  width: 112px;
+  z-index: 2;
+  pointer-events: none;
+}
+.sb-family__pot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sb-family--groom .sb-family__pot {
+  left: -18px;
+  transform-origin: 0% 100%;
+}
+.sb-family--bride .sb-family__pot {
+  right: -18px;
+  transform-origin: 100% 100%;
+}
+.sb-family--bride .sb-family__pot img {
+  transform: scaleX(-1);
+}
+
+/* ── Join: olive sprigs and a script ampersand ── */
+.sb-couple__join {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 56px 0 120px;
+}
+.sb-couple__join svg {
+  overflow: visible;
+}
+.sb-couple__join .sb-draw {
+  stroke: var(--sb-olive);
+  stroke-width: 1.4;
+}
+.sb-couple__join-amp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--sb-dawn);
+}

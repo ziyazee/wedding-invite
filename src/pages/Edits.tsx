@@ -192,7 +192,16 @@ function EditsWorkspace() {
           preview_url: '/royal-hindu',
           is_active: false,
         }]
-        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage, ...arabesqueNikah, ...tamilWedding, ...botanical, ...muslimRoyal, ...punjabiWedding, ...royalHindu].sort((a, b) => a.id - b.id))
+        const santoriniBlue = data.some(template => template.id === 28) ? [] : [{
+          id: 28,
+          template_code: 'santorini-blue',
+          name: 'Santorini Blue',
+          category: 'Destination',
+          thumbnail_url: '/templates/santorini-blue/opening-caldera-scene.jpg',
+          preview_url: '/santorini-blue',
+          is_active: false,
+        }]
+        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage, ...arabesqueNikah, ...tamilWedding, ...botanical, ...muslimRoyal, ...punjabiWedding, ...royalHindu, ...santoriniBlue].sort((a, b) => a.id - b.id))
       }
     }).catch(fetchError => {
       if (!cancelled) setError(fetchError instanceof Error ? fetchError.message : 'Could not load templates.')
