@@ -271,6 +271,10 @@ Standalone iframe designs commonly use `index.html`, `interactions.js`, `interac
 
 `src/experimental-template/arabesque-nikah/` (prefix `an`), preview route `/arabesque-nikah`. A Nikah set in a lamplit courtyard garden at blue hour: a carved arabesque screen over the painting, roses and jasmine, and a supper-table closing. Image opening, no default music. Orders render through `ArabesqueNikahOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t22.*`); dress and gift notes use the closing note style. `assets/arabesque-nikah-entry.mp4`, `assets/entry-courtyard.mp4` and `assets/entry-poster.jpg` are unused. Migration `202612030002_add_arabesque_nikah_template.sql` inserts the row with `is_active=false`.
 
+## Tamil Wedding (template 23)
+
+`src/experimental-template/tamil-wedding/` (prefix `tm`), preview route `/tamil-wedding`. A Tamil Hindu wedding on malli-ivory parchment: a painted gopuram, banana leaves and jasmine, a valavu countdown and a manavarai closing scene. Video opening (`assets/opening.mp4`, the experimental `?opening=image` toggle still works) with its own `assets/music.mp3`. Orders render through `TamilWeddingOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t23.*`). Dress and gift notes sit after the celebrations timeline, because the closing text overlaps the bottom-pinned manavarai artwork. Thumbnail `public/templates/tamil-wedding/opening-poster.jpg`. Migration `202612030003_add_tamil_wedding_template.sql` inserts the row with `is_active=false`.
+
 ## Design 18
 
 - Mandap at Dusk uses `/design18/scratch.png` as the scratchable canvas coating in `HeartDateReveal`, revealing the entered wedding date beneath. Its transparent silhouette masks the card; scratching 40% reveals the rest, with the existing tap alternative and confetti preserved. Other templates retain their original coating.

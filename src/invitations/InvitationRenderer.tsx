@@ -35,6 +35,7 @@ const RaabtaNative = lazy(() => import('../pages/raabta/Raabta'))
 const PearlNative = lazy(() => import('../pages/pearl/Pearl'))
 const PunjabiHeritageOrder = lazy(() => import('../experimental-template/punjabi-heritage').then(module => ({ default: module.PunjabiHeritageOrder })))
 const ArabesqueNikahOrder = lazy(() => import('../experimental-template/arabesque-nikah').then(module => ({ default: module.ArabesqueNikahOrder })))
+const TamilWeddingOrder = lazy(() => import('../experimental-template/tamil-wedding').then(module => ({ default: module.TamilWeddingOrder })))
 const KeralaDawnOrder = lazy(() => import('../experimental-template/kerala-dawn').then(module => ({ default: module.KeralaDawnOrder })))
 const OrderFrameInvitation = lazy(() => import('./OrderFrameInvitation'))
 const DesignedByFooter = lazy(() => import('./components/DesignedByFooter'))
@@ -106,6 +107,7 @@ function renderTemplate(details: InvitationData, animatedDetails: InvitationData
   if (template === 20) return <TextLayoutLayer details={details} layout={details.textOverrides}><KeralaDawnOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
   if (template === 21) return <TextLayoutLayer details={details} layout={details.textOverrides}><PunjabiHeritageOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
   if (template === 22) return <TextLayoutLayer details={details} layout={details.textOverrides}><ArabesqueNikahOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
+  if (template === 23) return <TextLayoutLayer details={details} layout={details.textOverrides}><TamilWeddingOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
 
   // Standalone page component (no SiteFonts or TextLayoutLayer)
   if (template === 1) return <RoyalGrace />
