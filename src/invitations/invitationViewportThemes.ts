@@ -30,4 +30,5 @@ export const INVITATION_VIEWPORT_THEMES: Readonly<Record<number, InvitationViewp
   18: { backgroundColor: '#0A1A0F', routes: ['/kerala'] },
   20: { backgroundColor: '#081713', routes: ['/kerala-dawn'] },
   21: { backgroundColor: '#F3E4C6', routes: ['/punjabi-heritage'] },
+  22: { backgroundColor: '#123D40', routes: ['/arabesque-nikah'] },
 }
