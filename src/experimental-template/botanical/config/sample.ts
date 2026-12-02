@@ -1,0 +1,61 @@
+import type { WeddingData } from '../core'
+
+export const sampleWedding: WeddingData = {
+  couple: {
+    groomName: 'Zayd',
+    brideName: 'Hana',
+    groomFullName: 'Zayd Al-Mansoor',
+    brideFullName: 'Hana Siddiqui',
+    groomFather: 'Dr. Tariq Al-Mansoor',
+    groomMother: 'Mrs. Nadia Al-Mansoor',
+    brideFather: 'Mr. Yusuf Siddiqui',
+    brideMother: 'Mrs. Maryam Siddiqui',
+    groomParentLabel: 'Son of',
+    brideParentLabel: 'Daughter of',
+  },
+  weddingDate: '2027-12-18T13:30:00',
+  brideFirst: true,
+  hosts: 'Mr & Mrs Siddiqui',
+  heading: 'request the pleasure of your company at the Nikah of their beloved daughter',
+  bismillahEnglish: 'In the name of Allah, the Most Gracious, the Most Merciful',
+  coverVerse: { lead: 'And We created you', script: 'in pairs', reference: 'Surah An-Naba 78:8' },
+  verse: {
+    arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+    translation:
+      'And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy.',
+    reference: 'Surah Ar-Rum 30:21',
+  },
+  closingLine: 'May Allah bless our union',
+  blessing: 'May Allah bless you both, shower His blessings upon you both, and unite you both in goodness.',
+  personalNote: 'Your duas and your presence are the most treasured gifts we could receive.',
+  rsvpBy: '2027-11-20',
+  dressPalette: ['#667538', '#F2EFEB', '#C1A37F', '#CBC7B7'],
+  celebrations: [
+    {
+      id: 'mehndi',
+      title: 'Mehndi & Garden Tea',
+      date: '2027-12-17',
+      time: '2:30 PM',
+      venue: 'The Drawing Room, Madingley Hall',
+      address: 'Madingley, Cambridge CB23 8AQ',
+      description: 'An afternoon of henna, mint tea and sweets among family.',
+    },
+    {
+      id: 'nikah',
+      title: 'The Nikah Ceremony',
+      date: '2027-12-18',
+      time: '1:30 PM',
+      venue: 'The Limestone Orangery, Childerley Gardens',
+      address: 'Dry Drayton, Cambridge CB23 8BA',
+      description: 'The Aqd an-Nikah, the khutbah and a shared dua, followed by dates and tea.',
+    },
+    {
+      id: 'walima',
+      title: 'Walima Dinner',
+      date: '2027-12-19',
+      time: '6:00 PM',
+      venue: 'The Glasshouse, Barton Manor',
+      address: 'Grantchester Road, Cambridge CB3 9ED',
+    },
+  ],
+}

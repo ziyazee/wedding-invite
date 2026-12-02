@@ -2,7 +2,7 @@ import { readTextLayout } from './textLayout.ts'
 import type { TextLayout } from './textLayout.ts'
 import { catalogMusicPath, isCatalogMusic } from './musicCatalog.ts'
 
-export const TEMPLATE_DISPLAY_ORDER: Record<number, number> = { 2:1, 6:2, 13:3, 14:4, 7:5, 5:6, 1:7, 3:8, 15:9, 4:10, 16:11, 17:12, 18:13, 19:14, 20:15, 21:16, 22:17, 23:18 }
+export const TEMPLATE_DISPLAY_ORDER: Record<number, number> = { 2:1, 6:2, 13:3, 14:4, 7:5, 5:6, 1:7, 3:8, 15:9, 4:10, 16:11, 17:12, 18:13, 19:14, 20:15, 21:16, 22:17, 23:18, 24:19 }
 export const designs = [
   { id: 1, name: 'Royal Grace', description: 'Sage and ivory stationery with pearls and delicate botanical relief.', route: '/royal-grace', image: '/templates/royal-grace/opening-poster.jpg', color: '#8b9274' },
   { id: 2, name: 'Majestic', description: 'Pearl accents, chandeliers and grand garden scenes.', route: '/majestic', image: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg', color: '#e9dfca' },
@@ -27,6 +27,7 @@ export const designs = [
   { id: 21, name: 'Punjabi Heritage', description: 'A brick deorhi at winter dusk, with phulkari, sarhon and brass lamplight.', route: '/punjabi-heritage', image: '/templates/punjabi-heritage/opening-near.webp', color: '#F3E4C6' },
   { id: 22, name: 'Arabesque Nikah', description: 'A lamplit courtyard garden at blue hour, with a carved arabesque screen, roses and jasmine.', route: '/arabesque-nikah', image: '/templates/arabesque-nikah/opening-courtyard.webp', color: '#123d40' },
   { id: 23, name: 'Tamil Wedding', description: 'A painted temple courtyard with banana leaves, jasmine and a manavarai, opening on a short film.', route: '/tamil-wedding', image: '/templates/tamil-wedding/opening-poster.jpg', color: '#f2ead9' },
+  { id: 24, name: 'Botanical', description: 'Cotton-rag Nikah stationery with a gold olive wax seal, gypsophila, sage linen and a conservatory garden.', route: '/botanical', image: '/templates/botanical/opening-botanical-plate.jpg', color: '#f3ede4' },
 ] as const
 export interface WeddingMoment { id: string; time: string; title: string; description: string; location: string }
 /** `time` stays a clock value (an estimate when the invitation only words it)
@@ -130,7 +131,7 @@ export function companyPreviewUrl(companySlug: string): string {
   }
   return `https://${companySlug}.shaadiinvites.in/preview`
 }
-export const reservedSlugs = new Set(['assets','images','fonts','dashboard','client','admin','login','create','preview','invite','newdesign','royal-grace','api','arjunmeera','rohankavya','aarongrace','danielsarah','vikramananya','nikhiladiti','embroidered-garden','secret-garden','majestic','bloom','the-artful-love-story','arjunbhavana','a-timeless-union','mandap-at-dusk','maroon-letter','emerald-parchment','royal-jodhpur','destination-wedding','raabta','qubool','blossom-and-oud','noor','sunehri','yasmin','maitri','kiran','ivory-arch','mangal','gulabi-mandap','viah','tajmahal','kerala','pearl','kerala-dawn','punjabi-heritage','arabesque-nikah','tamil-wedding','birthday','housewarming'])
+export const reservedSlugs = new Set(['assets','images','fonts','dashboard','client','admin','login','create','preview','invite','newdesign','royal-grace','api','arjunmeera','rohankavya','aarongrace','danielsarah','vikramananya','nikhiladiti','embroidered-garden','secret-garden','majestic','bloom','the-artful-love-story','arjunbhavana','a-timeless-union','mandap-at-dusk','maroon-letter','emerald-parchment','royal-jodhpur','destination-wedding','raabta','qubool','blossom-and-oud','noor','sunehri','yasmin','maitri','kiran','ivory-arch','mangal','gulabi-mandap','viah','tajmahal','kerala','pearl','kerala-dawn','punjabi-heritage','arabesque-nikah','tamil-wedding','botanical','birthday','housewarming'])
 export function validateDetails(value: unknown, allowRetired = false): InvitationData {
   if (!value || typeof value !== 'object') throw new Error('Invitation details are required.')
   const d = value as InvitationData

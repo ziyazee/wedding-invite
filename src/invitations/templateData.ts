@@ -169,6 +169,28 @@ templateInvitationData[23] = {
   ],
 }
 
+templateInvitationData[24] = {
+  ...examples[1],
+  template: 24,
+  groom: 'Zayd',
+  bride: 'Hana',
+  brideFirst: true,
+  date: '2027-12-18',
+  time: '13:30',
+  venue: 'The Limestone Orangery, Childerley Gardens',
+  address: 'Dry Drayton, Cambridge',
+  groomFamily: 'Dr. Tariq Al-Mansoor\nMrs. Nadia Al-Mansoor',
+  brideFamily: 'Mr. Yusuf Siddiqui\nMrs. Maryam Siddiqui',
+  message: 'May Allah bless you both, shower His blessings upon you both, and unite you both in goodness.',
+  dressCode: 'In the colours of the garden: olive, ivory and sand',
+  giftNote: 'Your duas and your presence are the most treasured gifts.',
+  events: [
+    { id: 'mehndi', title: 'Mehndi & Garden Tea', date: '2027-12-17', time: '14:30', venue: 'The Drawing Room, Madingley Hall', address: 'Madingley, Cambridge', map: '' },
+    { id: 'nikah', title: 'The Nikah Ceremony', date: '2027-12-18', time: '13:30', venue: 'The Limestone Orangery, Childerley Gardens', address: 'Dry Drayton, Cambridge', map: '' },
+    { id: 'walima', title: 'Walima Dinner', date: '2027-12-19', time: '18:00', venue: 'The Glasshouse, Barton Manor', address: 'Grantchester Road, Cambridge', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }
