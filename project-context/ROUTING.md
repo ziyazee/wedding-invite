@@ -43,6 +43,7 @@ Source: `src/App.tsx`
 | `/tamil-wedding` | `TamilWeddingPreview` | Tamil Wedding (template 23, inactive until its catalog migration is applied) |
 | `/botanical` | `BotanicalPreview` | Botanical (template 24, inactive until its catalog migration is applied) |
 | `/muslim-royal` | `MuslimRoyalPreview` | Muslim Royal (template 25, inactive until its catalog migration is applied) |
+| `/punjabi-wedding` | `PunjabiWeddingPreview` | Punjabi Wedding (template 26, inactive until its catalog migration is applied) |
 | `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
 
 ## Testing Template Routes
