@@ -287,6 +287,10 @@ Standalone iframe designs commonly use `index.html`, `interactions.js`, `interac
 
 `src/experimental-template/punjabi-wedding/` (prefix `pb`, "Bagh-e-Anand"), preview route `/punjabi-wedding`. A sunlit Anand Karaj: a rose-draped golden pavilion on a palace lawn, pearl-ivory and rosewater silk, Ik Onkar. Video opening (`assets/opening.mp4`, the experimental `?opening=image` toggle still works) with its own `assets/music.mp3`. Orders render through `PunjabiWeddingOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t26.*`). Dress and gift notes sit after the celebrations timeline, because the closing text overlays the pavilion scene. Distinct from Punjabi Heritage (template 21). Migration `202612030006_add_punjabi_wedding_template.sql` inserts the row with `is_active=false`.
 
+## Royal Hindu (template 27)
+
+`src/experimental-template/royal-hindu/` (prefix `rh`, "Shubh Vivah"), preview route `/royal-hindu`. A pan-Indian royal Hindu wedding: a sandstone torana over a lotus sarovar at godhuli, in painted planes that separate in depth on scroll. Image opening (three planes), no default music. Orders render through `RoyalHinduOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t27.*`). Shri Ganeshaya Namah, the Rigveda verse and the closing mangalam stay as design copy; the family place line has no order field and is hidden on orders; family cards list the mother first. On orders the celebrations subtitle drops the sample's "Five … by the lotus lake". Dress and gift notes sit after the pavilions. `assets/raw/` holds unprocessed source images that nothing imports. Migration `202612030007_add_royal_hindu_template.sql` inserts the row with `is_active=false`.
+
 ## Design 18
 
 - Mandap at Dusk uses `/design18/scratch.png` as the scratchable canvas coating in `HeartDateReveal`, revealing the entered wedding date beneath. Its transparent silhouette masks the card; scratching 40% reveals the rest, with the existing tap alternative and confetti preserved. Other templates retain their original coating.

@@ -1,0 +1,219 @@
+/* Celebrations — pavilion cards: bandhanwar across the top, kamal sprays below, ashtadala date plaque. */
+
+.rh-celebrations {
+  background: linear-gradient(to bottom, var(--rh-bg), var(--rh-bg-elevated) 30%, var(--rh-bg) 100%);
+}
+.rh-celebrations__head {
+  margin-bottom: 52px;
+  max-width: 420px;
+}
+.rh-celebrations__head .rh-eyebrow { margin-bottom: 6px; }
+.rh-celebrations__title {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(32px, 9.4vw, 44px);
+  line-height: 1.6;
+  color: var(--rh-alta);
+}
+.rh-celebrations__sub {
+  margin: 8px 0 0;
+  font-family: var(--rh-font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--rh-text-muted);
+}
+
+.rh-pavilions {
+  width: 100%;
+  max-width: 420px;
+}
+/* Dress code and gift note (catalogue orders only), below the pavilions. */
+.rh-celebrations__notes {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+.rh-celebrations__note {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rh-celebrations__note .rh-eyebrow {
+  margin-bottom: 6px;
+}
+.rh-pavilions__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rh-celebrations__rule {
+  margin: 30px 0;
+  overflow: visible;
+}
+
+.rh-pavilion {
+  position: relative;
+  width: 100%;
+  /* Top padding clears the bandhanwar bells; bottom padding clears the kamal sprays. */
+  padding: clamp(92px, 27vw, 118px) 26px 84px;
+  text-align: center;
+  background: var(--rh-bg-elevated);
+  border: 1.5px solid var(--rh-gold-bright);
+  box-shadow:
+    inset 0 0 0 5px var(--rh-bg-elevated),
+    inset 0 0 0 6px var(--rh-sindoor),
+    0 18px 40px -28px rgba(78, 38, 28, 0.45);
+}
+.rh-pavilion__toran {
+  position: absolute;
+  top: -6px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: auto;
+  pointer-events: none;
+}
+.rh-pavilion__corner {
+  position: absolute;
+  bottom: 4px;
+  width: 64px;
+  height: auto;
+  pointer-events: none;
+}
+.rh-pavilion__corner--l { left: 4px; }
+.rh-pavilion__corner--r { right: 4px; transform: scaleX(-1); }
+
+.rh-pavilion__plaque {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.rh-pavilion__plaque img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rh-pavilion__day,
+.rh-pavilion__month {
+  position: relative;
+  line-height: 1;
+}
+.rh-pavilion__day {
+  font-family: var(--rh-font-display);
+  font-weight: 500;
+  font-size: 25px;
+  font-variant-numeric: lining-nums;
+  color: var(--rh-alta);
+}
+.rh-pavilion__month {
+  margin-top: 2px;
+  font-family: var(--rh-font-caps);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: var(--rh-gold);
+}
+.rh-pavilion__title {
+  margin: 0;
+  font-family: var(--rh-font-display);
+  font-weight: 500;
+  font-size: clamp(22px, 6.4vw, 27px);
+  line-height: 1.2;
+  color: var(--rh-alta);
+  overflow-wrap: anywhere;
+}
+.rh-pavilion__when {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: var(--rh-text-muted);
+}
+.rh-pavilion__time {
+  margin: 2px 0 0;
+  font-family: var(--rh-font-caps);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--rh-sindoor);
+}
+.rh-pavilion__motif {
+  display: block;
+  width: min(66%, 230px);
+  height: auto;
+  margin: 18px auto 6px;
+  pointer-events: none;
+}
+.rh-pavilion__venue {
+  margin: 14px 0 0;
+  font-family: var(--rh-font-display);
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--rh-text);
+  overflow-wrap: anywhere;
+}
+.rh-pavilion__address {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--rh-text-muted);
+  overflow-wrap: anywhere;
+}
+.rh-pavilion__desc {
+  margin: 12px 0 0;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--rh-text-soft);
+}
+
+.rh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  /* keep pills clear of the bottom kamal sprays */
+  padding: 0 34px;
+}
+.rh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 1px solid var(--rh-line-strong);
+  border-radius: 999px;
+  background: var(--rh-bg-elevated);
+  color: var(--rh-text-soft);
+  font-family: var(--rh-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.rh-pill:hover {
+  background: var(--rh-sindoor);
+  border-color: var(--rh-sindoor);
+  color: var(--rh-ivory);
+}
+.rh-pill:focus-visible {
+  outline: 2px solid var(--rh-sindoor);
+  outline-offset: 2px;
+}
+.rh-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

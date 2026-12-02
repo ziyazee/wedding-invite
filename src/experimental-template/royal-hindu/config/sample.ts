@@ -1,0 +1,67 @@
+import type { WeddingData } from '../core'
+
+export const sampleWedding: WeddingData = {
+  couple: {
+    groomName: 'Raghav',
+    brideName: 'Devika',
+    groomFullName: 'Chi. Raghavendra',
+    brideFullName: 'Ayushmati Devika',
+    groomFather: 'Shri Harshvardhan Verma',
+    groomMother: 'Smt. Gayatri Verma',
+    brideFather: 'Shri Rajendra Sharma',
+    brideMother: 'Smt. Vasundhara Sharma',
+    groomParentLabel: 'Beloved son of',
+    brideParentLabel: 'Beloved daughter of',
+    groomPlace: 'Varanasi · Mumbai',
+    bridePlace: 'Jaipur · New Delhi',
+  },
+  weddingDate: '2027-02-12T18:15:00',
+  heading:
+    'With the divine grace of Shri Ganesha and the cherished blessings of our revered elders, we joyfully invite you to grace the auspicious wedding celebrations of',
+  blessing: 'May the lamps of this evening light a lifetime of love, dharma and togetherness for the two of them.',
+  personalNote: 'Your presence and blessings are our greatest gift.',
+  celebrations: [
+    {
+      id: 'ganesh-puja',
+      title: 'Ganesh Puja & Tilak',
+      date: '2027-02-09',
+      time: '10:30 AM',
+      venue: 'The Sheesh Mahal Courtyard, Suryagarh Palace',
+      address: 'Lake Pichola Road, Udaipur, Rajasthan',
+      description: 'Invoking Vighnaharta and welcoming the union with tilak and akshat.',
+    },
+    {
+      id: 'haldi-mehendi',
+      title: 'Haldi & Mehendi',
+      date: '2027-02-10',
+      time: '11:00 AM onwards',
+      venue: 'The Champa Bagh Lawns',
+      address: 'Suryagarh Palace, Lake Pichola Road, Udaipur',
+    },
+    {
+      id: 'sangeet',
+      title: 'Sangeet Sandhya',
+      date: '2027-02-10',
+      time: '7:30 PM onwards',
+      venue: 'The Durbar Hall',
+      address: 'Suryagarh Palace, Lake Pichola Road, Udaipur',
+    },
+    {
+      id: 'vivah',
+      title: 'Baraat, Varmala & Shubh Muhurat Vivah',
+      date: '2027-02-12',
+      time: 'Baraat 4:30 PM · Muhurat 6:15 PM',
+      venue: 'The Padma-Sarovar Courtyard & Kalyana Mandapa',
+      address: 'Suryagarh Palace, Lake Pichola Road, Udaipur',
+      startsAt: '2027-02-12T16:30',
+    },
+    {
+      id: 'ashirwad',
+      title: 'Ashirwad & Royal Reception',
+      date: '2027-02-13',
+      time: '7:30 PM onwards',
+      venue: 'The Lakeside Sarovar Terrace',
+      address: 'Suryagarh Palace, Lake Pichola Road, Udaipur',
+    },
+  ],
+}

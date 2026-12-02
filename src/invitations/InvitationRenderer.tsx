@@ -39,6 +39,7 @@ const TamilWeddingOrder = lazy(() => import('../experimental-template/tamil-wedd
 const BotanicalOrder = lazy(() => import('../experimental-template/botanical').then(module => ({ default: module.BotanicalOrder })))
 const MuslimRoyalOrder = lazy(() => import('../experimental-template/muslim-royal').then(module => ({ default: module.MuslimRoyalOrder })))
 const PunjabiWeddingOrder = lazy(() => import('../experimental-template/punjabi-wedding').then(module => ({ default: module.PunjabiWeddingOrder })))
+const RoyalHinduOrder = lazy(() => import('../experimental-template/royal-hindu').then(module => ({ default: module.RoyalHinduOrder })))
 const KeralaDawnOrder = lazy(() => import('../experimental-template/kerala-dawn').then(module => ({ default: module.KeralaDawnOrder })))
 const OrderFrameInvitation = lazy(() => import('./OrderFrameInvitation'))
 const DesignedByFooter = lazy(() => import('./components/DesignedByFooter'))
@@ -114,6 +115,7 @@ function renderTemplate(details: InvitationData, animatedDetails: InvitationData
   if (template === 24) return <TextLayoutLayer details={details} layout={details.textOverrides}><BotanicalOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
   if (template === 25) return <TextLayoutLayer details={details} layout={details.textOverrides}><MuslimRoyalOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
   if (template === 26) return <TextLayoutLayer details={details} layout={details.textOverrides}><PunjabiWeddingOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
+  if (template === 27) return <TextLayoutLayer details={details} layout={details.textOverrides}><RoyalHinduOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
 
   // Standalone page component (no SiteFonts or TextLayoutLayer)
   if (template === 1) return <RoyalGrace />

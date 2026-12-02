@@ -183,7 +183,16 @@ function EditsWorkspace() {
           preview_url: '/punjabi-wedding',
           is_active: false,
         }]
-        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage, ...arabesqueNikah, ...tamilWedding, ...botanical, ...muslimRoyal, ...punjabiWedding].sort((a, b) => a.id - b.id))
+        const royalHindu = data.some(template => template.id === 27) ? [] : [{
+          id: 27,
+          template_code: 'royal-hindu',
+          name: 'Royal Hindu',
+          category: 'Hindu',
+          thumbnail_url: '/templates/royal-hindu/opening-far-sarovar.jpg',
+          preview_url: '/royal-hindu',
+          is_active: false,
+        }]
+        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage, ...arabesqueNikah, ...tamilWedding, ...botanical, ...muslimRoyal, ...punjabiWedding, ...royalHindu].sort((a, b) => a.id - b.id))
       }
     }).catch(fetchError => {
       if (!cancelled) setError(fetchError instanceof Error ? fetchError.message : 'Could not load templates.')

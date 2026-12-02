@@ -1,0 +1,191 @@
+/* Couple — lagna patrika: valance, two hashiya-bordered family cards and the gathbandhan between them. */
+
+.rh-couple {
+  padding-top: 48px;
+  padding-bottom: 104px;
+  background: linear-gradient(to bottom, var(--rh-bg) 0%, var(--rh-bg-elevated) 50%, var(--rh-bg) 100%);
+}
+.rh-couple__valance {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(100%, 640px);
+  height: auto;
+  margin: 0 auto 40px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.rh-couple__mandala {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  z-index: 0;
+  width: min(130vw, 620px);
+  margin-left: calc(min(130vw, 620px) / -2);
+  pointer-events: none;
+}
+.rh-couple__mandala svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.07;
+  fill: none;
+  stroke: var(--rh-sindoor);
+  stroke-width: 0.6;
+}
+.rh-couple .rh-section__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.rh-couple__eyebrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 16px;
+}
+.rh-couple__eyebrow .rh-deva {
+  font-size: clamp(30px, 9vw, 38px);
+  line-height: 1.5;
+  color: var(--rh-sindoor);
+}
+.rh-couple__eyebrow-en {
+  font-family: var(--rh-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--rh-gold);
+}
+.rh-couple__heading {
+  margin: 0 0 84px;
+  font-family: var(--rh-font-display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--rh-text-soft);
+}
+
+/* Silk-ivory card, double Rajput hashiya: sindoor outer rule, gold inner rule. */
+.rh-family {
+  position: relative;
+  width: 100%;
+  padding: 72px 30px 64px;
+  background: var(--rh-bg-elevated);
+  border: 1.5px solid var(--rh-sindoor);
+  box-shadow:
+    inset 0 0 0 5px var(--rh-bg-elevated),
+    inset 0 0 0 6px var(--rh-gold-bright),
+    0 18px 40px -28px rgba(78, 38, 28, 0.45);
+}
+.rh-family__crest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 16px);
+  width: min(74%, 270px);
+  height: auto;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.rh-family__corner {
+  position: absolute;
+  width: 58px;
+  height: auto;
+  pointer-events: none;
+}
+.rh-family__corner--tl { top: 3px; left: 3px; }
+.rh-family__corner--tr { top: 3px; right: 3px; transform: scaleX(-1); }
+.rh-family__corner--bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
+.rh-family__corner--br { bottom: 3px; right: 3px; transform: scale(-1, -1); }
+.rh-family__name {
+  margin: 0;
+  font-family: var(--rh-font-display);
+  font-weight: 500;
+  font-size: clamp(27px, 7.6vw, 34px);
+  line-height: 1.15;
+  color: var(--rh-alta);
+  overflow-wrap: anywhere;
+}
+.rh-family__label {
+  margin: 14px 0 10px;
+  font-family: var(--rh-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--rh-gold);
+}
+.rh-family__parent {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--rh-text);
+  overflow-wrap: anywhere;
+}
+.rh-family__amp {
+  margin: 0;
+  font-family: var(--rh-font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--rh-sindoor);
+}
+.rh-family__place {
+  margin: 16px 0 0;
+  font-family: var(--rh-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rh-text-dim);
+}
+
+/* The bond: a twin silk thread (gold and sindoor) through the gathbandhan knot. */
+.rh-couple__bond {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 104px;
+}
+.rh-couple__thread {
+  display: block;
+  overflow: visible;
+}
+.rh-couple__thread--out { margin-top: 18px; }
+.rh-couple__thread .rh-draw { stroke-width: 1.4; }
+.rh-couple__thread .rh-draw--sindoor { stroke: var(--rh-sindoor); }
+.rh-couple__knot {
+  position: relative;
+  width: min(86%, 320px);
+  margin-top: -14px;
+}
+.rh-couple__knot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rh-couple__verse {
+  margin-top: 18px;
+}
+.rh-couple__shloka {
+  margin: 0;
+  font-size: 19px;
+  color: var(--rh-sindoor);
+}
+.rh-couple__gloss {
+  margin: 8px 0 0;
+  font-family: var(--rh-font-display);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--rh-text-soft);
+}
+.rh-couple__cite {
+  margin: 8px 0 0;
+  font-family: var(--rh-font-caps);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rh-text-dim);
+}
