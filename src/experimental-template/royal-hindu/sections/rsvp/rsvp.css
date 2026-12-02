@@ -1,0 +1,172 @@
+/* RSVP — swagatam tableau over a silk patrika sheet with a scalloped gota border. */
+
+.rh-rsvp {
+  padding-top: 72px;
+  background: linear-gradient(to bottom, var(--rh-bg), var(--rh-bg-deep));
+}
+.rh-rsvp__tableau {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 400px);
+  margin: 0 auto 18px;
+}
+.rh-rsvp__tableau img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rh-rsvp__eyebrow {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: var(--rh-sindoor);
+}
+.rh-rsvp .rh-title {
+  font-size: clamp(28px, 8vw, 38px);
+}
+.rh-rsvp__lede {
+  margin: 14px 0 40px;
+  font-family: var(--rh-font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--rh-text-soft);
+}
+
+/* Chanderi silk sheet; the gota-patti scallops are a radial-gradient edge just inside the border. */
+.rh-sheet {
+  position: relative;
+  padding: 40px 28px 34px;
+  text-align: left;
+  background:
+    radial-gradient(circle at 50% 0, var(--rh-gold-dim) 0 3px, transparent 3.5px) 0 10px / 14px 7px repeat-x,
+    radial-gradient(circle at 50% 100%, var(--rh-gold-dim) 0 3px, transparent 3.5px) 0 calc(100% - 10px) / 14px 7px repeat-x,
+    var(--rh-bg-elevated);
+  border: 1.5px solid var(--rh-gold-bright);
+  box-shadow:
+    inset 0 0 0 5px var(--rh-bg-elevated),
+    inset 0 0 0 6px var(--rh-line-strong),
+    0 22px 48px -30px rgba(78, 38, 28, 0.5);
+}
+.rh-sheet__corner {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.rh-sheet__corner--tl { top: 8px; left: 8px; }
+.rh-sheet__corner--tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.rh-sheet__corner--bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.rh-sheet__corner--br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+.rh-form {
+  position: relative;
+  display: grid;
+  gap: 26px;
+}
+.rh-field {
+  display: grid;
+  gap: 8px;
+}
+.rh-field__label {
+  font-family: var(--rh-font-caps);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rh-gold);
+}
+.rh-input {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rh-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rh-text);
+  font: inherit;
+  font-size: 18px;
+  transition: border-color 0.3s;
+}
+.rh-input::placeholder { color: var(--rh-text-dim); }
+.rh-input:focus {
+  outline: none;
+  border-bottom-color: var(--rh-sindoor);
+}
+.rh-input:focus-visible { box-shadow: 0 1px 0 0 var(--rh-sindoor); }
+select.rh-input option {
+  background: var(--rh-bg-elevated);
+  color: var(--rh-text);
+}
+.rh-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.rh-btn {
+  padding: 14px 10px;
+  border: 1px solid var(--rh-gold);
+  border-radius: var(--rh-radius);
+  background: transparent;
+  color: var(--rh-text-soft);
+  font-family: var(--rh-font-caps);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.rh-btn:hover:not(:disabled),
+.rh-btn.is-active {
+  background: var(--rh-sindoor);
+  border-color: var(--rh-sindoor);
+  color: var(--rh-ivory);
+}
+.rh-btn:focus-visible {
+  outline: 2px solid var(--rh-sindoor);
+  outline-offset: 3px;
+}
+.rh-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Kumkum seal: sindoor field with a gold hairline just inside. */
+.rh-btn--seal {
+  margin-top: 4px;
+  padding: 16px 12px;
+  background: var(--rh-sindoor);
+  border-color: var(--rh-alta);
+  box-shadow: inset 0 0 0 3px var(--rh-sindoor), inset 0 0 0 4px var(--rh-gold-dim);
+  color: var(--rh-ivory);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.rh-btn--seal:hover:not(:disabled) {
+  background: var(--rh-alta);
+}
+.rh-form__error {
+  margin: 0;
+  font-size: 16px;
+  text-align: center;
+  color: var(--rh-error);
+}
+.rh-rsvp__thanks {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 18px 8px;
+  text-align: center;
+}
+.rh-rsvp__thanks-title {
+  margin: 0;
+  font-family: var(--rh-font-display);
+  font-weight: 500;
+  font-size: 32px;
+  color: var(--rh-alta);
+}
+.rh-rsvp__diya {
+  width: 80px;
+  height: 64px;
+  overflow: visible;
+}
+.rh-rsvp__diya .rh-draw { stroke-width: 1.6; }
+.rh-rsvp__flame { fill: var(--rh-lamp); }

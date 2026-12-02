@@ -233,6 +233,27 @@ templateInvitationData[26] = {
   ],
 }
 
+templateInvitationData[27] = {
+  ...examples[1],
+  template: 27,
+  groom: 'Raghav',
+  bride: 'Devika',
+  date: '2027-02-12',
+  time: '18:15',
+  venue: 'The Padma-Sarovar Courtyard, Suryagarh Palace',
+  address: 'Lake Pichola Road, Udaipur, Rajasthan',
+  groomFamily: 'Shri Harshvardhan Verma\nSmt. Gayatri Verma',
+  brideFamily: 'Shri Rajendra Sharma\nSmt. Vasundhara Sharma',
+  message: 'May the lamps of this evening light a lifetime of love, dharma and togetherness for the two of them.',
+  dressCode: 'Royal Indian: silks and jewel tones',
+  giftNote: 'Your presence and blessings are our greatest gift.',
+  events: [
+    { id: 'haldi-mehendi', title: 'Haldi & Mehendi', date: '2027-02-10', time: '11:00', venue: 'The Champa Bagh Lawns', address: 'Suryagarh Palace, Udaipur', map: '' },
+    { id: 'sangeet', title: 'Sangeet Sandhya', date: '2027-02-10', time: '19:30', venue: 'The Durbar Hall', address: 'Suryagarh Palace, Udaipur', map: '' },
+    { id: 'vivah', title: 'Baraat, Varmala & Vivah', date: '2027-02-12', time: '18:15', venue: 'The Padma-Sarovar Courtyard', address: 'Suryagarh Palace, Udaipur', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }
