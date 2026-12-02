@@ -33,6 +33,7 @@ const TextLayoutLayer = lazy(() => import('./TextLayoutLayer'))
 const BloomNative = lazy(() => import('../pages/bloom/Bloom'))
 const RaabtaNative = lazy(() => import('../pages/raabta/Raabta'))
 const PearlNative = lazy(() => import('../pages/pearl/Pearl'))
+const KeralaDawnOrder = lazy(() => import('../experimental-template/kerala-dawn').then(module => ({ default: module.KeralaDawnOrder })))
 const OrderFrameInvitation = lazy(() => import('./OrderFrameInvitation'))
 const DesignedByFooter = lazy(() => import('./components/DesignedByFooter'))
 
@@ -100,6 +101,7 @@ function renderTemplate(details: InvitationData, animatedDetails: InvitationData
   if (template === 5) return <SecretGarden details={details} rsvpTarget={rsvpTarget} />
   if (template === 6) return <EmbroideredGarden details={details} rsvpTarget={rsvpTarget} />
   if (template === 19) return <PearlNative details={details} rsvpTarget={rsvpTarget} />
+  if (template === 20) return <TextLayoutLayer details={details} layout={details.textOverrides}><KeralaDawnOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
 
   // Standalone page component (no SiteFonts or TextLayoutLayer)
   if (template === 1) return <RoyalGrace />
