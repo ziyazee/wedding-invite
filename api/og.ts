@@ -25,6 +25,8 @@ async function previewAssets() {
  * in the clear column `left..left+width`. Vertical positions are in card px. */
 type CardTheme = {
   background: string
+  /** Optional 9:16 artwork panel at the right; the card backdrop fills the rest. */
+  panel?: { left: number; width: number }
   /** TTF/WOFF for the names; omitted themes use the bundled serif. */
   nameFont?: string
   nameSize: { max: number; min: number; scale: number }
@@ -78,6 +80,24 @@ const CARD_THEMES: Record<number, CardTheme> = {
     celebrations: { top: 488, size: 30, small: 24 },
     company: { top: 528, alone: 500, size: 24 },
   },
+  // Kerala Dawn: the lamp-lit mandapam from the opening film, shown as a whole 9:16 panel on the right.
+  20: {
+    background: 'public/templates/kerala-dawn/opening-lit.jpg',
+    panel: { left: 846, width: 354 },
+    nameSize: { max: 96, min: 44, scale: 900 },
+    left: 56,
+    width: 720,
+    backdrop: '#081713',
+    main: '#F5EFE0',
+    accent: '#E8B84A',
+    kicker: { top: 118, size: 20, spacing: 5 },
+    first: { top: 146, height: 110 },
+    joiner: { top: 258, height: 46, size: 40 },
+    second: { top: 302, height: 110 },
+    date: { top: 432, size: 26 },
+    celebrations: { top: 474, size: 24, small: 20 },
+    company: { top: 514, alone: 484, size: 20 },
+  },
 }
 
 async function themeAssets(theme: CardTheme) {
@@ -119,7 +139,10 @@ function themedCard(theme: CardTheme, text: CardText, background: string) {
     display: 'flex', width: '1200px', height: '630px', position: 'relative',
     backgroundColor: theme.backdrop, fontFamily: 'Invitation Serif',
   } },
-    el('img', { src: background, width: 1200, height: 630, style: { position: 'absolute', top: 0, left: 0 } }),
+    theme.panel
+      ? el('img', { src: background, width: theme.panel.width, height: 630, style: { position: 'absolute', top: 0, left: theme.panel.left, objectFit: 'cover' } })
+      : el('img', { src: background, width: 1200, height: 630, style: { position: 'absolute', top: 0, left: 0 } }),
+    theme.panel ? el('div', { style: { position: 'absolute', top: 0, left: theme.panel.left, width: 2, height: 630, backgroundColor: accent, opacity: 0.55 } }) : null,
     row(theme.kicker.top, {
       fontSize: theme.kicker.size, letterSpacing: `${theme.kicker.spacing}px`, color: accent,
     }, 'WE ARE GETTING MARRIED'),
@@ -142,9 +165,42 @@ function themedCard(theme: CardTheme, text: CardText, background: string) {
   )
 }
 
+/** Sample cards for public demo routes. They are not stored invitations, so no Supabase lookup runs. */
+type DemoCard = {
+  template: number
+  groom: string
+  bride: string
+  brideFirst: boolean
+  date: string
+  companyName: string
+  celebrations: string[]
+}
+
+const DEMO_CARDS = new Map<string, DemoCard>([
+  ['kerala-dawn', {
+    template: 20,
+    groom: 'Arjun',
+    bride: 'Meera',
+    brideFirst: false,
+    date: '2027-02-15',
+    companyName: 'Shaadi Invites',
+    celebrations: ['Nischayam', 'Mylanchi & Haldi', 'Vivaham (Muhurtham)', 'Sadhya'],
+  }],
+])
+
+/** `15 • 02 • 2027`, the card's date line. */
+function cardDate(iso: string): string {
+  const date = new Date(`${iso}T12:00:00Z`)
+  if (Number.isNaN(date.getTime())) return ''
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC',
+  }).format(date).replace(/\//g, ' • ')
+}
+
 async function renderPreview(req: Request) {
   const { searchParams } = new URL(req.url)
   const slug = searchParams.get('slug') ?? ''
+  const demo = DEMO_CARDS.get(searchParams.get('demo') ?? '')
   const supabaseUrl = process.env.VITE_SUPABASE_URL ?? ''
   const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY ?? ''
 
@@ -156,7 +212,15 @@ async function renderPreview(req: Request) {
   let weddingDate = ''
   let celebrationNames: string[] = []
 
-  if (slug && supabaseUrl && supabaseKey) {
+  if (demo) {
+    groom = demo.groom
+    bride = demo.bride
+    brideFirst = demo.brideFirst
+    template = demo.template
+    companyName = demo.companyName
+    celebrationNames = demo.celebrations
+    weddingDate = cardDate(demo.date)
+  } else if (slug && supabaseUrl && supabaseKey) {
     try {
       const rpc = slug.startsWith('test-invite/') ? 'get_test_published_invitation' : 'get_published_invitation'
       const r = await fetch(`${supabaseUrl}/rest/v1/rpc/${rpc}`, {
@@ -185,14 +249,7 @@ async function renderPreview(req: Request) {
           return dateOrder || timeOrder || (a.title || '').localeCompare(b.title || '', 'en', { sensitivity: 'base' })
         })
         celebrationNames = celebrationEvents.map((event: { title: string }) => event.title.trim())
-        if (det.date) {
-          const date = new Date(`${det.date}T12:00:00Z`)
-          if (!Number.isNaN(date.getTime())) {
-            weddingDate = new Intl.DateTimeFormat('en-GB', {
-              day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC',
-            }).format(date).replace(/\//g, ' • ')
-          }
-        }
+        if (typeof det.date === 'string' && det.date) weddingDate = cardDate(det.date)
       }
     } catch {
       // Keep a usable card if invitation data is temporarily unavailable.

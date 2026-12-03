@@ -11,6 +11,16 @@ type InvitationDetails = {
 
 type PublishedInvitation = { details?: InvitationDetails }
 
+/** Public demo routes have no published row, so crawlers get their card from the sample data in api/og. */
+const DEMO_PREVIEWS = new Map([
+  ['kerala-dawn', {
+    title: 'Kerala Dawn wedding invitation | Shaadi Invites',
+    description: 'A Malayali Vivaham from lamp-lit river night to golden sunrise, with kasavu, mulla and brass nilavilakku.',
+    couple: 'Arjun & Meera',
+    image: '/api/og?demo=kerala-dawn&v=25',
+  }],
+])
+
 function invitationPath(requestUrl: URL): string | null {
   const host = requestUrl.hostname.toLowerCase()
   const suffix = '.shaadiinvites.in'
@@ -57,11 +67,66 @@ function formattedDate(value?: string): string {
   }).format(date)
 }
 
+type PreviewCard = {
+  title: string
+  description: string
+  couple: string
+  siteName: string
+  canonical: string
+  image: string
+}
+
+function previewResponse({ title, description, couple, siteName, canonical, image }: PreviewCard): Response {
+  return new Response(`<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(description)}">
+    <link rel="canonical" href="${escapeHtml(canonical)}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="${escapeHtml(siteName)}">
+    <meta property="og:title" content="${escapeHtml(title)}">
+    <meta property="og:description" content="${escapeHtml(description)}">
+    <meta property="og:url" content="${escapeHtml(canonical)}">
+    <meta property="og:image" content="${escapeHtml(image)}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Wedding invitation for ${escapeHtml(couple)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${escapeHtml(title)}">
+    <meta name="twitter:description" content="${escapeHtml(description)}">
+    <meta name="twitter:image" content="${escapeHtml(image)}">
+  </head>
+  <body><p>${escapeHtml(description)}</p><a href="${escapeHtml(canonical)}">Open the invitation</a></body>
+</html>`, {
+    headers: {
+      'Cache-Control': 'public, max-age=300, s-maxage=300',
+      'Content-Type': 'text/html; charset=utf-8',
+      'Vary': 'User-Agent',
+    },
+  })
+}
+
 export default async function proxy(request: Request): Promise<Response | undefined> {
   const userAgent = request.headers.get('user-agent') || ''
   if (!/WhatsApp|facebookexternalhit|Facebot/i.test(userAgent)) return undefined
 
   const url = new URL(request.url)
+  const demo = DEMO_PREVIEWS.get(url.pathname.replace(/^\/+|\/+$/g, ''))
+  if (demo) {
+    return previewResponse({
+      title: demo.title,
+      description: demo.description,
+      couple: demo.couple,
+      siteName: 'Shaadi Invites',
+      canonical: url.href,
+      image: new URL(demo.image, url.origin).href,
+    })
+  }
+
   const path = invitationPath(url)
   const supabaseUrl = process.env.VITE_SUPABASE_URL
   const anonKey = process.env.VITE_SUPABASE_ANON_KEY
@@ -91,40 +156,16 @@ export default async function proxy(request: Request): Promise<Response | undefi
     const venue = details.venue?.trim()
     const invitationMessage = details.message?.trim()
     const description = invitationMessage || `Join ${couple} for their wedding${date ? ` on ${date}` : ''}${venue ? ` at ${venue}` : ''}.`
-    const image = new URL(`/api/og?slug=${encodeURIComponent(path)}&v=24`, url.origin).href
+    const image = new URL(`/api/og?slug=${encodeURIComponent(path)}&v=25`, url.origin).href
     const title = `${couple} are getting married!`
-    const canonical = url.href
 
-    return new Response(`<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(description)}">
-    <link rel="canonical" href="${escapeHtml(canonical)}">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="${escapeHtml(details.companyName?.trim() || 'Shaadi Invites')}">
-    <meta property="og:title" content="${escapeHtml(title)}">
-    <meta property="og:description" content="${escapeHtml(description)}">
-    <meta property="og:url" content="${escapeHtml(canonical)}">
-    <meta property="og:image" content="${escapeHtml(image)}">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Wedding invitation for ${escapeHtml(couple)}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${escapeHtml(title)}">
-    <meta name="twitter:description" content="${escapeHtml(description)}">
-    <meta name="twitter:image" content="${escapeHtml(image)}">
-  </head>
-  <body><p>${escapeHtml(description)}</p><a href="${escapeHtml(canonical)}">Open the invitation</a></body>
-</html>`, {
-      headers: {
-        'Cache-Control': 'public, max-age=300, s-maxage=300',
-        'Content-Type': 'text/html; charset=utf-8',
-        'Vary': 'User-Agent',
-      },
+    return previewResponse({
+      title,
+      description,
+      couple,
+      siteName: details.companyName?.trim() || 'Shaadi Invites',
+      canonical: url.href,
+      image,
     })
   } catch {
     return undefined
