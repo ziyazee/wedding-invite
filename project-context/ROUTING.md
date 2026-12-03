@@ -47,6 +47,7 @@ Source: `src/App.tsx`
 | `/royal-hindu` | `RoyalHinduPreview` | Royal Hindu (template 27, inactive until its catalog migration is applied) |
 | `/santorini-blue` | `SantoriniBluePreview` | Santorini Blue (template 28, inactive until its catalog migration is applied) |
 | `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
+| `/darwaza` | `Darwaza` (`src/pages/darwaza/`) | Darwaza (template 29, live once `202612040001` is applied) |
 
 ## Testing Template Routes
 

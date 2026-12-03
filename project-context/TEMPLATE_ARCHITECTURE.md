@@ -11,6 +11,7 @@ Templates that use shared components from `src/invitations/components/`:
 | 1 | Royal Grace | `src/pages/MohadRahma.tsx` | Migrated, verification pending |
 | 2 | Majestic | `src/pages/majestic/Majestic.tsx` | Migrated, verification pending |
 | 5 | Secret Garden | `src/pages/secret-garden/SecretGarden.tsx` | Migrated |
+| 29 | Darwaza | `src/pages/darwaza/Darwaza.tsx` | New native build; see PROJECT_CONTEXT.md |
 
 **Component contract:**
 ```tsx

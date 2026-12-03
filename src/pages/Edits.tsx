@@ -201,7 +201,16 @@ function EditsWorkspace() {
           preview_url: '/santorini-blue',
           is_active: false,
         }]
-        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage, ...arabesqueNikah, ...tamilWedding, ...botanical, ...muslimRoyal, ...punjabiWedding, ...royalHindu, ...santoriniBlue].sort((a, b) => a.id - b.id))
+        const darwaza = data.some(template => template.id === 29) ? [] : [{
+          id: 29,
+          template_code: 'darwaza',
+          name: 'Darwaza',
+          category: 'Muslim',
+          thumbnail_url: '/templates/darwaza/door-left.jpg',
+          preview_url: '/darwaza',
+          is_active: true,
+        }]
+        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage, ...arabesqueNikah, ...tamilWedding, ...botanical, ...muslimRoyal, ...punjabiWedding, ...royalHindu, ...santoriniBlue, ...darwaza].sort((a, b) => a.id - b.id))
       }
     }).catch(fetchError => {
       if (!cancelled) setError(fetchError instanceof Error ? fetchError.message : 'Could not load templates.')

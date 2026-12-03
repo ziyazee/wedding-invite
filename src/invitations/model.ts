@@ -2,7 +2,7 @@ import { readTextLayout } from './textLayout.ts'
 import type { TextLayout } from './textLayout.ts'
 import { catalogMusicPath, isCatalogMusic } from './musicCatalog.ts'
 
-export const TEMPLATE_DISPLAY_ORDER: Record<number, number> = { 2:1, 6:2, 13:3, 14:4, 7:5, 5:6, 1:7, 3:8, 15:9, 4:10, 16:11, 17:12, 18:13, 19:14, 20:15, 21:16, 22:17, 23:18, 24:19, 25:20, 26:21, 27:22, 28:23 }
+export const TEMPLATE_DISPLAY_ORDER: Record<number, number> = { 2:1, 6:2, 13:3, 14:4, 7:5, 5:6, 1:7, 3:8, 15:9, 4:10, 16:11, 17:12, 18:13, 19:14, 20:15, 21:16, 22:17, 23:18, 24:19, 25:20, 26:21, 27:22, 28:23, 29:24 }
 export const designs = [
   { id: 1, name: 'Royal Grace', description: 'Sage and ivory stationery with pearls and delicate botanical relief.', route: '/royal-grace', image: '/templates/royal-grace/opening-poster.jpg', color: '#8b9274' },
   { id: 2, name: 'Majestic', description: 'Pearl accents, chandeliers and grand garden scenes.', route: '/majestic', image: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg', color: '#e9dfca' },
@@ -32,6 +32,7 @@ export const designs = [
   { id: 26, name: 'Punjabi Wedding', description: 'An Anand Karaj under a rose-draped golden pavilion on a sunlit lawn, opening on a short film.', route: '/punjabi-wedding', image: '/templates/punjabi-wedding/opening-poster.jpg', color: '#fdf6f4' },
   { id: 27, name: 'Royal Hindu', description: 'A carved sandstone torana over a lotus lake and palace ghats at dusk, painted in layers that part as you scroll.', route: '/royal-hindu', image: '/templates/royal-hindu/opening-far-sarovar.jpg', color: '#f6ecda' },
   { id: 28, name: 'Santorini Blue', description: 'A watercolour Santorini destination wedding: whitewashed lanes, blue domes, bougainvillea and the Aegean.', route: '/santorini-blue', image: '/templates/santorini-blue/opening-caldera-scene.jpg', color: '#faf8f3' },
+  { id: 29, name: 'Darwaza', description: 'Golden palace doors swing open on black-and-gold plaques, hanging lanterns and oud smoke, with Quranic verses and a countdown.', route: '/darwaza', image: '/templates/darwaza/door-left.jpg', color: '#0d0b07' },
 ] as const
 export interface WeddingMoment { id: string; time: string; title: string; description: string; location: string }
 /** `time` stays a clock value (an estimate when the invitation only words it)
@@ -135,7 +136,7 @@ export function companyPreviewUrl(companySlug: string): string {
   }
   return `https://${companySlug}.shaadiinvites.in/preview`
 }
-export const reservedSlugs = new Set(['assets','images','fonts','dashboard','client','admin','login','create','preview','invite','newdesign','royal-grace','api','arjunmeera','rohankavya','aarongrace','danielsarah','vikramananya','nikhiladiti','embroidered-garden','secret-garden','majestic','bloom','the-artful-love-story','arjunbhavana','a-timeless-union','mandap-at-dusk','maroon-letter','emerald-parchment','royal-jodhpur','destination-wedding','raabta','qubool','blossom-and-oud','noor','sunehri','yasmin','maitri','kiran','ivory-arch','mangal','gulabi-mandap','viah','tajmahal','kerala','pearl','kerala-dawn','punjabi-heritage','arabesque-nikah','tamil-wedding','botanical','muslim-royal','punjabi-wedding','royal-hindu','santorini-blue','birthday','housewarming'])
+export const reservedSlugs = new Set(['assets','images','fonts','dashboard','client','admin','login','create','preview','invite','newdesign','royal-grace','api','arjunmeera','rohankavya','aarongrace','danielsarah','vikramananya','nikhiladiti','embroidered-garden','secret-garden','majestic','bloom','the-artful-love-story','arjunbhavana','a-timeless-union','mandap-at-dusk','maroon-letter','emerald-parchment','royal-jodhpur','destination-wedding','raabta','qubool','blossom-and-oud','noor','sunehri','yasmin','maitri','kiran','ivory-arch','mangal','gulabi-mandap','viah','tajmahal','kerala','pearl','kerala-dawn','punjabi-heritage','arabesque-nikah','tamil-wedding','botanical','muslim-royal','punjabi-wedding','royal-hindu','santorini-blue','darwaza','birthday','housewarming'])
 export function validateDetails(value: unknown, allowRetired = false): InvitationData {
   if (!value || typeof value !== 'object') throw new Error('Invitation details are required.')
   const d = value as InvitationData

@@ -298,6 +298,14 @@ Standalone iframe designs commonly use `index.html`, `interactions.js`, `interac
 `src/experimental-template/santorini-blue/` (prefix `sb`), preview route `/santorini-blue`. A watercolour Santorini destination wedding: whitewashed lanes, cobalt domes, bougainvillea and olive. Image opening behind a tap-to-open cover plaque; default music is the shared `/audios/general/bloom-wedding.mp3`. Orders render through `SantoriniBlueOrder` with the shared `goldenOrder.ts` / `catalogText.tsx` adapter (text ids `t28.*`). Family plaques show the first name in script on the crest; the full-name line is hidden when it matches (always, on orders). Dress and gift notes sit after the event cards. `assets/raw/` and `tools/key_green.py` are source material, not imported. Migration `202612030008_add_santorini_blue_template.sql` inserts the row with `is_active=false`.
 
 ## Design 18
+## Darwaza (template 29)
+
+Native React, ported from a Lovable-built Nikah invite. Files: `src/pages/darwaza/{Darwaza.tsx, DarwazaRsvp.tsx, darwazaData.ts, Darwaza.css}` (CSS prefix `dw-`, scoped under `.darwaza`), assets in `public/templates/darwaza/` (WebP; `door-left.jpg` is the catalog thumbnail). Route `/darwaza` (sample data); orders render via `DarwazaNative` in `InvitationRenderer` without `TextLayoutLayer`. Text ids `t29.{section}.{field}`, events `t29.event-{id}.{field}`.
+
+Black-and-gold palette (Cinzel / Marcellus / Great Vibes / Amiri, loaded by `@import` in the CSS). Tap-to-open palace doors, then plaques: cover, invitation, one card per `events[]` (map button inside the card), countdown to the earliest event, Surah Ar-Rum verse, dua + closing, optional contact (the order's `companyName` / `companyPhone`, hidden when empty), own reply form, sign-off. Verses and dua are fixed Arabic text, editable via text overrides. Groom is first unless `brideFirst`. Music plays only from `details.music` (the source's track is not bundled). Source extras deliberately dropped: hashtag + logo, the venue photo, the per-person contact list, the Hijri date line.
+
+Migration `202612040001_add_darwaza_template.sql` inserts the row with `is_active=true` (straight into the main catalogue) and adds `'29'` to `rsvp_count_only_template()` (the reply sends a party count, never guest names). Not yet visually checked against the source in a browser.
+
 
 - Mandap at Dusk uses `/design18/scratch.png` as the scratchable canvas coating in `HeartDateReveal`, revealing the entered wedding date beneath. Its transparent silhouette masks the card; scratching 40% reveals the rest, with the existing tap alternative and confetti preserved. Other templates retain their original coating.
 

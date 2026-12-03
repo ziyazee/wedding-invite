@@ -37,4 +37,5 @@ export const INVITATION_VIEWPORT_THEMES: Readonly<Record<number, InvitationViewp
   26: { backgroundColor: '#FDF6F4', routes: ['/punjabi-wedding'] },
   27: { backgroundColor: '#F6ECDA', routes: ['/royal-hindu'] },
   28: { backgroundColor: '#FAF8F3', routes: ['/santorini-blue'] },
+  29: { backgroundColor: '#0D0B07', routes: ['/darwaza'] },
 }

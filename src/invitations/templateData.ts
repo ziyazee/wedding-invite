@@ -275,6 +275,26 @@ templateInvitationData[28] = {
   ],
 }
 
+templateInvitationData[29] = {
+  ...examples[1],
+  template: 29,
+  groom: 'Sheikh Mohammed Shariq',
+  bride: 'Ifra Ayesha',
+  date: '2026-12-27',
+  time: '11:30',
+  offset: '+05:30',
+  venue: 'Royal Palace, Ganjimutt',
+  address: 'Mangalore',
+  groomFamily: 'Mr Sheikh Abdul Samad\nMrs Khurshid Abdul Samad',
+  brideFamily: 'Mr Khan Mohammed Siraj',
+  message: '',
+  dressCode: '',
+  giftNote: '',
+  events: [
+    { id: 'nikah', title: 'Nikah', date: '2026-12-27', time: '11:30', venue: 'Royal Palace, Ganjimutt', address: 'Mangalore', map: '', note: 'Followed by Reception' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }
