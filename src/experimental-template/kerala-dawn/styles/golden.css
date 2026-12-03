@@ -219,6 +219,17 @@
   cursor: pointer;
   transition: border-color 0.3s, transform 0.3s;
 }
+/* Opening placement: same geometry as the reference entry videos (Design 15/17/18), which centres the
+   46px button on the AI mark in the video's lower-right corner. Absolute to the opening section. */
+.kd-music.kd-music--opening {
+  position: absolute;
+  top: auto;
+  right: calc(3% + 24px);
+  bottom: calc(7.2% - 5px);
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+}
 .kd-music:hover {
   border-color: var(--kd-gold-bright);
   transform: scale(1.05);

@@ -1,7 +1,7 @@
 /* Kerala Dawn — the generic renderer. Reads the config, looks each section up in the registry,
    and renders: [media] [particles] [section] [divider]. */
 
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ScrollTrigger } from './gsap'
 import { getSection } from './registry'
 import { theme as defaultTheme } from './theme'
@@ -112,10 +112,27 @@ export default function GoldenRenderer({ config, data, theme = defaultTheme, onR
     void document.fonts.ready.then(() => ScrollTrigger.refresh())
   }, [])
 
+  /* The opening carries its own music button over the video's AI mark; the floating corner button only
+     appears once the opening has scrolled mostly out of view, so there is never a second one on screen. */
+  const [showFloatingMusic, setShowFloatingMusic] = useState(false)
+  useEffect(() => {
+    const opening = document.querySelector('.kd-opening')
+    if (!opening || !('IntersectionObserver' in window)) {
+      setShowFloatingMusic(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowFloatingMusic(!entry.isIntersecting || entry.intersectionRatio < 0.35),
+      { threshold: [0, 0.35, 1] },
+    )
+    observer.observe(opening)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <ThemeRoot theme={theme}>
       {config.music ? <audio {...audioProps} /> : null}
-      <MusicButton music={music} />
+      {showFloatingMusic ? <MusicButton music={music} /> : null}
       {entries.map((entry, index) => {
         const plugin = getSection(entry.section)
         if (!plugin) {

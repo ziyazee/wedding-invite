@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, MediaSlot, EASE } from '../../core'
 import type { SectionPlugin, SectionProps } from '../../core'
 import { CatalogText, useCatalogSection } from '../../../../invitations/catalogText'
+import MusicButton from '../../core/MusicButton'
 import OpeningDivider from './Divider'
 import './opening.css'
 
@@ -182,6 +183,9 @@ function Opening({ data, ctx }: SectionProps) {
         <span>Enter the Poomukham</span>
         <i />
       </div>
+
+      {/* Sits exactly over the AI mark in the video's lower-right corner. */}
+      <MusicButton music={ctx.music} placement="opening" />
     </section>
   )
 }
