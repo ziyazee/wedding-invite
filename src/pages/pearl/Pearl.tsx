@@ -5,6 +5,7 @@ import type { RsvpTarget } from '../../invitations/rsvp'
 import { EditableText, InvitationLayoutProvider } from '../../invitations/components/EditableText'
 import { InvitationSection } from '../../invitations/components/InvitationSection'
 import PearlRsvp from './PearlRsvp'
+import PearlConfetti from './PearlConfetti'
 import PearlScratch from './PearlScratch'
 import { downloadPearlCalendar } from './pearlCalendar'
 import {
@@ -282,9 +283,10 @@ function Cover({ data, started, onStart }: {
 
 /* -------- hero -------- */
 
-/** The small ornate monogram frame from `cover.webp`, in its 720x1280 pixels.
- * The film's last frame does not include it, so it is cut from the cover art
- * and fades up with the initials. */
+/** The small ornate monogram frame, in the film's 720x1280 pixels. The film's
+ * last frame does not include it; `mono-frame.webp` is its linework lifted
+ * from `cover.webp` on a transparent ground, so it sits on the film's cooler
+ * pearl without a patch, and fades up with the initials. */
 const MONO_FRAME = { x: 255, y: 228, w: 210, h: 292 }
 
 /** The opening film plays here and holds its last frame as the hero
@@ -308,7 +310,7 @@ function Hero({ data, headingLevel, video, started, textIn, onNearEnd, onEnded }
 
   return (
     <div className="relative">
-      {!started && <div aria-hidden="true" className="pl-mirror" style={artVar('opening.webp')} />}
+      {!started && <div aria-hidden="true" className="pl-mirror" style={artVar('opening-v2.webp')} />}
       <InvitationSection
         as="section"
         data-invite-section="hero"
@@ -322,7 +324,7 @@ function Hero({ data, headingLevel, video, started, textIn, onNearEnd, onEnded }
           muted
           playsInline
           preload="metadata"
-          poster={art('opening.webp')}
+          poster={art('opening-v2.webp')}
           aria-hidden="true"
           className="cd-clip"
           onTimeUpdate={event => {
@@ -331,8 +333,8 @@ function Hero({ data, headingLevel, video, started, textIn, onNearEnd, onEnded }
           }}
           onEnded={onEnded}
         >
-          <source src={art('opening-av1.webm')} type='video/webm; codecs="av01.0.05M.08"' />
-          <source src={art('opening.mp4')} type="video/mp4" />
+          <source src={art('opening-v2-av1.webm')} type='video/webm; codecs="av01.0.05M.08"' />
+          <source src={art('opening-v2.mp4')} type="video/mp4" />
         </video>
         <Heading className="sr-only">{data.bride_name} &amp; {data.groom_name}</Heading>
         <div
@@ -352,18 +354,12 @@ function Hero({ data, headingLevel, video, started, textIn, onNearEnd, onEnded }
             }}
           >
             <img
-              src={art('cover.webp')}
+              src={art('mono-frame.webp')}
               alt=""
               decoding="async"
-              width="720"
-              height="1280"
-              className="absolute block max-w-none"
-              style={{
-                left: `${(-MONO_FRAME.x / MONO_FRAME.w) * 100}%`,
-                top: `${(-MONO_FRAME.y / MONO_FRAME.h) * 100}%`,
-                width: `${(720 / MONO_FRAME.w) * 100}%`,
-                height: `${(1280 / MONO_FRAME.h) * 100}%`,
-              }}
+              width="316"
+              height="438"
+              className="absolute inset-0 block h-full w-full max-w-none"
             />
           </span>
           <CoverText {...anchorStyle(INK_ANCHORS.cover[0], brideFit)} seq={0} className="pl-mono pl-initial">
@@ -555,11 +551,6 @@ function Wording({ data }: { data: PearlFields }) {
               <span key={index} data-rise="" className="block">{value}</span>
             ),
           )}
-        {dateRange(data) && (
-          <div data-rise="">
-            <PearlScratch label="Save the date" value={dateRange(data)} />
-          </div>
-        )}
       </div>
     </InvitationSection>
   )
@@ -573,10 +564,16 @@ const COUNTDOWN_GRID = {
   colons: [391.5, 590, 778.5],
   labels: [291.5, 474.5, 663, 851.5],
 }
+/** The timer and its labels sit this much lower than authored, so the date
+ * revealed by the scratch card fits under the divider (~322..358). */
+const COUNTDOWN_DROP = 60
 
 function Countdown({ data }: { data: PearlFields }) {
   const next = firstEvent(data)
   const parts = usePearlCountdown(next.wedding_date, next.ceremony_time, data.offset)
+  const range = dateRange(data)
+  const [revealed, setRevealed] = useState(false)
+  const reveal = useCallback(() => setRevealed(true), [])
   const figures = 'pl-g font-bold lining-nums tabular-nums'
 
   return (
@@ -592,92 +589,60 @@ function Countdown({ data }: { data: PearlFields }) {
           Our Special Day
         </Fit>
       </h2>
-      <div role="timer" aria-label="Time until the celebrations">
-        {parts.map(([value, label], index) => (
-          <span key={label}>
-            <Fit
-              as="span"
-              top={405}
-              x={index === 0 ? COUNTDOWN_GRID.days : COUNTDOWN_GRID.centres[index - 1]}
-              right={index === 0}
-              size={110}
-              lh={1}
-              track={0.06}
-              className={figures}
-            >
-              {String(value).padStart(2, '0')}
-            </Fit>
-            {index > 0 && (
-              <Fit as="span" aria-hidden="true" top={394.7} x={COUNTDOWN_GRID.colons[index - 1]} size={120} lh={1}
-                className="pl-g font-bold">
-                :
+      <div
+        aria-hidden={revealed}
+        className={`pl-count-scratch absolute inset-x-0 flex justify-center ${revealed ? 'pl-off' : ''}`}
+        style={{ top: unit(420) }}
+      >
+        <PearlScratch onReveal={reveal} width={860} />
+      </div>
+      <div aria-hidden={!revealed} className={`pl-count-body ${revealed ? 'pl-on' : ''}`}>
+        {range && (
+          <Fit top={380} size={40} lh={1} track={0.2} className="pl-base font-bold uppercase">
+            {range}
+          </Fit>
+        )}
+        <div role="timer" aria-label="Time until the celebrations">
+          {parts.map(([value, label], index) => (
+            <span key={label}>
+              <Fit
+                as="span"
+                top={405 + COUNTDOWN_DROP}
+                x={index === 0 ? COUNTDOWN_GRID.days : COUNTDOWN_GRID.centres[index - 1]}
+                right={index === 0}
+                size={110}
+                lh={1}
+                track={0.06}
+                className={figures}
+              >
+                {String(value).padStart(2, '0')}
               </Fit>
-            )}
-            <Fit as="span" top={531} x={COUNTDOWN_GRID.labels[index]} size={30} lh={1.2} track={0.075}
-              className="pl-g font-medium uppercase">
-              {label}
-            </Fit>
-          </span>
-        ))}
+              {index > 0 && (
+                <Fit as="span" aria-hidden="true" top={394.7 + COUNTDOWN_DROP} x={COUNTDOWN_GRID.colons[index - 1]}
+                  size={120} lh={1} className="pl-g font-bold">
+                  :
+                </Fit>
+              )}
+              <Fit as="span" top={531 + COUNTDOWN_DROP} x={COUNTDOWN_GRID.labels[index]} size={30} lh={1.2}
+                track={0.075} className="pl-g font-medium uppercase">
+                {label}
+              </Fit>
+            </span>
+          ))}
+        </div>
+        <div data-rise="" className="absolute inset-x-0 flex justify-center" style={{ top: unit(660) }}>
+          <button
+            type="button"
+            onClick={() => downloadPearlCalendar(data)}
+            className={PILL}
+            style={{ width: unit(540), height: unit(104), fontSize: unit(34), letterSpacing: '0.12em', paddingLeft: '0.12em' }}
+          >
+            Add to calendar
+          </button>
+        </div>
       </div>
-      <div data-rise="" className="absolute inset-x-0 flex justify-center" style={{ top: unit(640) }}>
-        <button
-          type="button"
-          onClick={() => downloadPearlCalendar(data)}
-          className={PILL}
-          style={{ width: unit(560), height: unit(118), fontSize: unit(36), letterSpacing: '0.12em', paddingLeft: '0.12em' }}
-        >
-          Add to calendar
-        </button>
-      </div>
+      <PearlConfetti fire={revealed} />
     </Art>
-  )
-}
-
-/* -------- celebrations heading -------- */
-
-/** Heading part of `celebrations.webp` (crown ornament, title, ginkgo divider
- * ending ~770), in design units from its top. The cards themselves are not
- * shown here; each ceremony section has its own pill directly below. */
-const CELEBRATION_HEAD = { from: 0, to: 790 }
-
-function CelebrationsCut({ from, to, at }: { from: number; to: number; at: number }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute left-0 w-full overflow-hidden"
-      style={{ top: unit(at), height: unit(to - from), zIndex: -1 }}
-    >
-      <img
-        src={art('celebrations.webp')}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        width="1080"
-        height="1920"
-        className="pl-art"
-        style={{ top: unit(-from) }}
-      />
-    </div>
-  )
-}
-
-function CelebrationsHeading() {
-  return (
-    <InvitationSection
-      as="section"
-      data-invite-section="celebrations"
-      className="cd-fit pl-brown relative isolate overflow-hidden"
-      style={{ height: unit(CELEBRATION_HEAD.to - CELEBRATION_HEAD.from), backgroundColor: '#faf7f4' }}
-    >
-      <CelebrationsCut {...CELEBRATION_HEAD} at={0} />
-      <Fit as="h2" rise="down" top={217} x={531} size={172.7} lh={0.9004} className="pl-script">
-        Our<br />Celebrations
-      </Fit>
-      <Fit top={591} x={530.5} size={26.78} lh={1.4} track={0.25} className="pl-base font-bold uppercase pl-tan">
-        Please join us for
-      </Fit>
-    </InvitationSection>
   )
 }
 
@@ -689,6 +654,15 @@ function CelebrationsHeading() {
 const CEREMONY_CROP = 50
 const DETAIL_SHIFT = 4 - CEREMONY_CROP
 const DETAIL_TRACK = -0.07
+/** Top of the venue line in the celebration card (same frame as `line()`). */
+const VENUE_TOP = 1257 + DETAIL_SHIFT - 1 - 44.85 * 0.2 / 2
+/** `event.webp` is split between its ginkgo divider (~637..690) and the date
+ * row (calendar icon from ~810); everything below moves down by STAGE_GAP to
+ * make room for the stage art, so the icons stay beside their text. */
+const STAGE_SPLIT = 745
+const STAGE_W = 690
+const STAGE_H = (STAGE_W * 284) / 518
+const STAGE_GAP = Math.round(STAGE_H + 2 * 40)
 const PILL = 'pl-pill flex shrink-0 items-center justify-center font-serif font-semibold uppercase'
 const PILL_STYLE: CSSProperties = {
   width: unit(781),
@@ -737,6 +711,86 @@ const PILL_CARD = {
 const MAP_CARD_PX = 120
 const MAP_FOOTER_PX = MAP_CARD_PX
 
+/* Line-art stage (curtains, pillars, chandeliers, arch, dais, tables) drawn
+ * in a 518 x 284 frame. Strokes use currentColor, so the parent sets the ink. */
+const CURTAIN_MIRROR = 'matrix(-1 0 0 1 518 0)'
+
+function StageTable({ x, y, rx }: { x: number; y: number; rx: number }) {
+  const ry = rx * 0.32
+  return (
+    <g>
+      <ellipse cx={x} cy={y} rx={rx} ry={ry} />
+      <path d={`M${x - rx} ${y}V${y + 9}A${rx} ${ry} 0 0 0 ${x + rx} ${y + 9}V${y}`} />
+      <path d={`M${x} ${y - 2}V${y - 12}`} />
+      <circle cx={x} cy={y - 15} r={3.5} />
+    </g>
+  )
+}
+
+function VenueStage() {
+  const curtain = (
+    <>
+      <path d="M20 34C12 100 14 150 22 186" />
+      <path d="M86 34C80 100 82 150 90 186" />
+      <path d="M22 186Q56 196 90 186" />
+      <path d="M36 44Q30 112 37 180M52 44Q47 112 53 182M68 44Q63 112 69 182" />
+    </>
+  )
+  const pillar = (
+    <>
+      <rect x="148" y="84" width="16" height="96" />
+      <rect x="144" y="78" width="24" height="7" />
+      <rect x="144" y="178" width="24" height="6" />
+      <path d="M153 94V172M159 94V172" />
+    </>
+  )
+  const chandelier = (
+    <>
+      <path d="M156 34V46M150 58Q146 66 151 70M162 58Q166 66 161 70M156 60V72" />
+      <circle cx={156} cy={54} r={6} />
+      <circle cx={156} cy={75} r={2.5} />
+    </>
+  )
+
+  return (
+    <svg
+      viewBox="0 0 518 284"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className="block h-full w-full overflow-visible"
+    >
+      <path d="M14 30H504" />
+      <path d="M15 34Q45.5 46 76 34Q106.5 46 137 34Q167.5 46 198 34Q228.5 46 259 34Q289.5 46 320 34Q350.5 46 381 34Q411.5 46 442 34Q472.5 46 503 34" />
+      <g>{curtain}</g>
+      <g transform={CURTAIN_MIRROR}>{curtain}</g>
+      <g>{pillar}</g>
+      <g transform={CURTAIN_MIRROR}>{pillar}</g>
+      <g>{chandelier}</g>
+      <g transform={CURTAIN_MIRROR}>{chandelier}</g>
+      <path d="M258 34V52M244 66Q250 74 258 70Q266 74 272 66M258 70V84" />
+      <circle cx={258} cy={60} r={8} />
+      <circle cx={258} cy={90} r={4} />
+      <path d="M208 182V132Q208 98 258 96Q308 98 308 132V182" />
+      <path d="M216 182V134Q216 106 258 104Q300 106 300 134V182" />
+      <path d="M230 182V140Q230 122 258 120Q286 122 286 140V182M258 121V182" />
+      <path d="M178 180H338V189H178Z" />
+      <path d="M204 189L192 246M312 189L324 246" />
+      <path d="M258 192V246" strokeDasharray="2 4" />
+      <StageTable x={69} y={212} rx={29} />
+      <StageTable x={124} y={190} rx={24} />
+      <StageTable x={162} y={222} rx={24} />
+      <StageTable x={388} y={190} rx={19} />
+      <StageTable x={348} y={222} rx={28} />
+      <StageTable x={446} y={212} rx={28} />
+    </svg>
+  )
+}
+
 function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
   const date = parseDate(data[event.date] as string)
   const title = txt(evField(data, event, 'title'))
@@ -746,7 +800,7 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
   const address = txt(evField(data, event, 'address'))
   const mapQuery = [txt(evField(data, event, 'venue')), address].filter(Boolean).join(', ')
   const line = (size: number, track: number, top: number, left: number): CSSProperties => ({
-    top: unit(top + DETAIL_SHIFT),
+    top: unit(top + DETAIL_SHIFT + STAGE_GAP),
     left: unit(left),
     fontSize: unit(size),
     lineHeight: 1,
@@ -757,17 +811,38 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
     <Art
       section={event.key}
       file="event.webp"
-      h={1920 - CEREMONY_CROP}
+      h={1920 - CEREMONY_CROP + STAGE_GAP}
       crop={CEREMONY_CROP}
       className="pl-detail flex flex-col"
       style={{
-        paddingTop: unit(1257 + DETAIL_SHIFT - 1 - 44.85 * 0.2 / 2),
+        paddingTop: unit(VENUE_TOP + STAGE_GAP),
         paddingBottom: unit(203),
         paddingLeft: unit(390),
         paddingRight: unit(110),
       }}
     >
-      <span aria-hidden="true" className="pl-tile" style={{ top: unit(1920 - CEREMONY_CROP) }} />
+      <span aria-hidden="true" className="pl-tile" style={{ top: unit(1920 - CEREMONY_CROP + STAGE_GAP) }} />
+      <span
+        aria-hidden="true"
+        className="pl-tile"
+        style={{ top: unit(STAGE_SPLIT - CEREMONY_CROP), bottom: 'auto', height: unit(STAGE_GAP) }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute left-0 w-full overflow-hidden"
+        style={{ top: unit(STAGE_SPLIT - CEREMONY_CROP + STAGE_GAP), height: unit(1920 - STAGE_SPLIT), zIndex: -1 }}
+      >
+        <img
+          src={art('event.webp')}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width="1080"
+          height="1920"
+          className="pl-art"
+          style={{ top: unit(-STAGE_SPLIT) }}
+        />
+      </div>
       <div
         aria-hidden="true"
         className="pl-pill-card absolute overflow-hidden"
@@ -816,6 +891,19 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
       <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(48.59, 0.1499, 1064, 393)}>
         {formatClock(evField(data, event, 'time'))}
       </p>
+      <div
+        data-rise=""
+        aria-hidden="true"
+        className="pointer-events-none absolute pl-brown"
+        style={{
+          top: unit(STAGE_SPLIT - CEREMONY_CROP + (STAGE_GAP - STAGE_H) / 2),
+          left: unit((1080 - STAGE_W) / 2),
+          width: unit(STAGE_W),
+          height: unit(STAGE_H),
+        }}
+      >
+        <VenueStage />
+      </div>
       <div className="text-left">
         <Text
           as="p"
@@ -899,102 +987,6 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
   )
 }
 
-/* -------- verse -------- */
-
-function Verse({ data }: { data: PearlFields }) {
-  const arabic = txt(data.quran_arabic)
-  const translation = txt(data.quran_translation)
-  const reference = txt(data.quran_reference)
-  if ((!arabic && !translation) || !flag(data, 'show_verse')) return null
-
-  const arabicScale = 0.845
-  const dividerTop = 683
-  const topPad = 366.9 - lead(74.168, 1.93)
-  const translationTop = 875.4 - lead(47.496, 1.9)
-  const referenceTop = 1301 - lead(32.969, 1.4)
-
-  return (
-    <Art
-      section="verse"
-      file="verse.webp"
-      h={1530}
-      bg="#dccbbd"
-      className="pl-brown flex flex-col items-center text-center"
-      style={{
-        paddingTop: unit(topPad),
-        paddingBottom: unit(60),
-        paddingInline: unit(30),
-        ...(arabic && translation ? {} : { justifyContent: 'center' }),
-      }}
-    >
-      {arabic && (
-        <Text
-          as="p"
-          data-rise="down"
-          dir="rtl"
-          lang="ar"
-          className="pl-a"
-          field="verse.arabic"
-          label="Verse · Arabic"
-          style={{ fontSize: unit(74.168 * arabicScale), lineHeight: 1.93 / arabicScale, width: unit(1000) }}
-        >
-          {`"${arabic}"`}
-        </Text>
-      )}
-      <img
-        data-draw=""
-        src={art('divider.webp')}
-        alt=""
-        aria-hidden="true"
-        width="1020"
-        height="116"
-        className="block h-auto max-w-none shrink-0"
-        style={{
-          width: unit(1020),
-          marginTop: unit(arabic ? dividerTop - topPad - 2 * 74.168 * 1.93 : 0),
-        }}
-      />
-      {translation && (
-        <Text
-          as="p"
-          data-rise=""
-          className="italic pl-base"
-          field="verse.translation"
-          label="Verse · translation"
-          style={{
-            fontSize: unit(47.496),
-            lineHeight: 1.9,
-            letterSpacing: '0.01em',
-            marginTop: unit(translationTop - (dividerTop + 116)),
-            width: unit(935.8),
-          }}
-        >
-          {`"${translation}"`}
-        </Text>
-      )}
-      {reference && (
-        <Text
-          as="p"
-          data-rise=""
-          className="pl-base font-bold uppercase"
-          field="verse.reference"
-          label="Verse · reference"
-          style={{
-            fontSize: unit(32.969),
-            lineHeight: 1.4,
-            marginTop: unit(referenceTop - (translationTop + 4 * 47.496 * 1.9)),
-            letterSpacing: '0.34em',
-            paddingLeft: '0.34em',
-            marginLeft: unit(60),
-          }}
-        >
-          {reference}
-        </Text>
-      )}
-    </Art>
-  )
-}
-
 /* -------- respond -------- */
 
 function Respond({ rsvpHref, onRsvp }: { rsvpHref: string; onRsvp: () => void }) {
@@ -1048,38 +1040,63 @@ function Respond({ rsvpHref, onRsvp }: { rsvpHref: string; onRsvp: () => void })
 /* -------- closing -------- */
 
 function Closing({ data }: { data: PearlFields }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const marks = initials(data)
-  const [brideFit, groomFit] = useMonogramFit(ref, 'closing', marks)
-  const coupleSize = Math.min(
-    141.4,
-    856 / ((txt(data.bride_name) + txt(data.groom_name)).length * 0.44 + 1.25),
-  )
+  const title = txt(data.closing_title)
+  const line = txt(data.closing_line)
 
   return (
-    <Art as="footer" section="footer" file="closing.webp" bg="#526f83" className="pl-ivory">
-      <div ref={ref} aria-hidden="true">
-        <Fit rise="down" {...anchorStyle(INK_ANCHORS.closing[0], brideFit)} className="pl-mono pl-close-initial">
-          {marks[0]}
-        </Fit>
-        <Fit rise="down" {...anchorStyle(INK_ANCHORS.closing[1], groomFit)} className="pl-mono pl-close-initial">
-          {marks[1]}
-        </Fit>
-      </div>
-      {txt(data.closing_line) && (
-        <Fit top={830 - lead(33.98, 1.4)} x={538.5} size={33.98} lh={1.4} track={0.287}
-          className="pl-base uppercase pl-mist" field="footer.closing" label="Closing · line">
-          {txt(data.closing_line)}
-        </Fit>
+    <Art
+      as="footer"
+      section="footer"
+      file="verse.webp"
+      h={1360}
+      bg="#dccbbd"
+      className="pl-brown flex flex-col items-center justify-center text-center"
+      style={{
+        paddingTop: unit(340),
+        paddingBottom: unit(220),
+        paddingInline: unit(60),
+      }}
+    >
+      {title && (
+        <Text
+          as="h2"
+          data-rise="down"
+          className="pl-script"
+          field="footer.title"
+          label="Closing · title"
+          style={{ fontSize: unit(176), lineHeight: 1.05 }}
+        >
+          {title}
+        </Text>
       )}
-      <Fit top={1004 - lead(141.4, 1.472) + (141.4 - coupleSize) / 2} x={537} size={coupleSize} lh={1.472}
-        className="pl-script">
-        {txt(data.bride_name)} <span className="pl-g pl-close-amp">&amp;</span> {txt(data.groom_name)}
-      </Fit>
-      <Fit top={1004 + 141.4 * 1.472 - lead(35.38, 1.472) - 11} x={537} size={35.38} lh={1.472} track={0.313}
-        className="pl-base uppercase">
-        {dateRange(data)}
-      </Fit>
+      <img
+        data-draw=""
+        src={art('divider.webp')}
+        alt=""
+        aria-hidden="true"
+        width="1020"
+        height="116"
+        className="block h-auto max-w-none shrink-0"
+        style={{ width: unit(860), marginTop: unit(24) }}
+      />
+      {line && (
+        <Text
+          as="p"
+          data-rise=""
+          className="pl-base italic whitespace-pre-line pl-balance"
+          field="footer.closing"
+          label="Closing · line"
+          style={{
+            fontSize: unit(44),
+            lineHeight: 1.8,
+            letterSpacing: '0.01em',
+            marginTop: unit(40),
+            maxWidth: unit(860),
+          }}
+        >
+          {line}
+        </Text>
+      )}
     </Art>
   )
 }
@@ -1175,11 +1192,13 @@ export default function Pearl({ details, rsvpTarget, coverOpen = false, headingL
           <div aria-hidden={!open} style={open ? undefined : { visibility: 'hidden' }}>
             <Wording data={data} />
             <Countdown data={data} />
-            <CelebrationsHeading />
             {activeEvents(data).map(event => <Ceremony key={event.key} event={event} data={data} />)}
-            <Verse data={data} />
-            <Respond rsvpHref="#rsvp" onRsvp={openReply} />
-            <PearlRsvp data={data} target={rsvpTarget} open={replyOpen} />
+            {flag(data, 'show_rsvp') && (
+              <>
+                <Respond rsvpHref="#rsvp" onRsvp={openReply} />
+                <PearlRsvp data={data} target={rsvpTarget} open={replyOpen} />
+              </>
+            )}
             <Closing data={data} />
           </div>
         </div>

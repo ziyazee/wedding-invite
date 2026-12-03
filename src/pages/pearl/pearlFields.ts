@@ -20,11 +20,11 @@ export type PearlFields = {
   reception_title: string; reception_subtitle: string; wedding_date: string; reception_time: string
   reception_venue: string; reception_address: string; reception_maps_url: string
   reception_dress_code: string; reception_notes: string
-  show_map: boolean; show_guests: boolean; show_bismillah: boolean; show_verse: boolean
+  show_map: boolean; show_guests: boolean; show_bismillah: boolean; show_verse: boolean; show_rsvp: boolean
   guest_title: string; adults_only: string; gifts: string
   info_accommodation: string; info_transport: string; info_photography: string; info_contact: string
   quran_arabic: string; quran_translation: string; quran_reference: string
-  closing_line: string; rsvp_deadline: string
+  closing_title: string; closing_line: string; rsvp_deadline: string
   /** Order time-zone offset; the source design hard-coded Europe/London. */
   offset: string
   /** How many of the three event slots are real. Slots fill in order, so 1 means
@@ -92,6 +92,7 @@ export const PEARL_DEFAULTS: PearlFields = {
   show_guests: true,
   show_bismillah: true,
   show_verse: true,
+  show_rsvp: false,
   guest_title: 'Guest Information',
   adults_only: 'The Nikkah ceremony is adults only.\nWe kindly request no children.',
   gifts: 'Your presence is the greatest gift.\nHowever, if you wish to honour us with a gift,\na monetary contribution would be warmly appreciated.',
@@ -102,7 +103,8 @@ export const PEARL_DEFAULTS: PearlFields = {
   quran_arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً',
   quran_translation: 'And of His signs is that He created for you from yourselves spouses that you may find tranquility in them; and He placed between you affection and mercy.',
   quran_reference: 'Surah Ar-Rum 30:21',
-  closing_line: 'With love and gratitude',
+  closing_title: 'Thank You',
+  closing_line: 'For joining us on this special day.\nYour presence is the best gift we could receive.',
   rsvp_deadline: '2027-08-20',
   offset: '+01:00',
   event_count: 3,

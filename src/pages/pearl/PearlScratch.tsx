@@ -7,12 +7,22 @@ const REVEAL_AT = 0.45
 const PILL = { x: 0.044, y: 0.269, w: 0.908, h: 0.452 }
 const PILL_SRC = '/templates/pearl/pill-card.jpg'
 
-/** A pearl pill the guest scratches away to reveal the date. The foil is the
- * pill artwork itself, drawn on a canvas clipped to the pill's shape. Without
- * canvas support, or for keyboard users, the button below reveals it too. */
-export default function PearlScratch({ label, value }: { label: string; value: string }) {
+/** A pearl pill the guest scratches away. The foil is the pill artwork itself,
+ * drawn on a canvas clipped to the pill's shape. Without canvas support, or for
+ * keyboard users, the button below reveals it too. `label`/`value` fill the
+ * pill's face; without them the face is left out and `onReveal` lets the
+ * caller show what the card was hiding. */
+export default function PearlScratch({ label, value, onReveal, width = 620 }: {
+  label?: string
+  value?: string
+  onReveal?: () => void
+  /** Pill width in design units. */
+  width?: number
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [revealed, setRevealed] = useState(false)
+
+  useEffect(() => { if (revealed) onReveal?.() }, [revealed, onReveal])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -137,26 +147,32 @@ export default function PearlScratch({ label, value }: { label: string; value: s
   }, [])
 
   return (
-    <div className="pl-scratch flex flex-col items-center" style={{ marginTop: unit(70) }}>
+    <div className="pl-scratch flex flex-col items-center">
       <div
         className={`pl-scratch-card relative ${revealed ? 'pl-scratch-done' : ''}`}
-        style={{ width: unit(620), height: unit(620 * (PILL.h * 720) / (PILL.w * 1280)) }}
+        style={{ width: unit(width), height: unit(width * (PILL.h * 720) / (PILL.w * 1280)) }}
       >
-        <div
-          className="pl-scratch-face absolute inset-0 flex flex-col items-center justify-center"
-          aria-hidden={!revealed}
-          aria-live="polite"
-        >
-          <span className="pl-e pl-soft" style={{ fontSize: unit(26), letterSpacing: '0.3em', paddingLeft: '0.3em' }}>
-            {label}
-          </span>
-          <span
-            className="pl-oval uppercase pl-name whitespace-nowrap"
-            style={{ fontSize: unit(Math.min(54, 500 / (value.length * 0.62))), lineHeight: 1.2, letterSpacing: '0.06em' }}
+        {(label || value) && (
+          <div
+            className="pl-scratch-face absolute inset-0 flex flex-col items-center justify-center"
+            aria-hidden={!revealed}
+            aria-live="polite"
           >
-            {value}
-          </span>
-        </div>
+            <span className="pl-e pl-soft" style={{ fontSize: unit(26), letterSpacing: '0.3em', paddingLeft: '0.3em' }}>
+              {label}
+            </span>
+            <span
+              className="pl-oval uppercase pl-name whitespace-nowrap"
+              style={{
+                fontSize: unit(Math.min(54, 500 / ((value ?? '').length * 0.62 || 1))),
+                lineHeight: 1.2,
+                letterSpacing: '0.06em',
+              }}
+            >
+              {value}
+            </span>
+          </div>
+        )}
         <canvas ref={canvasRef} aria-hidden="true" className="pl-scratch-foil absolute inset-0 h-full w-full" />
       </div>
       {!revealed && (

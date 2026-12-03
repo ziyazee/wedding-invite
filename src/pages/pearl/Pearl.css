@@ -371,18 +371,8 @@
 @media (prefers-reduced-motion: reduce) {
   .pearl .pl-cover .pl-seq { transition: none; }
 }
-/* Monogram frame cut from cover.webp; soft edges blend it into the film. */
-.pearl .pl-cover-frame {
-  pointer-events: none;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
-  mask-composite: intersect;
-}
+/* Monogram frame linework (`mono-frame.webp`, transparent ground). */
+.pearl .pl-cover-frame { pointer-events: none; }
 
 /* The cover's scroll hint sits above the artwork on the tap-to-open frame. */
 .pearl .cd-clip-over > * {
@@ -592,6 +582,29 @@
   text-decoration: underline;
   text-underline-offset: 0.25em;
   cursor: pointer;
+}
+/* Countdown: the scratch card fades out and the date, timer and calendar
+   button fade in. `visibility` keeps the hidden button out of the tab order. */
+.pearl .pl-count-scratch { transition: opacity 0.6s ease; }
+.pearl .pl-count-scratch.pl-off {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+.pearl .pl-count-body {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s ease 0.4s, visibility 0s linear 1.3s;
+}
+.pearl .pl-count-body.pl-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.9s ease 0.4s, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pearl .pl-count-scratch,
+  .pearl .pl-count-body { transition: none; }
 }
 
 /* ---- Invitation wording frame -------------------------------------------- */
