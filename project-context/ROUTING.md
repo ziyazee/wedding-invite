@@ -44,7 +44,7 @@ Source: `src/App.tsx`
 | `/mahal` | `Mahal` | Mahal |
 | `/tajmahal` | `Tajmahal` | Taj Mahal |
 | `/kerala` | `Kerala` | Kerala |
-| `/punjabi-heritage` | `PunjabiHeritagePreview` | Punjabi Heritage (template 19, inactive until its catalog migration is applied) |
+| `/punjabi-heritage` | `PunjabiHeritagePreview` | Punjabi Heritage (template 21, inactive until its catalog migration is applied) |
 | `/kerala-dawn` | `KeralaDawnPreview` | Kerala Dawn (template 20, inactive until its catalog migration is applied) |
 | `/royal-grace` | `RoyalGrace` | Royal Grace (standalone preview) |
 | `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |

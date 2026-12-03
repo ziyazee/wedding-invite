@@ -372,7 +372,7 @@ Example requests: “Apply Names Fit to Bloom's opening”, “Apply Safe Text A
 
 ## Punjabi Heritage catalogue entry
 
-Punjabi Heritage is template ID 19 (`punjabi-heritage`). The experimental route `/experimental/punjabi-heritage` still renders the fixed sample. Catalogue orders use the same sections through `goldenOrder.ts` and `catalogText.tsx`: order names, a two-line family block, events, the welcome message as the closing blessing, dress and gift notes, and the selected song. Text ids are `t19.*`. Preview route: `/punjabi-heritage`. Migration `202612010001_add_punjabi_heritage_template.sql` inserts the row with `is_active=false` and has not been applied, so the landing page and client catalogue do not offer it yet. `/edits` has a local inactive fallback. Place names and the long sample parent labels stay design copy. No build or browser verification performed.
+Punjabi Heritage is template ID 21 (`punjabi-heritage`). ID 19 is taken by the live `pearl` template, so Punjabi Heritage must not use it. The experimental route `/experimental/punjabi-heritage` still renders the fixed sample. Catalogue orders use the same sections through `goldenOrder.ts` and `catalogText.tsx`: order names, a two-line family block, events, the welcome message as the closing blessing, dress and gift notes, and the selected song. Text ids are `t21.*`. Preview route: `/punjabi-heritage`. Migration `202612010001_add_punjabi_heritage_template.sql` inserts the row with `is_active=false` and has not been applied, so the landing page and client catalogue do not offer it yet. `/edits` has a local inactive fallback. Place names and the long sample parent labels stay design copy. No build or browser verification performed.
 
 ## Golden experimental template
 

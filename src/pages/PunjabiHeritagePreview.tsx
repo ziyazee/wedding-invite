@@ -1,7 +1,7 @@
 import InvitationRenderer from '../invitations/InvitationRenderer'
 import { invitationExample } from '../invitations/templateData'
 
-const example = invitationExample(19)
+const example = invitationExample(21)
 const details = example ? {
   ...example,
   companyName: 'Shaadi Invites',

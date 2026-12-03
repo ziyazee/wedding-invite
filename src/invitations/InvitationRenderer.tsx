@@ -104,7 +104,7 @@ function renderTemplate(details: InvitationData, animatedDetails: InvitationData
   // Standalone page component (no SiteFonts or TextLayoutLayer)
   if (template === 1) return <RoyalGrace />
   if (template === 17) return <TextLayoutLayer details={details} layout={details.textOverrides}><Tajmahal rsvpTarget={rsvpTarget} /></TextLayoutLayer>
-  if (template === 19) return <TextLayoutLayer details={details} layout={details.textOverrides}><PunjabiHeritageOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
+  if (template === 21) return <TextLayoutLayer details={details} layout={details.textOverrides}><PunjabiHeritageOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
   if (template === 20) return <TextLayoutLayer details={details} layout={details.textOverrides}><KeralaDawnOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
 
   // Page components or AnimatedInvitation, wrapped in SiteFonts + TextLayoutLayer

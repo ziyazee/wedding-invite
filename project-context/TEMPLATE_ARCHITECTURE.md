@@ -147,7 +147,7 @@ public/templates/
 
 ### Golden catalogue adapter
 
-Golden experimental templates can enter the catalogue without a rewrite. `goldenOrder.ts` maps `InvitationData` onto the shared wedding object (names, two-line families, events, message, dress, gift, music). `catalogText.tsx` adds `t{id}.*` text ids only when a catalogue provider is present, so `/experimental/...` keeps its sample. The first template on this path is Punjabi Heritage, template 19, route `/punjabi-heritage`. It stays `is_active=false` until `202612010001_add_punjabi_heritage_template.sql` is applied and the row is activated. Kerala Dawn follows the same path as template 20, route `/kerala-dawn`, migration `202612020001_add_kerala_dawn_template.sql` (also inactive).
+Golden experimental templates can enter the catalogue without a rewrite. `goldenOrder.ts` maps `InvitationData` onto the shared wedding object (names, two-line families, events, message, dress, gift, music). `catalogText.tsx` adds `t{id}.*` text ids only when a catalogue provider is present, so `/experimental/...` keeps its sample. The first template on this path is Punjabi Heritage, template 21, route `/punjabi-heritage` (ID 19 is the live `pearl` template). It stays `is_active=false` until `202612010001_add_punjabi_heritage_template.sql` is applied and the row is activated. Kerala Dawn follows the same path as template 20, route `/kerala-dawn`, migration `202612020001_add_kerala_dawn_template.sql` (also inactive).
 
 ## Edge Functions (Translation)
 

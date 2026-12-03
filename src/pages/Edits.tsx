@@ -121,8 +121,8 @@ function EditsWorkspace() {
             preview_url: '/tajmahal',
             is_active: false,
           },
-          data.some(template => template.id === 19) ? undefined : {
-            id: 19,
+          data.some(template => template.id === 21) ? undefined : {
+            id: 21,
             template_code: 'punjabi-heritage',
             name: 'Punjabi Heritage',
             category: 'Indian',

@@ -82,9 +82,9 @@ templateInvitationData[18] = {
   })),
 }
 
-templateInvitationData[19] = {
+templateInvitationData[21] = {
   ...examples[1],
-  template: 19,
+  template: 21,
   groom: 'Arjun',
   bride: 'Simran',
   date: '2027-02-14',

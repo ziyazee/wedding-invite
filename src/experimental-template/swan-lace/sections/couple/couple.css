@@ -1,0 +1,167 @@
+/* Couple — silk valance on the top edge, two lace-stitched family cards, one ribbon between them. */
+
+.sw-couple {
+  padding-top: 164px;
+  background: linear-gradient(to bottom, var(--sw-bg-deep) 0%, var(--sw-bg) 38%, var(--sw-bg-elevated) 100%);
+}
+.sw-couple__valance {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 3;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 10px 10px rgba(52, 80, 111, 0.18));
+}
+.sw-couple .sw-section__inner {
+  position: relative;
+  z-index: 2;
+}
+.sw-couple .sw-eyebrow {
+  margin-bottom: 6px;
+  font-size: 34px;
+}
+.sw-couple__heading {
+  margin: 0 0 6px;
+  padding: 0 6px;
+  font-family: var(--sw-font-body);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--sw-text-soft);
+}
+
+/* ── Family card: a flexible panel. The crest perches on the top edge; mirrored lace corners hold
+      the four corners; a dashed silk stitch runs just inside the edge. ── */
+.sw-family {
+  position: relative;
+  margin-top: 96px;
+  padding: 98px 30px 56px;
+  border: 1px solid rgba(184, 153, 106, 0.55);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(185, 208, 230, 0.28) 0%, rgba(185, 208, 230, 0) 58%),
+    linear-gradient(180deg, #fdfaf4 0%, #f7f0e3 100%);
+  box-shadow:
+    inset 0 0 0 5px #fdfaf4,
+    inset 0 0 0 6px rgba(184, 153, 106, 0.28),
+    0 18px 30px -22px rgba(52, 80, 111, 0.5);
+}
+.sw-family__stitch {
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(143, 176, 208, 0.8);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.sw-family__crest {
+  position: absolute;
+  top: -86px;
+  left: 50%;
+  z-index: 2;
+  width: 176px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgba(52, 80, 111, 0.22));
+}
+.sw-family__corner {
+  position: absolute;
+  z-index: 1;
+  width: 62px;
+  height: auto;
+  pointer-events: none;
+}
+.sw-family__corner--tl {
+  top: -9px;
+  left: -9px;
+}
+.sw-family__corner--tr {
+  top: -9px;
+  right: -9px;
+  transform: scaleX(-1);
+}
+.sw-family__corner--bl {
+  bottom: -9px;
+  left: -9px;
+  transform: scaleY(-1);
+}
+.sw-family__corner--br {
+  right: -9px;
+  bottom: -9px;
+  transform: scale(-1, -1);
+}
+.sw-family__body {
+  position: relative;
+  z-index: 3;
+}
+.sw-family__label {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--sw-gold);
+}
+.sw-family__parent {
+  margin: 0;
+  font-family: var(--sw-font-body);
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--sw-text-soft);
+}
+.sw-family__amp {
+  margin: -2px 0 -4px;
+  font-family: var(--sw-font-script);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--sw-mist);
+}
+/* rule with a pearl at its centre */
+.sw-family__rule {
+  position: relative;
+  display: block;
+  width: 130px;
+  height: 1px;
+  margin: 22px auto 0;
+  background: linear-gradient(90deg, transparent, var(--sw-gold), transparent);
+}
+.sw-family__rule::after {
+  content: '';
+  position: absolute;
+  top: -3.5px;
+  left: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0%, var(--sw-pearl) 60%, var(--sw-gold) 130%);
+  box-shadow: 0 0 0 1px rgba(184, 153, 106, 0.5);
+}
+.sw-family__name {
+  margin: 20px 0 0;
+  font-family: var(--sw-font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 7.6vw, 32px);
+  line-height: 1.14;
+  letter-spacing: 0.012em;
+  color: var(--sw-text);
+}
+
+/* ── Ribbon tie between the two cards ── */
+.sw-couple__ribbon {
+  display: block;
+  width: 78px;
+  height: 116px;
+  margin: 18px auto -6px;
+  overflow: visible;
+}
+.sw-couple__ribbon + .sw-family {
+  margin-top: 88px;
+}
+.sw-couple__ribbon .sw-draw {
+  stroke-width: 1.4;
+}

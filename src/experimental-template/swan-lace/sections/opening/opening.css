@@ -1,0 +1,193 @@
+/* Opening — envelope plate, tassel seal, lace drapes, names on ivory paper.
+   Layers (back to front): paper, names, drapes, plate (+seal), tap target, hint. */
+
+.sw-opening {
+  min-height: 100svh;
+  justify-content: center;
+  padding: 0 24px;
+  overflow: hidden;
+  background: var(--sw-bg);
+}
+
+/* Ivory paper with a faint fibre grain. */
+.sw-opening__paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255, 252, 246, 0.95) 0%, rgba(247, 241, 231, 0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--sw-bg);
+}
+
+/* Names: a quiet centre column between the gathered drapes. */
+.sw-opening__reveal {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 250px;
+  margin-top: -2svh;
+}
+.sw-opening__script {
+  margin: 0 0 14px;
+  font-family: var(--sw-font-script);
+  font-size: clamp(25px, 7.4vw, 30px);
+  line-height: 1.1;
+  color: var(--sw-gold);
+}
+.sw-opening__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--sw-font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 12.2vw, 52px);
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+  color: var(--sw-text);
+}
+.sw-opening__amp {
+  margin: 4px 0 6px;
+  font-family: var(--sw-font-script);
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--sw-mist);
+}
+.sw-opening__orn {
+  margin: 26px 0 20px;
+  overflow: visible;
+}
+.sw-opening__orn .sw-draw {
+  stroke: var(--sw-gold);
+}
+.sw-opening__date {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.7;
+  color: var(--sw-text-soft);
+}
+.sw-opening__venue {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--sw-text-muted);
+}
+
+/* Drapes: the same plate cut in two. They gather (scaleX) toward the screen edges. */
+.sw-opening__drape {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 50%;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  will-change: transform;
+}
+.sw-opening__drape--l {
+  left: 0;
+  background-position: 0 0;
+  transform-origin: 0 50%;
+  box-shadow: 14px 0 24px -16px rgba(52, 80, 111, 0.45);
+}
+.sw-opening__drape--r {
+  right: 0;
+  background-position: 100% 0;
+  transform-origin: 100% 50%;
+  box-shadow: -14px 0 24px -16px rgba(52, 80, 111, 0.45);
+}
+.sw-opening.is-static .sw-opening__drape {
+  transform: scaleX(0.33);
+}
+
+/* Plate: the closed envelope. Seal sits on the flap tip (58% of the plate height). */
+.sw-opening__plate {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.sw-opening .sw-opening__media {
+  position: absolute;
+  inset: 0;
+}
+.sw-opening__seal {
+  position: absolute;
+  left: 50%;
+  top: 58.4%;
+  z-index: 2;
+  width: clamp(84px, 13.2svh, 120px);
+  height: auto;
+  transform: translate(-50%, -17%);
+  filter: drop-shadow(0 12px 12px rgba(52, 80, 111, 0.28));
+  pointer-events: none;
+}
+.sw-opening.is-static .sw-opening__plate {
+  display: none;
+}
+
+.sw-opening__cta {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 5.2svh;
+  border: 0;
+  background: transparent;
+  color: var(--sw-text-soft);
+  font: inherit;
+  cursor: pointer;
+}
+.sw-opening__cta:focus-visible {
+  outline: 2px solid var(--sw-mist);
+  outline-offset: -8px;
+}
+.sw-opening__cta-text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--sw-text-soft);
+}
+
+.sw-opening__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  text-transform: uppercase;
+  color: var(--sw-text-muted);
+}
+.sw-opening__hint i {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--sw-gold), transparent);
+  transform-origin: top;
+  animation: sw-hint 2.2s ease-in-out infinite;
+}
+@keyframes sw-hint {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}

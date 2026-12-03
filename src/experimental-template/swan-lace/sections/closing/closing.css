@@ -1,0 +1,119 @@
+/* Closing — terrace scene pinned to the bottom at its full 9:16 aspect, blessing in the empty sky. */
+
+.sw-closing {
+  --sw-scene-w: min(100vw, 520px);
+  --sw-scene-top: 196px; /* ivory above the plate, holds the note */
+  justify-content: flex-start;
+  min-height: calc(var(--sw-scene-w) * 1.7778 + var(--sw-scene-top));
+  padding: 70px 24px 0;
+  background: linear-gradient(to bottom, var(--sw-bg) 0%, #e9eef3 100%);
+}
+.sw-closing__note {
+  position: relative;
+  z-index: 3;
+  max-width: 330px;
+  margin: 0;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--sw-text-muted);
+}
+
+/* The plate: full aspect, bottom pinned; the top edge melts into the ivory with a mask. */
+.sw-closing__scene {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: var(--sw-scene-w);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+}
+.sw-closing__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* water rings under the swans (plate coordinates: swans at ~64% x, 66% y... centre of the heart at 51% / 66%) */
+.sw-closing__ripple {
+  position: absolute;
+  left: 38%;
+  top: 65.2%;
+  width: 26%;
+  height: 3.2%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sw-closing-ripple 4.2s ease-out infinite;
+}
+.sw-closing__ripple--b {
+  animation-delay: 2.1s;
+}
+@keyframes sw-closing-ripple {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Blessing, names, date: in the sky band (12% to 52% of the plate). */
+.sw-closing__text {
+  position: absolute;
+  top: calc(var(--sw-scene-top) + var(--sw-scene-w) * 1.7778 * 0.115);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(236px, 60%);
+  transform: translateX(-50%);
+}
+.sw-closing__heart {
+  display: block;
+  width: 34px;
+  height: 29px;
+  margin: 0 0 14px;
+  overflow: visible;
+}
+.sw-closing__blessing {
+  margin: 0 0 14px;
+  font-size: clamp(19px, 5.4vw, 22px);
+  font-style: italic;
+  line-height: 1.38;
+  text-wrap: balance;
+  color: var(--sw-text);
+  text-shadow: 0 0 14px rgba(247, 241, 231, 0.9);
+}
+.sw-closing__sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--sw-font-script);
+  font-size: clamp(40px, 12vw, 50px);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--sw-text);
+  text-shadow: 0 0 18px rgba(247, 241, 231, 0.95);
+}
+.sw-closing__sign i {
+  margin: -2px 0 -4px;
+  font-family: var(--sw-font-body);
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--sw-mist);
+  text-shadow: none;
+}
+.sw-closing__date {
+  margin: 10px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  text-transform: uppercase;
+  color: var(--sw-text-soft);
+  text-shadow: 0 0 10px rgba(247, 241, 231, 0.95);
+}

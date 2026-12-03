@@ -3,16 +3,16 @@ begin;
 do $$ begin
   if exists (
     select 1 from public.invitation_templates
-    where id = 19 and template_code <> 'punjabi-heritage'
+    where id = 21 and template_code <> 'punjabi-heritage'
   ) then
-    raise exception 'Template ID 19 is already assigned to another template.';
+    raise exception 'Template ID 21 is already assigned to another template.';
   end if;
 end $$;
 
 insert into public.invitation_templates (
   id, template_code, name, category, thumbnail_url, preview_url, is_active
 ) values (
-  19,
+  21,
   'punjabi-heritage',
   'Punjabi Heritage',
   'Indian',
@@ -31,7 +31,7 @@ on conflict (template_code) do update set
 do $$ begin
   if exists (
     select 1 from public.invitation_templates
-    where template_code = 'punjabi-heritage' and id <> 19
+    where template_code = 'punjabi-heritage' and id <> 21
   ) then
     raise exception 'Punjabi Heritage is already assigned to a different template ID.';
   end if;
