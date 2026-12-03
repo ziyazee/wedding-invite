@@ -19,6 +19,7 @@ Source: `src/App.tsx`
 | `/client/dashboard` | `ClientDashboard` | Client | Client workspace |
 | `/testing567` | `ClientDashboardTesting` | Client | Testing dashboard (shows hidden templates) |
 | `/edits` | `Edits` | Auth | Invitation editor |
+| `/headshottest` | `HeadshotTest` | Public | Experimental selfie-to-headshot page (calls `generate-headshot`; needs a logged-in session) |
 | `/client/live-preview` | `ClientLivePreview` | — | Live preview iframe (no auth shell) |
 | `/admin/dashboard` | `AdminDashboard` | Admin | Admin order management |
 | `/dashboard` | Redirect → `/` | — | Legacy redirect |

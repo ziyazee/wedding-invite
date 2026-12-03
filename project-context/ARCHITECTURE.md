@@ -129,6 +129,7 @@ All located in `supabase/functions/`. Each runs on Deno and requires a Supabase 
 | `extract-pdf` | Authenticated | Extract text from uploaded PDF |
 | `card-image` | Authenticated | Generate invitation card image/thumbnail |
 | `generate-illustration` | Authenticated | AI-generated couple illustration |
+| `generate-headshot` | Authenticated | Selfie to company-style headshot (`/headshottest`) |
 | `google-places` | Authenticated | Venue autocomplete / place details |
 | `onboard-store` | Admin | Set up a new store (branding, templates, slug) |
 | `openai-extract` | Authenticated | Extract structured data from text with OpenAI |

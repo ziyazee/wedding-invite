@@ -87,6 +87,7 @@ const AccountSetup = lazySitePage(() => import('./pages/auth/AccountSetup'))
 const ClientDashboard = lazySitePage(() => import('./pages/ClientDashboard'))
 const ClientDashboardTesting = lazySitePage(() => import('./pages/ClientDashboard').then(m => ({ default: m.ClientDashboardTesting })))
 const Edits = lazySitePage(() => import('./pages/Edits'))
+const HeadshotTest = lazySitePage(() => import('./pages/HeadshotTest'))
 const ClientLivePreview = lazy(() => import('./pages/ClientLivePreview'))
 const AdminDashboard = lazySitePage(() => import('./admin/AdminDashboard'))
 const OrderManagement = lazySitePage(() => import('./pages/OrderManagement'))
@@ -128,7 +129,7 @@ export default function App() {
   const { pathname } = useLocation()
   const invitationRoute = pathname === '/client/live-preview' || (
     pathname !== '/' &&
-    !/^\/(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy)(?:\/|$)/.test(pathname) &&
+    !/^\/(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|headshottest|privacy)(?:\/|$)/.test(pathname) &&
     !/^\/(?:test-)?\d+-[A-Za-z0-9_-]{16}\/?$/.test(pathname)
   )
   // Store previews must reach the shared renderer on the same origin so they
@@ -151,6 +152,7 @@ export default function App() {
       <Route path="/client/dashboard" element={<ClientDashboard />} />
       <Route path="/testing567" element={<ClientDashboardTesting />} />
       <Route path="/edits" element={<Edits />} />
+      <Route path="/headshottest" element={<HeadshotTest />} />
       <Route path="/client/live-preview" element={<ClientLivePreview />} />
       <Route path="/admin/dashboard" element={<AdminDashboard />} />
       <Route path="/dashboard" element={<Navigate to="/" replace />} />
