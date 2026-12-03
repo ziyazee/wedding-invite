@@ -79,6 +79,7 @@ type PreviewCard = {
 }
 
 type StoreLanding = { company?: { company_name?: string; tagline?: string | null } }
+const CUSTOM_STORE_CARDS = new Set(['citymart'])
 
 /** `{slug}.shaadiinvites.in/` is a company landing or a published invitation; `www` is the main site. */
 function storeSlug(requestUrl: URL): string | null {
@@ -167,7 +168,12 @@ export default async function proxy(request: Request): Promise<Response | undefi
             imageAlt: 'Wedding invitation collection',
             siteName: 'Wedding Invitations',
             canonical: url.href,
-            image: new URL(`/api/og?store=${encodeURIComponent(store)}&v=26`, url.origin).href,
+            image: new URL(
+              CUSTOM_STORE_CARDS.has(store)
+                ? `/og-${encodeURIComponent(store)}.jpg?v=27`
+                : `/api/og?store=${encodeURIComponent(store)}&v=27`,
+              url.origin,
+            ).href,
             linkText: 'Browse invitations',
           })
         }
