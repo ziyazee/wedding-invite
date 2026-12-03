@@ -197,12 +197,75 @@ function cardDate(iso: string): string {
   }).format(date).replace(/\//g, ' • ')
 }
 
+/** Company landing card: use the storefront banner alone, without overlaid branding or copy. */
+async function renderStoreCard(slug: string, origin: string, supabaseUrl: string, supabaseKey: string) {
+  let banner = ''
+
+  try {
+    const customCard = await readFile(join(process.cwd(), `public/og-${slug}.jpg`))
+    banner = `data:image/jpeg;base64,${customCard.toString('base64')}`
+  } catch {
+    // Most stores use their regular landing banner below.
+  }
+
+  if (!banner) try {
+    const r = await fetch(`${supabaseUrl}/rest/v1/rpc/get_store_landing`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
+      body: JSON.stringify({ p_slug: slug }),
+    })
+    if (r.ok) {
+      const company = (await r.json())?.company ?? {}
+      const base = typeof company.branding_base_url === 'string' ? company.branding_base_url.replace(/\/$/, '') : ''
+      // Mirror companyAssetURL: repository-backed stores use /landing/{slug}.png;
+      // remotely branded stores only use a banner when hero_image_path opts in.
+      const bannerUrl = base && !company.hero_image_path
+        ? null
+        : new URL(`${base}/landing/${encodeURIComponent(slug)}.png`, origin)
+      if (bannerUrl) {
+        const response = await fetch(bannerUrl, { signal: AbortSignal.timeout(3000) })
+        if (response.ok) {
+          const image = await sharp(Buffer.from(await response.arrayBuffer()))
+            .resize(1200, 630, { fit: 'cover', position: 'attention' })
+            .jpeg({ quality: 88, mozjpeg: true })
+            .toBuffer()
+          banner = `data:image/jpeg;base64,${image.toString('base64')}`
+        }
+      }
+    }
+  } catch {
+    // Keep the neutral fallback if store artwork is temporarily unavailable.
+  }
+
+  const el = React.createElement
+  const card = el('div', { style: {
+    display: 'flex', width: '1200px', height: '630px',
+    backgroundColor: '#f5efe5', overflow: 'hidden',
+  } },
+    banner ? el('img', {
+      src: banner, width: 1200, height: 630,
+      style: { objectFit: 'cover' },
+    }) : el('div', { style: { display: 'flex', width: 1200, height: 630, backgroundColor: '#f5efe5' } }),
+  )
+
+  return new ImageResponse(card, {
+    width: 1200,
+    height: 630,
+    headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600' },
+  })
+}
+
 async function renderPreview(req: Request) {
   const { searchParams } = new URL(req.url)
   const slug = searchParams.get('slug') ?? ''
   const demo = DEMO_CARDS.get(searchParams.get('demo') ?? '')
   const supabaseUrl = process.env.VITE_SUPABASE_URL ?? ''
   const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY ?? ''
+
+  const storeSlug = searchParams.get('store') ?? ''
+  if (storeSlug && /^[a-z0-9][a-z0-9-]{0,79}$/.test(storeSlug) && supabaseUrl && supabaseKey) {
+    return renderStoreCard(storeSlug, new URL(req.url).origin, supabaseUrl, supabaseKey)
+  }
 
   let groom = 'Groom'
   let bride = 'Bride'

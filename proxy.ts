@@ -70,13 +70,26 @@ function formattedDate(value?: string): string {
 type PreviewCard = {
   title: string
   description: string
-  couple: string
+  couple?: string
+  imageAlt?: string
   siteName: string
   canonical: string
   image: string
+  linkText?: string
 }
 
-function previewResponse({ title, description, couple, siteName, canonical, image }: PreviewCard): Response {
+type StoreLanding = { company?: { company_name?: string; tagline?: string | null } }
+
+/** `{slug}.shaadiinvites.in/` is a company landing or a published invitation; `www` is the main site. */
+function storeSlug(requestUrl: URL): string | null {
+  const host = requestUrl.hostname.toLowerCase()
+  const suffix = '.shaadiinvites.in'
+  if (!host.endsWith(suffix) || host === `www${suffix}` || requestUrl.pathname !== '/') return null
+  const slug = host.slice(0, -suffix.length)
+  return /^[a-z0-9][a-z0-9-]{0,79}$/.test(slug) ? slug : null
+}
+
+function previewResponse({ title, description, couple, imageAlt, siteName, canonical, image, linkText = 'Open the invitation' }: PreviewCard): Response {
   return new Response(`<!doctype html>
 <html lang="en">
   <head>
@@ -94,13 +107,13 @@ function previewResponse({ title, description, couple, siteName, canonical, imag
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Wedding invitation for ${escapeHtml(couple)}">
+    <meta property="og:image:alt" content="${escapeHtml(imageAlt ?? `Wedding invitation for ${couple ?? siteName}`)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escapeHtml(title)}">
     <meta name="twitter:description" content="${escapeHtml(description)}">
     <meta name="twitter:image" content="${escapeHtml(image)}">
   </head>
-  <body><p>${escapeHtml(description)}</p><a href="${escapeHtml(canonical)}">Open the invitation</a></body>
+  <body><p>${escapeHtml(description)}</p><a href="${escapeHtml(canonical)}">${escapeHtml(linkText)}</a></body>
 </html>`, {
     headers: {
       'Cache-Control': 'public, max-age=300, s-maxage=300',
@@ -131,6 +144,38 @@ export default async function proxy(request: Request): Promise<Response | undefi
   const supabaseUrl = process.env.VITE_SUPABASE_URL
   const anonKey = process.env.VITE_SUPABASE_ANON_KEY
   if (!path || !supabaseUrl || !anonKey) return undefined
+
+  const store = storeSlug(url)
+  if (store) {
+    try {
+      const storeLookup = await fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/rpc/get_store_landing`, {
+        method: 'POST',
+        headers: {
+          apikey: anonKey,
+          Authorization: `Bearer ${anonKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ p_slug: store }),
+      })
+      if (storeLookup.ok) {
+        const company = (await storeLookup.json() as StoreLanding | null)?.company
+        const name = company?.company_name?.trim()
+        if (name) {
+          return previewResponse({
+            title: 'Digital Wedding Invitations',
+            description: company?.tagline?.trim() || 'Browse wedding invitation designs, preview them live and order on WhatsApp.',
+            imageAlt: 'Wedding invitation collection',
+            siteName: 'Wedding Invitations',
+            canonical: url.href,
+            image: new URL(`/api/og?store=${encodeURIComponent(store)}&v=26`, url.origin).href,
+            linkText: 'Browse invitations',
+          })
+        }
+      }
+    } catch {
+      // Not a store (or lookup failed): fall through to the invitation lookup.
+    }
+  }
 
   try {
     const rpc = path.startsWith('test-invite/') ? 'get_test_published_invitation' : 'get_published_invitation'
