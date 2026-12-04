@@ -1,0 +1,119 @@
+/* Countdown — night harbour. The scene keeps its full 9:16 aspect, pinned to the bottom; the text
+   sits in its open sky. Padding-bottom (a % of width) reserves the water, boat and shore. */
+
+.ep-countdown {
+  padding: 84px 24px 98%;
+  background: linear-gradient(to bottom, var(--ep-bg) 0%, #06100c 30%, #050805 88%, var(--ep-bg) 100%);
+}
+.ep-countdown__scenewrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  aspect-ratio: 9 / 16;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 24%, #000 36%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 24%, #000 36%, #000 90%, transparent 100%);
+}
+.ep-countdown__scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+/* The lantern on the uru's mast (at 67% x, 60% y of the artwork) breathes softly. */
+.ep-countdown__mastlight {
+  position: absolute;
+  left: 66.8%;
+  top: 60.4%;
+  width: 22%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 213, 138, 0.42) 0%, rgba(255, 190, 110, 0.12) 38%, transparent 68%);
+  mix-blend-mode: screen;
+}
+.ep-countdown > .ep-section__inner { position: relative; z-index: 2; }
+
+.ep-countdown .ep-title {
+  text-shadow: 0 0 30px rgba(5, 13, 8, 0.8);
+}
+.ep-countdown__rail {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 26px 0 0;
+  overflow: visible;
+}
+.ep-countdown__rail .ep-draw { stroke: var(--ep-gold); stroke-width: 1; }
+.ep-countdown__rail .ep-countdown__links { stroke: var(--ep-gold-dim); stroke-dasharray: 1; }
+
+.ep-countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: -2px;
+}
+.ep-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ep-plaque {
+  position: relative;
+  width: min(84%, 80px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(4px 8px 10px rgba(0, 0, 0, 0.55));
+}
+.ep-plaque svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ep-plaque__num {
+  position: relative;
+  font-family: var(--ep-font-display);
+  font-size: clamp(22px, 6.6vw, 28px);
+  line-height: 1;
+  color: var(--ep-gold-bright);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ep-unit.is-live .ep-plaque__num { color: var(--ep-lamp); }
+.ep-unit__label {
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ep-text-muted);
+}
+.ep-countdown__ended {
+  margin: 30px 0 0;
+  font-family: var(--ep-font-display);
+  font-size: 26px;
+  color: var(--ep-gold-bright);
+}
+.ep-countdown__date {
+  margin-top: 30px;
+}
+.ep-countdown__long {
+  margin: 0;
+  font-family: var(--ep-font-display);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--ep-text);
+}
+.ep-countdown__insha {
+  margin: 4px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ep-gold);
+}
+.ep-countdown__insha .ep-arabic { font-size: 20px; line-height: 1.6; }
+.ep-countdown__insha-en { font-style: italic; font-size: 13px; color: var(--ep-text-dim); }

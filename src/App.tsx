@@ -71,6 +71,7 @@ const MuslimWed = lazy(() => import('./experimental-template/muslim-wed'))
 const PalaceWalk = lazy(() => import('./experimental-template/palace-walk'))
 const SantoriniBlue = lazy(() => import('./experimental-template/santorini-blue'))
 const SwanLace = lazy(() => import('./experimental-template/swan-lace'))
+const EmeraldParchmentNikah = lazy(() => import('./experimental-template/emerald-parchment'))
 const GeneratedInvitation = lazy(() => import('./pages/GeneratedInvitation'))
 const StoreLanding = lazy(() => import('./pages/StoreLanding'))
 const CompanyPreview = lazy(() => import('./pages/CompanyPreview'))
@@ -218,6 +219,7 @@ export default function App() {
       <Route path="/experimental/palace-walk" element={<PalaceWalk />} />
       <Route path="/experimental/santorini-blue" element={<SantoriniBlue />} />
       <Route path="/experimental/swan-lace" element={<SwanLace />} />
+      <Route path="/experimental/emerald-parchment" element={<EmeraldParchmentNikah />} />
       {/* Resolves both legacy orderId/names and fallback names/orderId by the full path. */}
       <Route path="/:orderNumber/:slug" element={<GeneratedInvitation />} />
       <Route path="/:slug" element={<SingleSegmentRoute />} />

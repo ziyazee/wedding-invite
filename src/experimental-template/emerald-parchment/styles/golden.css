@@ -1,0 +1,346 @@
+/* Golden — core styles. Prefix ep- / --ep-. Variables come from core/theme.ts via ThemeRoot.
+   No :root / html / body selectors. */
+
+.ep-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--ep-bg);
+  color: var(--ep-text);
+  font-family: var(--ep-font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+.ep-page *,
+.ep-page *::before,
+.ep-page *::after {
+  box-sizing: border-box;
+}
+
+/* ── Host: wrapper the renderer puts around every section ── */
+.ep-host {
+  position: relative;
+  overflow: hidden;
+}
+.ep-host > .ep-section,
+.ep-host > .ep-host__banner {
+  position: relative;
+  z-index: 2;
+}
+.ep-host.has-media > .ep-media--background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.ep-host.has-media > .ep-section {
+  background: transparent;
+}
+.ep-host__banner {
+  padding: 56px 24px 0;
+}
+.ep-host__banner .ep-media {
+  max-width: 440px;
+  margin: 0 auto;
+  border: 1px solid var(--ep-line);
+  padding: 6px;
+  background: var(--ep-bg-deep);
+}
+
+/* ── Shared section frame ── */
+.ep-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 24px;
+  text-align: center;
+}
+.ep-section__inner {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── Shared type ── */
+.ep-eyebrow {
+  margin: 0 0 20px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--ep-gold);
+}
+.ep-title {
+  margin: 0;
+  font-family: var(--ep-font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 9vw, 46px);
+  line-height: 1.1;
+  color: var(--ep-text);
+}
+.ep-lede {
+  margin: 20px 0 0;
+  font-family: var(--ep-font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ep-text-soft);
+}
+.ep-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ep-text-muted);
+}
+.ep-word {
+  display: inline-block;
+  white-space: pre;
+}
+/* Live Arabic: never letter-spaced, never split per letter, room for tashkeel. */
+.ep-arabic {
+  font-family: var(--ep-font-arabic);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.9;
+}
+.ep-ruqaa {
+  font-family: var(--ep-font-ruqaa);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ep-eyebrow {
+  font-family: var(--ep-font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--ep-gold);
+}
+/* Brass hairline with a small 8-point star, used between blocks inside sections. */
+.ep-starrule {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+}
+.ep-starrule .ep-draw { stroke: var(--ep-gold); }
+
+/* ── Divider frame + draw-on strokes ── */
+.ep-divider {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  margin: -24px 0;
+  pointer-events: none;
+}
+.ep-divider svg {
+  display: block;
+  overflow: visible;
+}
+.ep-draw {
+  fill: none;
+  stroke: var(--ep-gold);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+.ep-fill-gold {
+  fill: var(--ep-gold);
+}
+
+/* ── Media slot ── */
+.ep-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--ep-bg-deep);
+}
+.ep-media--background {
+  width: 100%;
+  height: 100%;
+}
+.ep-media__inner {
+  position: absolute;
+  inset: 0;
+}
+.ep-media__inner.is-parallax {
+  inset: -8% 0;
+  will-change: transform;
+}
+.ep-media__el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ep-media--banner {
+  aspect-ratio: 4 / 5;
+}
+.ep-media__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ep-media__scrim--soft {
+  background: linear-gradient(to bottom, rgba(5, 13, 8, 0.55), rgba(5, 13, 8, 0.35) 40%, rgba(5, 13, 8, 0.65));
+}
+.ep-media__scrim--strong {
+  background: linear-gradient(to bottom, rgba(5, 13, 8, 0.82), rgba(5, 13, 8, 0.7) 50%, rgba(5, 13, 8, 0.88));
+}
+
+/* ── Ambient particles ── */
+.ep-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ep-particle {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.ep-particle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Music button ── */
+.ep-music {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ep-line-strong);
+  border-radius: 50%;
+  background: rgba(5, 13, 8, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ep-gold-bright);
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s;
+}
+.ep-music:hover {
+  border-color: var(--ep-gold-bright);
+}
+.ep-music:focus-visible {
+  outline: 2px solid var(--ep-gold-bright);
+  outline-offset: 3px;
+}
+.ep-music__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.ep-music__bars i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  background: currentColor;
+  transform-origin: bottom;
+}
+.ep-music.is-playing .ep-music__bars i {
+  animation: ep-bars 1s ease-in-out infinite;
+}
+.ep-music.is-playing .ep-music__bars i:nth-child(2) { animation-delay: 0.18s; }
+.ep-music.is-playing .ep-music__bars i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes ep-bars {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(2.4); }
+}
+
+/* ── Event card (shared rendering) ── */
+.ep-events {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.ep-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 20px;
+  text-align: left;
+}
+.ep-event__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  border: 1px solid var(--ep-line-strong);
+  background: var(--ep-bg-deep);
+  z-index: 1;
+}
+.ep-event__day {
+  font-family: var(--ep-font-display);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ep-gold-bright);
+}
+.ep-event__month {
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--ep-text-muted);
+}
+.ep-event__title {
+  margin: 0;
+  font-family: var(--ep-font-display);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--ep-text);
+}
+.ep-event__when {
+  margin: 8px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ep-gold);
+}
+.ep-event__sep {
+  margin: 0 8px;
+  opacity: 0.6;
+}
+.ep-event__venue {
+  margin: 12px 0 0;
+  font-family: var(--ep-font-display);
+  font-size: 18px;
+  color: var(--ep-text-soft);
+}
+.ep-event__address {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ep-text-dim);
+}
+.ep-event__desc {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ep-text-muted);
+}
+
+/* ── Reduced motion: no ambient CSS animation anywhere in the page ── */
+@media (prefers-reduced-motion: reduce) {
+  .ep-page *,
+  .ep-page *::before,
+  .ep-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,106 @@
+/* Closing — text on the plain olive wall; the jali window scene pinned at the bottom.
+   The window starts ≈39% down the 9:16 scene, so the text block ends above
+   padding-bottom = 177.8% × (1 − 0.40) ≈ 107% of the width. */
+
+.ep-closing {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 24px 113%;
+  background: linear-gradient(to bottom, var(--ep-bg) 0%, var(--ep-bg-deep) 12%, #0f1006 30%, #191609 60%, #1c190b 100%);
+}
+.ep-closing__scenewrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 9 / 16;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+}
+.ep-closing__scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Lantern in the window's open star: ≈50% across, 62.5% down the scene. */
+.ep-closing__glow {
+  position: absolute;
+  left: 50.2%;
+  top: 62.5%;
+  width: 34%;
+  aspect-ratio: 1;
+  margin: -17% 0 0 -17%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 213, 138, 0.32), rgba(224, 161, 90, 0.1) 40%, transparent 70%);
+  mix-blend-mode: screen;
+}
+
+.ep-closing__inner { position: relative; z-index: 1; }
+.ep-closing__seal {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 22px;
+  overflow: visible;
+}
+.ep-closing__dua {
+  margin: 0;
+  font-size: clamp(25px, 7.4vw, 30px);
+  color: var(--ep-gold-bright);
+  text-shadow: 0 0 22px rgba(201, 160, 106, 0.3);
+}
+.ep-closing__latin {
+  margin: 14px 0 0;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ep-text-soft);
+}
+.ep-closing__meaning {
+  margin: 10px auto 0;
+  max-width: 330px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ep-text-muted);
+}
+.ep-closing__rule { margin: 28px auto 22px; }
+.ep-closing__names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 12px;
+  margin: 0;
+  font-family: var(--ep-font-display);
+  font-size: clamp(36px, 10.6vw, 46px);
+  line-height: 1.12;
+  color: var(--ep-text);
+  overflow-wrap: anywhere;
+}
+.ep-closing__amp {
+  font-family: var(--ep-font-body);
+  font-style: italic;
+  font-size: 0.7em;
+  color: var(--ep-gold);
+}
+.ep-closing__date {
+  margin: 12px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--ep-gold);
+}
+.ep-closing__note {
+  margin: 20px auto 0;
+  max-width: 320px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ep-text-muted);
+}
+.ep-closing__foot {
+  margin: 18px 0 0;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ep-text-dim);
+}

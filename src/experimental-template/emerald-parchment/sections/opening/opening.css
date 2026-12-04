@@ -1,0 +1,177 @@
+/* Opening — the film fills the screen; the names are inked onto the opened sheet.
+   Positions come from the film's last frame at 390x844 (planning/reference-analysis.md §8):
+   evenly lit sheet 27–82%, names block 38–72%, quiet velvet above the rolled scroll 14–34%. */
+
+.ep-opening {
+  min-height: 100svh;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ep-bg-deep);
+}
+.ep-opening .ep-opening__media,
+.ep-opening__still {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.ep-opening__still {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+/* A warm lift behind the ink, to soften the leaf shadow under the text. No dark scrim on paper. */
+.ep-opening__lift {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 30% at 50% 55%, rgba(246, 226, 196, 0.26), transparent 70%);
+}
+
+.ep-opening__content {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 37%;
+  bottom: 27%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  mix-blend-mode: multiply;
+}
+.ep-opening__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--ep-font-display);
+  font-weight: 400;
+  color: var(--ep-ink);
+  text-shadow: 0 1px 0 rgba(255, 244, 224, 0.35), 0 0 1px rgba(246, 226, 196, 0.6);
+}
+.ep-opening__name {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(38px, 11.4vw, 50px);
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.ep-opening__amp {
+  display: block;
+  margin: 2px 0 4px;
+  font-family: var(--ep-font-body);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(26px, 7.6vw, 32px);
+  line-height: 1;
+  color: #8a6534;
+}
+.ep-opening__orn {
+  margin: 18px 0 12px;
+  overflow: visible;
+}
+.ep-opening__orn .ep-draw {
+  stroke: #8a6534;
+  stroke-width: 1;
+}
+.ep-opening__orn-star path {
+  fill: #8a6534;
+}
+.ep-opening__date {
+  margin: 0;
+  font-family: var(--ep-font-body);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  color: var(--ep-sepia);
+}
+
+/* Tap to open: centred in the quiet velvet above the rolled scroll (≈24.5–30%). */
+.ep-opening__cta {
+  position: absolute;
+  top: 24.5%;
+  left: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 62%;
+  min-height: 46px;
+  padding: 0 22px 0 16px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(201, 160, 106, 0.7);
+  border-radius: 2px;
+  background: rgba(8, 16, 9, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 18px rgba(201, 160, 106, 0.22), inset 0 0 0 3px rgba(8, 16, 9, 0.4), inset 0 0 0 4px rgba(201, 160, 106, 0.25);
+  color: var(--ep-text);
+  font-family: var(--ep-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ep-opening__cta:focus-visible {
+  outline: 2px solid var(--ep-gold-bright);
+  outline-offset: 4px;
+}
+.ep-opening__cta-star {
+  width: 16px;
+  height: 16px;
+  fill: var(--ep-gold-bright);
+  animation: ep-cta-turn 6s linear infinite;
+}
+@keyframes ep-cta-turn {
+  to { transform: rotate(360deg); }
+}
+.ep-opening__cta::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgba(228, 196, 140, 0.5);
+  pointer-events: none;
+  animation: ep-cta-breathe 2.8s ease-in-out infinite;
+}
+@keyframes ep-cta-breathe {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06, 1.18); }
+}
+
+/* Scroll hint on the dark velvet below the sheet. */
+.ep-opening__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 2.6%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  font-family: var(--ep-font-body);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ep-text-soft);
+  text-shadow: 0 1px 6px rgba(5, 13, 8, 0.9);
+}
+.ep-opening__hint i {
+  display: block;
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(to bottom, var(--ep-gold-bright), transparent);
+  transform-origin: top;
+  animation: ep-hint 2.2s ease-in-out infinite;
+}
+@keyframes ep-hint {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
