@@ -35,6 +35,7 @@ Source: `src/App.tsx`
 | `/bloom` | `BloomPreview` | Bloom |
 | `/the-artful-love-story` | `ArtfulLoveStoryPreview` | The Artful Love Story |
 | `/a-timeless-union` | `ATimelessUnionPreview` | A Timeless Union |
+| `/timeless-union` | `TimelessUnionPreview` | Timeless Union (redesigned-asset copy, preview only) |
 | `/arjunbhavana` | `ATimelessUnion` | A Timeless Union (named) |
 | `/mandap-at-dusk` | `MandapAtDuskPreview` | Mandap at Dusk |
 | `/kerala-dawn` | `KeralaDawnPreview` | Kerala Dawn (template 20, inactive until its catalog migration is applied) |
@@ -46,8 +47,8 @@ Source: `src/App.tsx`
 | `/punjabi-wedding` | `PunjabiWeddingPreview` | Punjabi Wedding (template 26, inactive until its catalog migration is applied) |
 | `/royal-hindu` | `RoyalHinduPreview` | Royal Hindu (template 27, inactive until its catalog migration is applied) |
 | `/santorini-blue` | `SantoriniBluePreview` | Santorini Blue (template 28, inactive until its catalog migration is applied) |
-| `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
 | `/darwaza` | `Darwaza` (`src/pages/darwaza/`) | Darwaza (template 29, live once `202612040001` is applied) |
+| `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
 
 ## Testing Template Routes
 

@@ -47,8 +47,8 @@ Source: `supabase/migrations/202610150001_dashboard_orders.sql` and subsequent m
 | `company_id` | bigint | FK → companies, NOT NULL |
 | `created_by` | uuid | FK → auth.users, NOT NULL |
 | `template_code` | text | NOT NULL |
-| `groom_name` | text | NOT NULL |
-| `bride_name` | text | NOT NULL |
+| `groom_name` | text | GENERATED from `form_data->>'groom'` (read-only; do not write) |
+| `bride_name` | text | GENERATED from `form_data->>'bride'` (read-only; do not write) |
 | `phone_number` | text | NOT NULL |
 | `form_data` | jsonb | NOT NULL, default '{}' |
 | `status` | text | NOT NULL, CHECK in (CREATED, IN_PROGRESS, READY, REJECTED) |
@@ -150,8 +150,8 @@ The `orders.form_data` column stores an `InvitationData` object:
 ```typescript
 {
   template: number,          // Template ID (1-14)
-  groom: string,             // Must match groom_name
-  bride: string,             // Must match bride_name
+  groom: string,             // Source of orders.groom_name (generated)
+  bride: string,             // Source of orders.bride_name (generated)
   date: string,              // YYYY-MM-DD
   time: string,              // HH:MM
   offset: string,            // +HH:MM or -HH:MM

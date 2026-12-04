@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffe9ae"/><stop offset=".3" stop-color="#d9a04a"/><stop offset=".55" stop-color="#f7d98d"/><stop offset=".8" stop-color="#a86f2c"/><stop offset="1" stop-color="#f1cd84"/>
+    </linearGradient>
+    <linearGradient id="plaque" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8a2a3c"/><stop offset=".55" stop-color="#5c1626"/><stop offset="1" stop-color="#3e0d19"/>
+    </linearGradient>
+    <pattern id="jaali" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M8 0L16 8L8 16L0 8Z" stroke="#f1cd84" stroke-opacity=".16" stroke-width=".8"/>
+      <circle cx="8" cy="8" r=".9" fill="#f1cd84" fill-opacity=".25"/>
+    </pattern>
+    <path id="shape" d="M12 90C30 90 40 74 54 58Q60 52 70 52H410Q420 52 426 58C440 74 450 90 468 90C450 90 440 106 426 122Q420 128 410 128H70Q60 128 54 122C40 106 30 90 12 90Z"/>
+    <clipPath id="clip"><use href="#shape"/></clipPath>
+    <path id="petal" d="M0 0C-5-5-5-11 0-16C5-11 5-5 0 0Z"/>
+  </defs>
+  <use href="#shape" fill="url(#plaque)"/>
+  <g clip-path="url(#clip)">
+    <rect width="480" height="180" fill="url(#jaali)"/>
+    <rect x="0" y="52" width="480" height="30" fill="#fff" fill-opacity=".07"/>
+  </g>
+  <use href="#shape" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
+  <use href="#shape" stroke="#f1cd84" stroke-opacity=".75" stroke-width="1.1" transform="translate(240 90) scale(.945 .82) translate(-240 -90)"/>
+  <!-- lotus finial -->
+  <g transform="translate(240 53)" stroke="#8c5a22" stroke-width=".9" stroke-linejoin="round">
+    <path d="M0 2C-15-2-15-9-15-12C-7-12-2-7 0 2ZM0 2C15-2 15-9 15-12C7-12 2-7 0 2Z" fill="url(#gold)"/>
+    <use href="#petal" transform="translate(0 2) rotate(-26)" fill="#f7d98d"/>
+    <use href="#petal" transform="translate(0 2) rotate(26)" fill="#f7d98d"/>
+    <use href="#petal" transform="translate(0 2) scale(1.18)" fill="#ffe9ae"/>
+  </g>
+  <g transform="translate(240 127) scale(1 -1)" stroke="#8c5a22" stroke-width=".9" stroke-linejoin="round" opacity=".9">
+    <use href="#petal" transform="scale(.8)" fill="#f7d98d"/>
+  </g>
+  <!-- end ornaments -->
+  <path d="M38 90l7-5 7 5-7 5Z" fill="#f1cd84"/>
+  <path d="M442 90l-7-5-7 5 7 5Z" fill="#f1cd84"/>
+  <circle cx="60" cy="90" r="1.8" fill="#f1cd84"/><circle cx="420" cy="90" r="1.8" fill="#f1cd84"/>
+</svg>

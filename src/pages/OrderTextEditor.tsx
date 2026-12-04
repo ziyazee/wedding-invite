@@ -12,7 +12,6 @@ type Selection = { id: string; element: HTMLElement; label: string; size: number
 type Props = { template: number; value?: TextLayout; onChange: (value: TextLayout) => void; draftStatus: string }
 const bounded = (value: number) => Math.max(-1, Math.min(1, value))
 const fontLabels: Record<keyof typeof textFonts, string> = { serif: 'Georgia', sans: 'Arial', classic: 'Times New Roman', mono: 'Courier New' }
-
 function EditorIcon({ name }: { name: 'text' | 'eye' | 'pointer' | 'undo' | 'redo' | 'reset' }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {name === 'text' && <path d="M4 6V4h16v2M12 4v16M8 20h8"/>}

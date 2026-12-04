@@ -20,6 +20,7 @@ const BloomPreview = lazy(() => import('./pages/bloom/Bloom'))
 const ArtfulLoveStoryPreview = lazySitePage(() => import('./pages/ArtfulLoveStoryPreview'))
 const ATimelessUnion = lazySitePage(() => import('./pages/ATimelessUnion'))
 const ATimelessUnionPreview = lazySitePage(() => import('./pages/ATimelessUnionPreview'))
+const TimelessUnionPreview = lazySitePage(() => import('./pages/TimelessUnionPreview'))
 const CelebrationsEmbed = lazySitePage(() => import('./pages/a-timeless-union/CelebrationsEmbed'))
 const MandapAtDuskPreview = lazySitePage(() => import('./pages/MandapAtDuskPreview'))
 const Mahal = lazySitePage(() => import('./templates/Mahal'))
@@ -35,8 +36,8 @@ const MuslimRoyalPreview = lazy(() => import('./pages/MuslimRoyalPreview'))
 const PunjabiWeddingPreview = lazy(() => import('./pages/PunjabiWeddingPreview'))
 const RoyalHinduPreview = lazy(() => import('./pages/RoyalHinduPreview'))
 const SantoriniBluePreview = lazy(() => import('./pages/SantoriniBluePreview'))
-// Testing templates
 const Darwaza = lazy(() => import('./pages/darwaza/Darwaza'))
+// Testing templates
 const MaroonLetter = lazySitePage(() => import('./pages/MaroonLetter'))
 const EmeraldParchment = lazySitePage(() => import('./pages/EmeraldParchment'))
 const ShaadiPathT02 = lazySitePage(() => import('./pages/ShaadiPathT02'))
@@ -156,6 +157,7 @@ export default function App() {
       <Route path="/templates/a-timeless-union/celebrations" element={<CelebrationsEmbed />} />
       <Route path="/arjunbhavana" element={<ATimelessUnion />} />
       <Route path="/a-timeless-union" element={<ATimelessUnionPreview />} />
+      <Route path="/timeless-union" element={<TimelessUnionPreview />} />
       <Route path="/mandap-at-dusk" element={<MandapAtDuskPreview />} />
       <Route path="/mahal" element={<Mahal />} />
       <Route path="/tajmahal" element={<Tajmahal />} />
@@ -170,9 +172,9 @@ export default function App() {
       <Route path="/punjabi-wedding" element={<PunjabiWeddingPreview />} />
       <Route path="/royal-hindu" element={<RoyalHinduPreview />} />
       <Route path="/santorini-blue" element={<SantoriniBluePreview />} />
+      <Route path="/darwaza" element={<Darwaza />} />
       {/* Testing templates */}
       <Route path="/maroon-letter" element={<MaroonLetter />} />
-      <Route path="/darwaza" element={<Darwaza />} />
       <Route path="/emerald-parchment" element={<EmeraldParchment />} />
       <Route path="/royal-jodhpur" element={<ShaadiPathT02 />} />
       <Route path="/destination-wedding" element={<DestinationWedding />} />

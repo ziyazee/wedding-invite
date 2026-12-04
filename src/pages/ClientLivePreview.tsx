@@ -13,6 +13,7 @@ const isBrowsePreview = previewQuery.get('store') === '1' || previewQuery.get('b
 function readPreview(): InvitationData | null {
   const template = Number(new URLSearchParams(window.location.search).get('template'))
   const fallback = invitationExample(template) ?? null
+  if (previewQuery.get('catalog') === '1') return fallback
   try {
     const value = sessionStorage.getItem(previewKey)
     const saved = value ? JSON.parse(value) as InvitationData : null
@@ -61,6 +62,7 @@ export default function ClientLivePreview() {
   }, [])
 
   useEffect(() => {
+    if (previewQuery.get('catalog') === '1') return
     const updatePreview = (next: InvitationData | null) => {
       // Keep the visible invitation while a different template's lazy renderer
       // loads. Edits within the same template retain their immediate behavior.

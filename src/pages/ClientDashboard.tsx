@@ -660,7 +660,7 @@ Additional rules:
         setShowOrderPreview(false); setEditingOrderId(null); setCopyingOrderId(null); setSelected(null); setDetails(initial); setPhoneNumber(defaultPhoneNumber); setWeddingEventTitle(initialWeddingEvent); setExtraEvents(initialExtraEvents); setShowDetails(false); setFormStep(0); setTab('Orders'); setReview(false); setPdfPrefilled(false); setPdfBrideFirst(false); setNotice('Order updated successfully.'); await refresh()
       } else {
       const companyId = companyRow.id
-      const { data, error: insertError } = await supabase.from(companyRow.is_test_account ? 'test_order' : 'orders').insert({ company_id: companyId, template_code: templateCode, created_by: authUser.id, groom_name: formData.groom, bride_name: formData.bride, phone_number: phone, form_data: formData }).select('*').single()
+      const { data, error: insertError } = await supabase.from(companyRow.is_test_account ? 'test_order' : 'orders').insert({ company_id: companyId, template_code: templateCode, created_by: authUser.id, phone_number: phone, form_data: formData }).select('*').single()
       if (insertError) throw insertError
       const createdOrder = data as Order
       const { data: reserved, error: reserveError } = companyRow.is_test_account

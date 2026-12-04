@@ -50,8 +50,7 @@
 .ote-hidden-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; }
 .ote-hidden-item span { font-size: 11px; color: #6b6054; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ote-hidden-item button { flex: none; padding: 4px 10px; border: 1px solid #d4cebc; border-radius: 5px; background: #f9f6ef; color: #5a7a4a; font: 500 10px Inter, Arial, sans-serif; cursor: pointer; }
-.ote-hidden-item button:hover { background: #eef5e8; }
-.ote-save-status { display: flex; align-items: flex-start; gap: 8px; padding: 11px 16px; border-top: 1px solid #eee9e0; background: #f9f8f4; }
+.ote-hidden-item button:hover { background: #eef5e8; }.ote-save-status { display: flex; align-items: flex-start; gap: 8px; padding: 11px 16px; border-top: 1px solid #eee9e0; background: #f9f8f4; }
 .ote-status-dot { flex: 0 0 5px; height: 5px; margin-top: 5px; border-radius: 50%; background: #7d9273; }
 .ote-save-status small { color: #7a756a; font-size: 10px; line-height: 1.6; }
 .ote-save-error .ote-status-dot { background: #b2773c; }

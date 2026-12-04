@@ -1,11 +1,13 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import InvitationPreviewFrame from '../invitations/InvitationPreviewFrame'
 import { invitationExample } from '../invitations/templateData'
+import { designs } from '../invitations/model'
+import CatalogScreen from '../invitations/CatalogScreen'
 import { loadTemplateCatalog } from '../invitations/templateCatalog'
 import type { InvitationTemplate } from '../invitations/templateCatalog'
 import { TEMPLATE_INTRO_VIDEOS, TEMPLATE_INTRO_IMAGES } from '../lib/templateCardData'
 import './Landing.css'
-const contact = 'https://wa.me/917975948093?text=Hey%20I%20need%20an%20invitation%21'
+import './TemplateCarousel.css'
 function LineIcon({ name }: { name: string }) {
   const paths: Record<string, string> = {
     grid: 'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z',
@@ -28,18 +30,10 @@ function LineIcon({ name }: { name: string }) {
   }
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name] || paths.flower}/></svg>
 }
-function categoryIconFor(category: string) {
-  if (/hindu/i.test(category)) return 'lotus'
-  if (/muslim/i.test(category)) return 'moon'
-  if (/christian/i.test(category)) return 'cross'
-  if (/garden|floral/i.test(category)) return 'flower'
-  if (/royal/i.test(category)) return 'crown'
-  return 'ornament'
-}
 function SearchIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> }
 function ButtonArrow() { return <svg className="button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg> }
 function scrollToTemplates() {
-  const target = document.getElementById('templates')
+  const target = document.getElementById('full-catalog')
   if (!target) return
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     target.scrollIntoView({ behavior: 'auto' })
@@ -69,18 +63,74 @@ export default function Landing() {
   const [catalogLoading, setCatalogLoading] = useState(true)
   const [catalogError, setCatalogError] = useState('')
   const [category, setCategory] = useState('All Templates')
+  const categoryBar = useRef<HTMLDivElement>(null)
+  const [visibleCategory, setVisibleCategory] = useState(category)
+  const switchingCategory = visibleCategory !== category
+  useLayoutEffect(() => {
+    if (!switchingCategory) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisibleCategory(category)
+      return
+    }
+    // Keep the old results mounted until their exit transition has finished.
+    const timer = window.setTimeout(() => setVisibleCategory(category), 150)
+    return () => window.clearTimeout(timer)
+  }, [category, switchingCategory])
+  useLayoutEffect(() => {
+    const bar = categoryBar.current
+    const active = bar?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
+    if (!bar || !active) return
+    const alignHighlight = () => {
+      bar.style.setProperty('--tab-left', active.offsetLeft + 'px')
+      bar.style.setProperty('--tab-width', active.offsetWidth + 'px')
+    }
+    alignHighlight()
+    const observer = new ResizeObserver(alignHighlight)
+    bar.querySelectorAll('button').forEach(button => observer.observe(button))
+    return () => observer.disconnect()
+  }, [category, templates])
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
+  const [slide, setSlide] = useState(0)
+  const [sectionSeed] = useState(() => Math.floor(Math.random() * 2 ** 32))
+  const [trackingScroll, setTrackingScroll] = useState(false)
+  const centeredSlide = Math.round(slide) % (templates.length || 1)
+  const carouselRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const carousel = carouselRef.current
+    const count = templates.length
+    if (!carousel || count < 2) return
+    let settleTimer: number
+    function scrollCarousel(event: WheelEvent) {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
+      if (event.cancelable) event.preventDefault()
+      const width = (event.currentTarget as HTMLElement).clientWidth
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? width : 1
+      const movement = event.deltaX * unit / Math.max(80, width * .157)
+      setTrackingScroll(true)
+      setSlide(current => ((current + movement) % count + count) % count)
+      window.clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(() => {
+        setTrackingScroll(false)
+        setSlide(current => Math.round(current) % count)
+      }, 140)
+    }
+    carousel.addEventListener('wheel', scrollCarousel, { passive: false })
+    return () => {
+      window.clearTimeout(settleTimer)
+      carousel.removeEventListener('wheel', scrollCarousel)
+    }
+  }, [templates.length])
   const [sort, setSort] = useState('featured')
   const [favorites, setFavorites] = useState<(number | string)[]>([])
-  const [info, setInfo] = useState<string | null>(null)
   const [previewLoaded, setPreviewLoaded] = useState(false)
   const categories = ['All Templates', ...new Set(templates.map(template => template.category).filter(Boolean))]
   const currentTemplate = templates.find(template => template.id === selected) ?? templates[0]
   const previewData = currentTemplate ? invitationExample(currentTemplate.id) : undefined
   const path = previewData ? '/client/live-preview' : currentTemplate?.preview_url ?? '/client/live-preview'
-  const filtered = templates.filter(t => (category === 'All Templates' || t.category === category) && `${t.name} ${t.category}`.toLowerCase().includes(query.toLowerCase()) && (sort !== 'favorites' || favorites.includes(t.id)))
-  if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name))
+  const filtered = templates.filter(t => (visibleCategory === 'All Templates' || t.category === visibleCategory) && `${t.name} ${t.category}`.toLowerCase().includes(query.toLowerCase()) && (sort !== 'favorites' || favorites.includes(t.id)))
+  const visibleIds = new Set(filtered.map(template => template.id))
+  const orderedTemplates = sort === 'name' ? [...templates].sort((a, b) => a.name.localeCompare(b.name)) : templates
   useEffect(() => {
     // Homepage-only SEO head: title and canonical. Restored/removed on unmount so invitation pages are unaffected.
     const previousTitle = document.title
@@ -111,44 +161,103 @@ export default function Landing() {
   }, [previewData])
   function chooseTemplate(id: number) {
     if (id !== selected) { setSelected(id); setPreviewLoaded(false) }
-    if (window.matchMedia('(max-width: 760px)').matches) document.getElementById('live-preview')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    document.getElementById('live-preview')?.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
   return <div className="showcase-page">
-    <header className="studio-header">
-      <a className="studio-brand" href="/" aria-label="Shaadi Invites home"><img src="/logo-landing.png" alt="Shaadi Invites"/></a>
-      <nav aria-label="Main navigation"><a className="active" href="#templates">Templates</a>{['How It Works', 'Pricing', 'About'].map(label => <button key={label} onClick={() => setInfo(label)}>{label}</button>)}<a href={contact} target="_blank" rel="noreferrer">Contact</a></nav>
-      <div className="studio-header-actions"><button className="search-toggle" aria-label="Search templates" aria-expanded={searchOpen} onClick={() => { setSearchOpen(!searchOpen); document.getElementById('templates')?.scrollIntoView({ behavior: 'smooth' }) }}><SearchIcon/></button><a className="gold-button" href="/dashboard">Create Invite <ButtonArrow/></a></div>
-    </header>
     <main className="showcase-content">
-      <div className="showcase-catalog">
         <section className="studio-hero">
           <img className="hero-art" src="/landing/palace-wedding-hero.jpg" alt="" fetchPriority="high"/>
-          <div className="hero-copy"><p className="studio-eyebrow">THE ART OF A BEAUTIFUL BEGINNING</p><h1>Digital Invitations<br/>for Unforgettable<br/>Moments</h1><p className="hero-description">Beautifully crafted wedding invitations for every story,<br className="desktop-break"/> every tradition, every celebration.</p><a className="gold-button" href="#templates" onClick={event => { event.preventDefault(); scrollToTemplates() }}>Explore Templates <ButtonArrow/></a>
-          <div className="hero-benefits"><span><LineIcon name="diamond"/>Elegant Designs</span><span><LineIcon name="phone"/>Works on All Devices</span><span><LineIcon name="heart"/>Made for Every Tradition</span></div></div>
-          <p className="hero-note">Invitations<br/>that feel like<br/>your story</p>
+          <div className="hero-copy">
+            <h1>Online wedding invitations</h1>
+            <p className="hero-description">Bring your celebrations together in one invitation you can share with everyone you love.</p>
+            <a className="gold-button" href="#full-catalog" onClick={event => { event.preventDefault(); scrollToTemplates() }}>Browse templates <ButtonArrow/></a>
+          </div>
+          <aside id="live-preview" className="showcase-preview" aria-label="Live invitation preview">
+            <div className="phone-stage"><div className="iphone-frame"><div className="iphone-screen">
+              {!previewLoaded && currentTemplate && <img className="phone-placeholder" style={{ zIndex: 2, pointerEvents: 'none' }} src={currentTemplate.thumbnail_url} alt="Loading invitation preview"/>}
+              {currentTemplate && <InvitationPreviewFrame templateId={currentTemplate.id} key={selected} src={path} title={`${currentTemplate.name}: interactive wedding invitation`} allow="autoplay; fullscreen" style={{ opacity: previewLoaded ? 1 : 0 }} onLoad={() => setPreviewLoaded(true)} allowFullScreen/>}
+              <div className="dynamic-island" aria-hidden="true"><span/></div>
+            </div></div></div>
+          </aside>
         </section>
-        <section className="template-section" id="templates" aria-labelledby="template-title">
-          <div className="template-filters" role="group" aria-label="Template categories">{categories.map(label => <button key={label} className={category === label ? 'active' : ''} aria-pressed={category === label} onClick={() => setCategory(label)}><span aria-hidden="true"><LineIcon name={categoryIconFor(label)}/></span>{label}</button>)}</div>
+        <section className="popular-templates" id="templates" aria-labelledby="popular-title">
+          <h2 id="popular-title">Most Popular <em>Invitation Templates</em></h2>
+          <p>Discover beautifully designed wedding invitation templates</p>
+          {templates.length > 0 && <>
+            <div className="invitation-carousel" ref={carouselRef} data-tracking={trackingScroll}>
+              {templates.map((template, index) => {
+                const count = templates.length
+                const ahead = (index - slide + count) % count
+                const offset = ahead > count / 2 ? ahead - count : ahead
+                const depth = Math.abs(offset)
+                if (depth > 7) return null
+                const x = Math.sign(offset) * 44 * (1 - Math.exp(-depth / 2.8))
+                return <button key={template.id} className="carousel-cover"
+                  style={{ left: `${50 + x}%`, zIndex: 8 - Math.round(depth), opacity: 1 / (1 + depth * .32),
+                    transform: `translate(-50%, -50%) perspective(800px) rotateY(${Math.sign(offset) * -Math.min(depth * 29, 68)}deg) scale(${1 / (1 + depth * .28)})` }}
+                  tabIndex={centeredSlide === index ? 0 : -1}
+                  aria-label={`${centeredSlide === index ? 'Preview' : 'Show'} ${template.name}`}
+                  onClick={() => centeredSlide === index ? chooseTemplate(template.id) : setSlide(index)}>
+                  {centeredSlide === index && TEMPLATE_INTRO_VIDEOS[template.id]
+                    ? <video src={TEMPLATE_INTRO_VIDEOS[template.id]} poster={template.thumbnail_url} muted loop playsInline autoPlay />
+                    : <img src={TEMPLATE_INTRO_IMAGES[template.id] ?? template.thumbnail_url} alt="" />}
+                  <span>{template.name}</span>
+                </button>
+              })}
+              {templates.length > 1 && ([-1, 1] as const).map(step => <button key={step} className={`carousel-arrow ${step < 0 ? 'previous' : 'next'}`}
+                aria-label={step < 0 ? 'Previous template' : 'Next template'}
+                onClick={() => setSlide(current => (Math.round(current) + step + templates.length) % templates.length)}>
+                <LineIcon name={step < 0 ? 'previous' : 'next'}/>
+              </button>)}
+            </div>
+            <div className="carousel-dots">{templates.map((template, index) => <button key={template.id}
+              aria-current={centeredSlide === index} aria-label={`Show ${template.name}`} onClick={() => setSlide(index)} />)}</div>
+          </>}
+        </section>
+        <section className="template-section" id="full-catalog" aria-labelledby="template-title">
+          <div className="catalog-title"><h2 id="template-title">The invitation collection</h2></div>
+          <div className="catalog-tools">
+            <div ref={categoryBar} className="catalog-categories" role="group" aria-label="Template categories">
+              {categories.map(label => <button key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{label === 'All Templates' ? 'All designs' : label}</button>)}
+            </div>
+            <div className="catalog-order">
+              <button className="search-toggle" aria-label="Search templates" aria-expanded={searchOpen} onClick={() => { if (searchOpen) setQuery(''); setSearchOpen(!searchOpen) }}><SearchIcon/></button>
+              <span>{filtered.length} {filtered.length === 1 ? 'design' : 'designs'}</span>
+              <select aria-label="Sort templates" value={sort} onChange={e => setSort(e.target.value)}>
+                <option value="featured">Featured</option><option value="name">Name: A–Z</option><option value="favorites">Your Favourites</option>
+              </select>
+            </div>
+          </div>
           {searchOpen && <label className="template-search"><SearchIcon/><input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="Find your invitation…" aria-label="Search templates"/><button onClick={() => { setQuery(''); setSearchOpen(false) }} aria-label="Close search">×</button></label>}
-          <div className="template-heading"><h2 id="template-title">Explore Our Templates</h2><div><span>{filtered.length} Beautiful Designs</span><select aria-label="Sort templates" value={sort} onChange={e => setSort(e.target.value)}><option value="featured">Featured</option><option value="name">Name: A–Z</option><option value="favorites">Your Favourites</option></select></div></div>
-          <div className="template-list">{!catalogLoading && !catalogError && filtered.map(template => <article className={`template-card${selected === template.id ? ' is-selected' : ''}`} key={template.id}>
-            <div className="template-image-wrap">{TEMPLATE_INTRO_VIDEOS[template.id] ? <video className="template-intro-video" src={TEMPLATE_INTRO_VIDEOS[template.id]} poster={template.thumbnail_url} autoPlay muted loop playsInline aria-hidden="true" ref={el => { if (el) { el.muted = true; el.setAttribute('muted', ''); el.play().catch(() => {}) } }}/> : <img src={TEMPLATE_INTRO_IMAGES[template.id] ?? template.thumbnail_url} alt={`${template.name} invitation artwork`} loading="lazy"/>}<button className="template-select" aria-label={`Preview ${template.name}`} aria-pressed={selected === template.id} onClick={() => chooseTemplate(template.id)}/><button className={`card-favorite${favorites.includes(template.id) ? ' saved' : ''}`} aria-label={`Favourite ${template.name}`} aria-pressed={favorites.includes(template.id)} onClick={() => setFavorites(prev => prev.includes(template.id) ? prev.filter(id => id !== template.id) : [...prev, template.id])}><LineIcon name="heart"/></button></div>
-            <button className="template-name" onClick={() => chooseTemplate(template.id)}>{template.name}</button><p className="template-mood">{template.category}</p>
-          </article>)}</div>
+          <div className="catalog-results" data-switching={switchingCategory} aria-busy={switchingCategory}>
+          <div className="template-list">{!catalogLoading && !catalogError && orderedTemplates.map(template => {
+            const design = designs.find(item => item.id === template.id)
+            const screenSrc = invitationExample(template.id)
+              ? `/client/live-preview?catalog=1&template=${template.id}`
+              : design?.route || template.preview_url
+            return <article className="template-card" key={template.id} hidden={!visibleIds.has(template.id)}>
+              <div className="catalog-stage">
+                <button className="catalog-pair" aria-label={`Preview ${template.name}`} aria-pressed={selected === template.id} onClick={() => chooseTemplate(template.id)}>
+                  <span className="catalog-sheet">
+                    <CatalogScreen src={screenSrc} poster={template.thumbnail_url} title={template.name + ' interior'} seed={(sectionSeed ^ template.id) >>> 0}/>
+                  </span>
+                  <span className="catalog-handset">
+                    <img src={template.thumbnail_url} alt="" loading="lazy"/>
+                  </span>
+                </button>
+                {template.category && <span className="catalog-label">{template.category}</span>}
+                <button className="catalog-heart" aria-label={`Favourite ${template.name}`} aria-pressed={favorites.includes(template.id)} onClick={() => setFavorites(prev => prev.includes(template.id) ? prev.filter(id => id !== template.id) : [...prev, template.id])}><LineIcon name="heart"/></button>
+              </div>
+              <button className="catalog-name" onClick={() => chooseTemplate(template.id)}>{template.name}</button>
+              {design && <p className="catalog-description">{design.description}</p>}
+            </article>
+          })}</div>
           {catalogLoading && <div className="template-empty"><h3>Loading templates…</h3></div>}
           {catalogError && <div className="template-empty"><h3>Templates could not be loaded.</h3><p>{catalogError}</p></div>}
           {!catalogLoading && !catalogError && filtered.length === 0 && <div className="template-empty"><h3>A beautiful beginning is on its way.</h3><p>No templates match this selection yet.</p><button onClick={() => { setCategory('All Templates'); setQuery(''); setSort('featured') }}>Explore all templates <ButtonArrow/></button></div>}
-          <footer className="showcase-footer">SHAADI INVITES <span>·</span> A celebration begins with an invitation</footer>
+          </div>
         </section>
-      </div>
-      <aside id="live-preview" className="showcase-preview" aria-label="Live invitation preview">
-        <div className="phone-stage"><div className="iphone-frame"><div className="iphone-screen">
-          {!previewLoaded && currentTemplate && <img className="phone-placeholder" style={{ zIndex: 2, pointerEvents: 'none' }} src={currentTemplate.thumbnail_url} alt="Loading invitation preview"/>}
-          {currentTemplate && <InvitationPreviewFrame templateId={currentTemplate.id} key={selected} src={path} title={`${currentTemplate.name}: interactive wedding invitation`} allow="autoplay; fullscreen" style={{ opacity: previewLoaded ? 1 : 0 }} onLoad={() => setPreviewLoaded(true)} allowFullScreen/>}
-          <div className="dynamic-island" aria-hidden="true"><span/></div>
-        </div></div></div>
-      </aside>
     </main>
-    {info && <div className="studio-modal-backdrop" onClick={() => setInfo(null)}><section className="studio-modal" role="dialog" aria-modal="true" aria-label={info} onClick={e => e.stopPropagation()} onKeyDown={e => { if(e.key === 'Escape') setInfo(null) }}><button autoFocus className="modal-close" onClick={() => setInfo(null)} aria-label="Close">×</button><p className="studio-eyebrow">SHAADI INVITES</p><h2>{info}</h2>{info === 'How It Works' ? <ol><li>Explore the collection and play a live invitation.</li><li>Choose your design and share your celebration details.</li><li>Receive your personal invitation link to share with loved ones.</li></ol> : <p>{info === 'Pricing' ? 'Every celebration is personal. Contact us with your favourite template and customisation needs for a quote.' : 'Thoughtfully crafted digital wedding invitations, bringing your story and traditions to life through beautiful artwork, music, and motion.'}</p>}<a className="gold-button" href={contact} target="_blank" rel="noreferrer">Let’s create your invitation <ButtonArrow/></a></section></div>}
+    <footer className="showcase-footer">SHAADI INVITES <span>·</span> A celebration begins with an invitation</footer>
   </div>
 }

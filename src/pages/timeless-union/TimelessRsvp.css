@@ -1,0 +1,50 @@
+/* RSVP for the Timeless Union copy: the template's carved arch (crown, tiled pillars, base) around a cream sheet on the sky. */
+:where(html.d14-document) .d14-rsvp{position:relative;width:100%;box-sizing:border-box;padding:0;display:flex;justify-content:center;overflow:hidden;background:#a6e3ff url('/templates/timeless-union/assets/1Zg49ggjH1NeMsuurkKzD6m20vo.webp') center/cover no-repeat;color:#4a2c18}
+:where(html.d14-document) .d14-rsvp-arch{position:relative;container-type:inline-size;width:min(100%,640px);display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 0,#fffaf0,#fbeccb 60%,#f4dfb0);filter:drop-shadow(0 18px 30px rgba(30,70,110,.3))}
+:where(html.d14-document) .d14-rsvp-arch img{display:block;width:100%;height:auto;max-width:none;pointer-events:none;user-select:none}
+:where(html.d14-document) .d14-rsvp-crown{position:relative;z-index:2}
+:where(html.d14-document) .d14-rsvp-head{position:absolute;left:11%;right:11%;top:14%;bottom:6%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}
+:where(html.d14-document) .d14-rsvp-lotus{width:9cqw;height:auto;color:#a87932;margin:0 0 1.2cqw}
+:where(html.d14-document) .d14-rsvp-title{margin:0;font:400 13cqw/1 'D14 Event Cinzel Regular','Cinzel',Georgia,serif;letter-spacing:.14em;text-indent:.14em;color:#6b3a1a;text-shadow:0 1px 0 #fff8e6}
+:where(html.d14-document) .d14-rsvp-eyebrow{margin:2.4cqw 0 0;font:500 2.6cqw/1.4 Jost,'EB Garamond',Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:#8a6428}
+:where(html.d14-document) .d14-rsvp-lead{margin:2.6cqw 0 0;font:italic 400 4.8cqw/1.3 'EB Garamond',Georgia,serif;color:#4a2c18}
+:where(html.d14-document) .d14-rsvp-rule{display:flex;align-items:center;justify-content:center;gap:2cqw;margin-top:3.4cqw;width:46%}
+:where(html.d14-document) .d14-rsvp-rule::before,:where(html.d14-document) .d14-rsvp-rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#a87932)}
+:where(html.d14-document) .d14-rsvp-rule::after{transform:scaleX(-1)}
+:where(html.d14-document) .d14-rsvp-rule i{width:1.8cqw;height:1.8cqw;transform:rotate(45deg);background:#a87932}
+/* pillars grow with the form */
+:where(html.d14-document) .d14-rsvp-body{position:relative;z-index:1;padding:0 13cqw 0;margin-top:-28.5cqw}
+:where(html.d14-document) .d14-rsvp-body::before,:where(html.d14-document) .d14-rsvp-body::after{content:'';position:absolute;top:-2px;bottom:-2px;width:5.5cqw;background-repeat:repeat-y;background-size:100% auto;pointer-events:none}
+:where(html.d14-document) .d14-rsvp-body::before{left:0;background-image:url('/templates/timeless-union/assets/rsvp-pillar-l.webp')}
+:where(html.d14-document) .d14-rsvp-body::after{right:0;background-image:url('/templates/timeless-union/assets/rsvp-pillar-r.webp')}
+:where(html.d14-document) .d14-rsvp-base{position:relative;z-index:2;margin-top:-15cqw}
+:where(html.d14-document) .d14-rsvp-form{display:grid;gap:3.6cqw;text-align:left}
+:where(html.d14-document) .d14-rsvp-choice{margin:0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+:where(html.d14-document) .d14-rsvp-choice legend{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:where(html.d14-document) .d14-rsvp-choice label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;min-height:21cqw;padding:5.5cqw 2cqw 2.4cqw;box-sizing:border-box;border:1px solid #c9a35c;border-radius:50% 50% 2.4cqw 2.4cqw/11cqw 11cqw 2.4cqw 2.4cqw;background:linear-gradient(180deg,#fffaf0,#f8e7bf);text-align:center;font:500 3.5cqw/1.25 'EB Garamond',Georgia,serif;color:#5b3a1c;cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s,color .25s,transform .25s}
+:where(html.d14-document) .d14-rsvp-choice label::after{content:'';position:absolute;inset:1.1cqw;border:1px solid rgba(168,121,50,.45);border-radius:inherit;pointer-events:none}
+:where(html.d14-document) .d14-rsvp-choice svg{width:5.2cqw;height:5.2cqw;fill:none;stroke:#a87932;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s,fill .25s}
+:where(html.d14-document) .d14-rsvp-choice label.is-on{background:linear-gradient(180deg,#d9ad5a,#a87932);border-color:#7b5a2a;color:#fff8e6;box-shadow:0 6px 14px rgba(120,80,20,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+:where(html.d14-document) .d14-rsvp-choice label.is-on svg{stroke:#fff8e6;fill:rgba(255,248,230,.25)}
+:where(html.d14-document) .d14-rsvp-choice label.is-on::after{border-color:rgba(255,248,230,.55)}
+:where(html.d14-document) .d14-rsvp-choice input{position:absolute;opacity:0;pointer-events:none}
+:where(html.d14-document) .d14-rsvp-field{display:grid;gap:1.2cqw;font:500 2.6cqw/1.3 Jost,'EB Garamond',Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#8a6428}
+:where(html.d14-document) .d14-rsvp-field em{font-style:normal;opacity:.7;letter-spacing:.1em;text-transform:none}
+:where(html.d14-document) .d14-rsvp-field input,:where(html.d14-document) .d14-rsvp-field textarea{width:100%;box-sizing:border-box;padding:1cqw .4cqw 1.3cqw;border:0;border-bottom:1.5px solid #c9a35c;border-radius:0;background:transparent;color:#3a2010;font:400 4.4cqw/1.4 'EB Garamond',Georgia,serif;letter-spacing:normal;text-transform:none;resize:none;transition:border-color .2s,box-shadow .2s}
+:where(html.d14-document) .d14-rsvp-field textarea{border:1.5px solid #c9a35c;border-radius:1.6cqw;padding:1.6cqw 2.4cqw;background:rgba(255,250,240,.6)}
+:where(html.d14-document) .d14-rsvp-field input:focus,:where(html.d14-document) .d14-rsvp-field textarea:focus{outline:0;border-color:#a87932;box-shadow:0 2px 0 #a87932}
+:where(html.d14-document) .d14-rsvp-choice label:focus-within,:where(html.d14-document) .d14-rsvp-submit:focus-visible{outline:2px solid #6b3a1a;outline-offset:3px}
+:where(html.d14-document) .d14-rsvp-submit{justify-self:center;display:inline-flex;align-items:center;gap:3cqw;min-width:56%;justify-content:center;margin-top:0;padding:3.2cqw 6cqw;border:1px solid #6e4d1d;border-radius:999px;background:linear-gradient(180deg,#e0b765,#b0802f 55%,#9a6b22);color:#fff8e6;font:400 3.6cqw/1 'D14 Event Cinzel Regular','Cinzel',Georgia,serif;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 8px 16px rgba(110,70,15,.35),inset 0 1px 0 rgba(255,255,255,.45);cursor:pointer;transition:filter .2s,transform .2s}
+:where(html.d14-document) .d14-rsvp-submit i{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);background:#fff0c4;flex:none}
+:where(html.d14-document) .d14-rsvp-submit:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+:where(html.d14-document) .d14-rsvp-submit:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+:where(html.d14-document) .d14-rsvp-note{margin:-1cqw 0 0;text-align:center;font:italic 400 3.4cqw/1.5 'EB Garamond',Georgia,serif;color:#8a6428}
+:where(html.d14-document) .d14-rsvp-status{margin:0;min-height:1.4em;text-align:center;font:500 3.8cqw/1.5 'EB Garamond',Georgia,serif;color:#4a2c18}
+:where(html.d14-document) .d14-rsvp-thanks{display:grid;justify-items:center;gap:3cqw;padding:12cqw 0 8cqw;text-align:center;color:#a87932}
+:where(html.d14-document) .d14-rsvp-thanks svg{width:14cqw;height:auto}
+:where(html.d14-document) .d14-rsvp-thanks p{margin:0;font:italic 400 6cqw/1.35 'EB Garamond',Georgia,serif;color:#4a2c18}
+@media (prefers-reduced-motion:reduce){:where(html.d14-document) .d14-rsvp *{transition:none!important}}
+/* name and guest count share a row; extra guest names stay compact */
+:where(html.d14-document) .d14-rsvp-row{display:grid;grid-template-columns:1fr 24cqw;gap:4cqw;align-items:end}
+:where(html.d14-document) .d14-rsvp-row.is-single{grid-template-columns:1fr}
+:where(html.d14-document) .d14-rsvp-guests{display:grid;gap:3cqw}
