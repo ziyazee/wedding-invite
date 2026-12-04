@@ -43,6 +43,21 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "citymart.shaadiinvites.in"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|Facebot|facebot).*"
+        }
+      ],
+      "destination": "/citymart-preview.html"
+    },
+    {
       "source": "/arjunbhavana",
       "destination": "/arjunbhavana.html"
     },
