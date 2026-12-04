@@ -71,8 +71,10 @@ export default function PearlScratch({ label, value, onReveal, width = 620 }: {
         ctx.fillStyle = '#efe5da'
         ctx.fillRect(0, 0, width, height)
       }
-      ctx.fillStyle = 'rgba(117, 92, 66, 0.78)'
-      ctx.font = `${Math.round(height * 0.26)}px 'Imperial Script', 'Pinyon Script', cursive`
+      // Same face, colour and proportions as the ceremony pill titles.
+      ctx.fillStyle = '#765b3f'
+      const face = `'Pinyon Script', cursive`
+      ctx.font = `${Math.round(width * 0.085)}px ${face}`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       ctx.fillText('Scratch to reveal', width * 0.44, height * 0.52)
@@ -131,6 +133,8 @@ export default function PearlScratch({ label, value, onReveal, width = 620 }: {
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { if (!done) paint() }) : null
     observer?.observe(canvas)
     document.fonts?.ready.then(() => { if (!done) paint() })
+    // The canvas never triggers a font download itself, so ask for the face.
+    document.fonts?.load("100px 'Pinyon Script'", 'Scratch to reveal').then(() => { if (!done) paint() }).catch(() => {})
 
     canvas.addEventListener('pointerdown', down)
     canvas.addEventListener('pointermove', move)

@@ -207,6 +207,23 @@
 .pearl .pl-initial { color: #0000007a; }
 .pearl .pl-intro { color: #473c36; }
 .pearl .pl-hint { color: #453933; }
+.pearl .pl-hint-arrow { animation: pl-hint-bob 1.8s ease-in-out infinite; }
+.pearl .pl-hint-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pl-hint-ping 1.8s ease-out infinite;
+}
+@keyframes pl-hint-bob {
+  0%, 100% { transform: translateY(-2px); opacity: 0.6; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+@keyframes pl-hint-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pearl .pl-hint-arrow, .pearl .pl-hint-ring { animation: none; }
+}
 .pearl .pl-cover-amp { color: #c4a082; }
 .pearl .pl-soft { color: #a79b8e; }
 .pearl .pl-guest-body { color: #7d664a; font-weight: 400; }

@@ -404,6 +404,27 @@ function Hero({ data, headingLevel, video, started, textIn, onNearEnd, onEnded }
               {txt(data.cover_hint)}
             </CoverText>
           )}
+          <span
+            aria-hidden="true"
+            className="absolute pl-seq pointer-events-none"
+            style={{
+              ...coverPos(539.5, 1478),
+              translate: '-50% 0',
+              '--seq': `${(5 * COVER_STEP).toFixed(2)}s`,
+            } as CSSProperties}
+          >
+            <svg
+              className="pl-hint-arrow block"
+              style={{ width: coverSize(56), height: coverSize(120) }}
+              viewBox="0 0 24 52"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 1v44" stroke="#453933" strokeWidth="1.6" />
+              <path d="M12 51L4.5 38.5 12 42l7.5-3.5z" fill="#453933" stroke="#453933" strokeWidth="0.8" />
+            </svg>
+          </span>
         </div>
       </InvitationSection>
     </div>
@@ -899,16 +920,16 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
         </Fit>
       </div>
       {date && (
-        <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(44.85, 0.1499, 795, 392)}>
+        <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(44.85, 0.1499, 1037, 392)}>
           {date.weekday}
         </p>
       )}
       {date && (
-        <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(48.59, 0.1499, 866, 389)}>
+        <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(48.59, 0.1499, 1108, 389)}>
           {`${date.day} ${date.month} ${date.year}`}
         </p>
       )}
-      <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(48.59, 0.1499, 1064, 393)}>
+      <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(48.59, 0.1499, 1287, 393)}>
         {formatClock(evField(data, event, 'time'))}
       </p>
       <Fit
@@ -935,7 +956,10 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
       >
         <VenueStage />
       </div>
-      <div className="text-left">
+      <div
+        className="absolute text-left"
+        style={{ top: unit(795 + DETAIL_SHIFT + STAGE_GAP - 5), left: unit(390), right: unit(110) }}
+      >
         <Text
           as="p"
           data-rise=""
@@ -964,6 +988,8 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
             {address}
           </Text>
         )}
+      </div>
+      <div className="text-left" style={{ minHeight: unit(150) }}>
         {notes && (
           <Text
             as="p"
@@ -971,7 +997,7 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
             field={`${event.key}.notes`}
             label={`${event.key} · notes`}
             className="font-serif font-medium italic whitespace-pre-line break-words"
-            style={{ fontSize: unit(36), lineHeight: 1.45, marginTop: unit(44) }}
+            style={{ fontSize: unit(36), lineHeight: 1.45, marginTop: unit(150) }}
           >
             {notes}
           </Text>
