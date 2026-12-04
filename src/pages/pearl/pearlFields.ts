@@ -53,7 +53,7 @@ export const PEARL_DEFAULTS: PearlFields = {
   monogram_groom: '',
   bride_full_name: 'Hafsa',
   groom_full_name: 'Farhan',
-  cover_intro: 'The wedding of',
+  cover_intro: 'The wedding reception of',
   cover_hint: 'Scroll down to explore',
   bride_parents: '',
   intro_line: '',

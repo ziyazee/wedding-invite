@@ -10,11 +10,11 @@ import PearlScratch from './PearlScratch'
 import { downloadPearlCalendar } from './pearlCalendar'
 import {
   PEARL_DEFAULTS, activeEvents, dateRange, evField, firstEvent, flag, formatClock, httpsOnly,
-  initials, parseDate, showBismillah, toPearlFields, txt,
+  parseDate, showBismillah, toPearlFields, txt,
 } from './pearlFields'
 import type { PearlEvent, PearlFields } from './pearlFields'
 import {
-  INK_ANCHORS, anchorStyle, lead, shrinkToFit, unit, useFitSize, useMonogramFit,
+  lead, unit, useFitSize,
 } from './pearlFit'
 import { usePearlCountdown, usePearlReveal } from './usePearlMotion'
 import { usePearlMusic } from './usePearlMusic'
@@ -283,11 +283,14 @@ function Cover({ data, started, onStart }: {
 
 /* -------- hero -------- */
 
-/** The small ornate monogram frame, in the film's 720x1280 pixels. The film's
- * last frame does not include it; `mono-frame.webp` is its linework lifted
- * from `cover.webp` on a transparent ground, so it sits on the film's cooler
- * pearl without a patch, and fades up with the initials. */
+/** The ornate monogram frame, in the film's 720x1280 pixels. The film's last
+ * frame does not include it; `mono-frame.webp` is its linework lifted from
+ * `cover.webp` on a transparent ground, so it sits on the film's pearl without
+ * a patch. The couple's logo (`logo.webp`, trimmed, transparent) sits inside
+ * it, within the frame's clear opening (~164 wide, narrowing top and bottom),
+ * and both fade up together. `LOGO` is a fraction of the frame's box. */
 const MONO_FRAME = { x: 255, y: 228, w: 210, h: 292 }
+const LOGO = { left: 0.255, top: 0.271, width: 0.49, height: 0.479 }
 
 /** The opening film plays here and holds its last frame as the hero
  * background; there is no separate cover photo. As the film nears its end the
@@ -303,8 +306,6 @@ function Hero({ data, headingLevel, video, started, textIn, onNearEnd, onEnded }
   onEnded: () => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const marks = initials(data)
-  const [brideFit, groomFit] = useMonogramFit(ref, 'cover', marks)
   const Heading = `h${headingLevel}` as 'h1'
   const nameSize = useFitSize(ref, '.pl-script', [data.bride_name, data.groom_name], 193.2, 640, { word: 0.25 })
 
@@ -361,15 +362,25 @@ function Hero({ data, headingLevel, video, started, textIn, onNearEnd, onEnded }
               height="438"
               className="absolute inset-0 block h-full w-full max-w-none"
             />
+            <img
+              src={art('logo.webp')}
+              alt=""
+              decoding="async"
+              width="652"
+              height="884"
+              className="absolute block max-w-none"
+              style={{
+                left: `${LOGO.left * 100}%`,
+                top: `${LOGO.top * 100}%`,
+                width: `${LOGO.width * 100}%`,
+                height: `${LOGO.height * 100}%`,
+              }}
+            />
           </span>
-          <CoverText {...anchorStyle(INK_ANCHORS.cover[0], brideFit)} seq={0} className="pl-mono pl-initial">
-            {marks[0]}
-          </CoverText>
-          <CoverText {...anchorStyle(INK_ANCHORS.cover[1], groomFit)} seq={0} className="pl-mono pl-initial">
-            {marks[1]}
-          </CoverText>
           {txt(data.cover_intro) && (
-            <CoverText top={829} size={34.167} lh={1.185} track={0.338} seq={1}
+            <CoverText top={829}
+              size={txt(data.cover_intro).length > 16 ? 24 : 34.167} lh={1.185}
+              track={txt(data.cover_intro).length > 16 ? 0.2 : 0.338} seq={1}
               className="pl-base uppercase pl-intro" field="cover.intro" label="Cover · intro">
               {txt(data.cover_intro)}
             </CoverText>
@@ -662,7 +673,10 @@ const VENUE_TOP = 1257 + DETAIL_SHIFT - 1 - 44.85 * 0.2 / 2
 const STAGE_SPLIT = 745
 const STAGE_W = 690
 const STAGE_H = (STAGE_W * 284) / 518
-const STAGE_GAP = Math.round(STAGE_H + 2 * 40)
+/** Room above the stage for the "The celebration will take place at" line. */
+const STAGE_LEAD = 90
+const STAGE_PAD = 40
+const STAGE_GAP = Math.round(STAGE_LEAD + STAGE_H + 2 * STAGE_PAD)
 const PILL = 'pl-pill flex shrink-0 items-center justify-center font-serif font-semibold uppercase'
 const PILL_STYLE: CSSProperties = {
   width: unit(781),
@@ -701,7 +715,7 @@ function Chevron() {
 const PILL_CARD = {
   file: 'pill-card.jpg', w: 960, h: 540,
   cut: { from: 121, to: 413 }, top: 300 - CEREMONY_CROP,
-  centreY: 446 - CEREMONY_CROP, textX: 438, textWidth: 540,
+  centreY: 446 - CEREMONY_CROP, textX: 438, textWidth: 520,
 }
 
 /** Equal so the venue pin, which Google centres in the frame, stays centred in
@@ -794,7 +808,10 @@ function VenueStage() {
 function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
   const date = parseDate(data[event.date] as string)
   const title = txt(evField(data, event, 'title'))
-  const titleSize = shrinkToFit(title, 120, PILL_CARD.textWidth, 0.62)
+  // Measured with the real script face, so the title fills the pill's clear
+  // area; the 0.4 factor is only the pre-load estimate.
+  const titleRef = useRef<HTMLDivElement>(null)
+  const titleSize = useFitSize(titleRef, '.pl-pill-title', [title], 110, PILL_CARD.textWidth, { factor: 0.4, word: 0.1 })
   const maps = flag(data, 'show_map') ? httpsOnly(evField(data, event, 'maps_url')) : undefined
   const notes = txt(evField(data, event, 'notes'))
   const address = txt(evField(data, event, 'address'))
@@ -865,19 +882,22 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
           style={{ top: unit(-PILL_CARD.cut.from), width: unit(PILL_CARD.w), height: unit(PILL_CARD.h) }}
         />
       </div>
-      <Fit
-        as="h2"
-        rise="down"
-        top={PILL_CARD.centreY - titleSize * 0.9004 / 2}
-        x={PILL_CARD.textX}
-        size={titleSize}
-        lh={0.9004}
-        className="pl-script pl-brown"
-        field={`${event.key}.title`}
-        label={`${event.key} · title`}
-      >
-        {title}
-      </Fit>
+      <div ref={titleRef}>
+        <Fit
+          as="h2"
+          rise="down"
+          top={PILL_CARD.centreY - titleSize * 0.9004 / 2}
+          x={PILL_CARD.textX}
+          size={titleSize}
+          lh={0.9004}
+          className="pl-pill-title pl-brown"
+          style={{ paddingLeft: 0 }}
+          field={`${event.key}.title`}
+          label={`${event.key} · title`}
+        >
+          {title}
+        </Fit>
+      </div>
       {date && (
         <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(44.85, 0.1499, 795, 392)}>
           {date.weekday}
@@ -891,12 +911,23 @@ function Ceremony({ event, data }: { event: PearlEvent; data: PearlFields }) {
       <p data-rise="" className="absolute whitespace-nowrap pl-d" style={line(48.59, 0.1499, 1064, 393)}>
         {formatClock(evField(data, event, 'time'))}
       </p>
+      <Fit
+        top={STAGE_SPLIT - CEREMONY_CROP + STAGE_PAD}
+        size={30}
+        lh={1.4}
+        track={0.2}
+        className="pl-base font-medium uppercase pl-brown"
+        field={`${event.key}.lead`}
+        label={`${event.key} · lead-in`}
+      >
+        The celebration will take place at
+      </Fit>
       <div
         data-rise=""
         aria-hidden="true"
         className="pointer-events-none absolute pl-brown"
         style={{
-          top: unit(STAGE_SPLIT - CEREMONY_CROP + (STAGE_GAP - STAGE_H) / 2),
+          top: unit(STAGE_SPLIT - CEREMONY_CROP + STAGE_LEAD + STAGE_PAD),
           left: unit((1080 - STAGE_W) / 2),
           width: unit(STAGE_W),
           height: unit(STAGE_H),

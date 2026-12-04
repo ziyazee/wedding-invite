@@ -108,6 +108,13 @@
   font-weight: 400;
   word-spacing: 0.25em;
 }
+/* Celebration card titles: Pinyon Script, whose "r" and "e" read cleaner than
+   Imperial Script's at this size. */
+.pearl .pl-pill-title {
+  font-family: 'Pinyon Script', var(--pl-script-face);
+  font-weight: 400;
+  word-spacing: 0.1em;
+}
 .pearl .pl-mono {
   font-family: var(--pl-mono-face);
   font-weight: 400;
