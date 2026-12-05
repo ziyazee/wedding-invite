@@ -100,11 +100,112 @@ const CARD_THEMES: Record<number, CardTheme> = {
   },
 }
 
-async function themeAssets(theme: CardTheme) {
-  const [background, nameFont] = await Promise.all([
-    readFile(join(process.cwd(), theme.background)),
+/** Opening stills (relative to the project root) and sample backdrop colours for every
+ * template without hand-made card artwork. Each becomes a 9:16 panel like Kerala Dawn's.
+ * Mirrors `designs` in src/invitations/model.ts; kept here so this entry stays self-contained. */
+const PANEL_CARDS: Record<number, { image: string; color: string }> = {
+  1: { image: 'public/templates/royal-grace/opening-poster.jpg', color: '#8b9274' },
+  2: { image: 'public/templates/majestic/assets/hero-poster-DkA1j00-.jpg', color: '#e9dfca' },
+  3: { image: 'public/templates/a-timeless-union/timeless-union-opening.jpg', color: '#f8f2e9' },
+  4: { image: 'public/templates/mandap-at-dusk/preview.jpg', color: '#d19b72' },
+  5: { image: 'public/templates/secret-garden/assets/opened.jpg', color: '#d6d8c3' },
+  7: { image: 'public/templates/bloom/assets/welcome-flowers-Dy0evJgO.webp', color: '#e9c9bd' },
+  8: { image: 'public/templates/the-artful-love-story/assets/zBRd2fZShor1nxxKvdVKhKU.png', color: '#fbf5ed' },
+  9: { image: 'public/templates/maroon-letter/demo.webp', color: '#31090e' },
+  10: { image: 'public/templates/emerald-parchment/demo.webp', color: '#0f1e16' },
+  11: { image: 'public/templates/shaadipath-t02/assets/layers/Herp Palace.webp', color: '#0d1b3e' },
+  12: { image: 'public/templates/destination-wedding/wedding/background_gate.webp', color: '#1a3a2a' },
+  13: { image: 'public/templates/raabta/assets/mosque-scene.webp', color: '#1b2838' },
+  14: { image: 'public/templates/qubool/assets/gate/00-gate.webp', color: '#2a1f1a' },
+  15: { image: 'public/templates/mangal/assets/gate/00-gate-p.webp', color: '#8B1A1A' },
+  16: { image: 'public/templates/viah/assets/gate/00-gate-p.webp', color: '#c2185b' },
+  17: { image: 'public/templates/tajmahal/assets/opening-poster.jpg', color: '#101a30' },
+  18: { image: 'public/templates/kerala/assets/opening-poster.jpg', color: '#0a1a0f' },
+  21: { image: 'public/templates/punjabi-heritage/opening-near.webp', color: '#F3E4C6' },
+  22: { image: 'public/templates/arabesque-nikah/opening-courtyard.webp', color: '#123d40' },
+  23: { image: 'public/templates/tamil-wedding/opening-poster.jpg', color: '#f2ead9' },
+  24: { image: 'public/templates/botanical/opening-botanical-plate.jpg', color: '#f3ede4' },
+  25: { image: 'public/templates/muslim-royal/opening-far.jpg', color: '#f6eedc' },
+  26: { image: 'public/templates/punjabi-wedding/opening-poster.jpg', color: '#fdf6f4' },
+  27: { image: 'public/templates/royal-hindu/opening-far-sarovar.jpg', color: '#f6ecda' },
+  28: { image: 'public/templates/santorini-blue/opening-caldera-scene.jpg', color: '#faf8f3' },
+  29: { image: 'public/templates/darwaza/mahal-bg.webp', color: '#0d0b07' },
+}
+
+function relativeLuminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+/** Same layout as Kerala Dawn: opening still on the right, names on the backdrop. Text colours
+ * are picked for contrast against the backdrop, so every template stays legible. */
+function panelTheme(template: number): CardTheme | undefined {
+  const card = PANEL_CARDS[template]
+  if (!card) return undefined
+  const light = '#F5EFE0'
+  const dark = '#2B241D'
+  const onDark = contrastRatio(card.color, light) >= contrastRatio(card.color, dark)
+  return {
+    background: card.image,
+    panel: { left: 846, width: 354 },
+    nameSize: { max: 96, min: 44, scale: 900 },
+    left: 56,
+    width: 720,
+    backdrop: card.color,
+    main: onDark ? light : dark,
+    accent: onDark ? '#E8B84A' : '#7A5A2E',
+    kicker: { top: 118, size: 20, spacing: 5 },
+    first: { top: 146, height: 110 },
+    joiner: { top: 258, height: 46, size: 40 },
+    second: { top: 302, height: 110 },
+    date: { top: 432, size: 26 },
+    celebrations: { top: 474, size: 24, small: 20 },
+    company: { top: 514, alone: 484, size: 20 },
+  }
+}
+
+/** Bundled file first; some stills sit outside the `includeFiles` globs, so fall back to the site. */
+async function loadImage(path: string, origin: string): Promise<Buffer | null> {
+  try {
+    return await readFile(join(process.cwd(), path))
+  } catch {
+    // Not bundled; try the deployed copy.
+  }
+  try {
+    const response = await fetch(new URL(encodeURI(path.replace(/^public/, '')), origin), { signal: AbortSignal.timeout(4000) })
+    if (response.ok) return Buffer.from(await response.arrayBuffer())
+  } catch {
+    // Caller falls back to the shared card.
+  }
+  return null
+}
+
+async function themeAssets(theme: CardTheme, origin: string) {
+  const [source, nameFont] = await Promise.all([
+    loadImage(theme.background, origin),
     theme.nameFont ? readFile(join(process.cwd(), theme.nameFont)) : null,
   ])
+  if (!source) return null
+  let background = source
+  if (theme.panel) {
+    // Stills may be webp/png or any size; satori needs JPEG, and the panel only shows 9:16.
+    try {
+      background = await sharp(source)
+        .resize(theme.panel.width * 2, 1260, { fit: 'cover', position: 'attention' })
+        .jpeg({ quality: 84, mozjpeg: true })
+        .toBuffer()
+    } catch {
+      return null
+    }
+  }
   return {
     background: `data:image/jpeg;base64,${background.toString('base64')}`,
     nameFont: nameFont ? Uint8Array.from(nameFont).buffer : null,
@@ -329,9 +430,9 @@ async function renderPreview(req: Request) {
     { name: 'Preview Date', data: assets.dateFont, weight: 400 as const, style: 'normal' as const },
   ]
 
-  const theme = CARD_THEMES[template]
-  if (theme) {
-    const themed = await themeAssets(theme)
+  const theme = CARD_THEMES[template] ?? panelTheme(template)
+  const themed = theme ? await themeAssets(theme, new URL(req.url).origin) : null
+  if (theme && themed) {
     return new ImageResponse(
       themedCard(theme, { firstName, secondName, weddingDate, celebrationNames, companyName }, themed.background),
       {

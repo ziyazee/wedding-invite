@@ -54,6 +54,9 @@ performed while implementing this feature.
 - New stores see only selected templates in the storefront and dashboard. The
   database rejects creating orders outside that collection. Existing stores keep
   their existing catalogue behaviour. Existing orders can still be edited.
+  When a shared template is activated, the `invitation_templates` trigger from
+  `202612040002_grant_new_templates_to_restricted_stores.sql` grants it to every
+  restricted store. Apply that migration; existing grants are not changed.
 - Store and invitation hostname writes share a transaction lock and reject
   collisions; reserved hostnames are also rejected. Email uniqueness is enforced
   by the existing companies index. Existing unlinked non-admin Auth accounts can

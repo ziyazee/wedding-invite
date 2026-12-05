@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/og.ts": {
-      "includeFiles": "public/{og-*.jpg,templates/pearl/fonts/imperial-script.ttf,templates/secret-garden/assets/cormorant-garamond-latin-400-normal-B7YtguxJ.woff,templates/secret-garden/assets/cormorant-garamond-latin-300-italic-DRnsRYID.woff,templates/kerala-dawn/*.jpg}"
+      "includeFiles": "public/{og-*.jpg,templates/pearl/fonts/imperial-script.ttf,templates/secret-garden/assets/cormorant-garamond-latin-{400-n,300-i}*.woff,templates/*/*.{jpg,webp}}"
     }
   },
   "proxy": {
