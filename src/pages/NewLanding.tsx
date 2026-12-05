@@ -21,6 +21,23 @@ const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:it
 const WHATSAPP_NUMBER = '917975948093'
 const whatsapp = (message = 'Hi! I would like a wedding invitation.') => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
+const HEARTS = Array.from({ length: 26 }, (_, index) => {
+  const random = (salt: number) => {
+    const value = Math.sin((index + 1) * 12.9898 + salt * 78.233) * 43758.5453
+    return value - Math.floor(value)
+  }
+  return {
+    left: `${(index / 26) * 100 + random(1) * 3.8}%`,
+    size: `${10 + random(2) * 16}px`,
+    fall: `${13 + random(3) * 12}s`,
+    delay: `${-random(4) * 25}s`,
+    sway: `${3 + random(5) * 3}s`,
+    drift: `${(random(6) - .5) * 70}px`,
+    alpha: (.28 + random(7) * .45).toFixed(2),
+    tone: random(8) > .7 ? 'is-solid' : '',
+  }
+})
+
 const HERO_FILM = { video: '/templates/majestic/assets/hero-bg-l-slFnvE.mp4', poster: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg' }
 
 const RIBBON = ['Every function on one link', 'Opens on any phone', 'No app for guests', 'Your own song', 'Live countdown', 'Venue maps', 'RSVP in one tap', 'Edit after sending', 'Made by our team']
@@ -554,6 +571,11 @@ export default function NewLanding() {
 
   return <div className="nl-page" ref={root}>
     <div className="nl-sunlight-layer" aria-hidden="true"><div className="nl-sunlight"><span /><span /><span /><span /><span /><span /></div></div>
+    <div className="nl-hearts" aria-hidden="true">
+      {HEARTS.map((heart, index) => <span key={index} className={heart.tone} style={{ left: heart.left, opacity: heart.alpha, '--size': heart.size, '--fall': heart.fall, '--delay': heart.delay, '--sway': heart.sway, '--drift': heart.drift } as CSSProperties}>
+        <svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11.4A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3c0 6.2-8.5 11.4-8.5 11.4Z" /></svg>
+      </span>)}
+    </div>
 
     <header className="nl-nav">
       <a className="nl-brand" href="/new-landing" aria-label="Shaadi Invites home">
