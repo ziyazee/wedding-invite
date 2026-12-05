@@ -98,6 +98,73 @@ const CARD_THEMES: Record<number, CardTheme> = {
     celebrations: { top: 474, size: 24, small: 20 },
     company: { top: 514, alone: 484, size: 20 },
   },
+  // Generated artwork cards (`public/og-{name}.jpg`, ornaments at the edges, calm centre).
+  // `left`/`width` is the clear text column for each artwork.
+  1: artTheme('royal-grace', { backdrop: '#f4ede0', main: '#4f5a43', accent: '#8b7a4a', left: 270, width: 600 }),
+  2: artTheme('majestic', { backdrop: '#f2e3d6', main: '#6b4a3a', accent: '#a98354', left: 300, width: 600 }),
+  // The kalash hangs at top centre, so the whole stack starts lower.
+  3: artTheme('a-timeless-union', {
+    backdrop: '#f6ead4', main: '#7a1f1f', accent: '#b8741a', left: 280, width: 640,
+    kicker: { top: 146, size: 20, spacing: 5 },
+    first: { top: 172, height: 100 },
+    joiner: { top: 270, height: 44, size: 44 },
+    second: { top: 310, height: 100 },
+    date: { top: 424, size: 26 },
+    celebrations: { top: 462, size: 24, small: 20 },
+    company: { top: 504, alone: 476, size: 20 },
+  }),
+  4: artTheme('mandap-at-dusk', { backdrop: '#f3c9a9', main: '#5a2b1a', accent: '#9c4a22', left: 270, width: 660 }),
+  5: artTheme('secret-garden', { backdrop: '#d4dcc3', main: '#3f5238', accent: '#8a7440', left: 310, width: 560 }),
+  7: artTheme('bloom', { backdrop: '#f8d9d0', main: '#7a3a45', accent: '#b0705a', left: 320, width: 520, company: { top: 534, alone: 500, size: 20 } }),
+  8: artTheme('the-artful-love-story', { backdrop: '#fbf1dc', main: '#6e1f3a', accent: '#a8741f', left: 270, width: 660 }),
+  9: artTheme('maroon-letter', { backdrop: '#3a0a12', main: '#f6e7c8', accent: '#e0b35c', left: 260, width: 680 }),
+  10: artTheme('emerald-parchment', { backdrop: '#0f2a1d', main: '#f3ead2', accent: '#d9b45a' }),
+  11: artTheme('royal-jodhpur', { backdrop: '#0e1c40', main: '#f4ecd6', accent: '#e1b866' }),
+  12: artTheme('destination-wedding', { backdrop: '#173c2b', main: '#f3e8c8', accent: '#e0b860', left: 260, width: 680 }),
+  13: artTheme('raabta', { backdrop: '#0f1c3a', main: '#f4ecd8', accent: '#e0bd6b', left: 260, width: 680 }),
+  14: artTheme('qubool', { backdrop: '#2f2016', main: '#f1e3c4', accent: '#d2a24f' }),
+  15: artTheme('mangal', { backdrop: '#9b1319', main: '#fff1d6', accent: '#ffd27a', left: 340, width: 520, company: { top: 534, alone: 500, size: 20 } }),
+  16: artTheme('viah', { backdrop: '#c2104f', main: '#fff3dc', accent: '#ffd36b', left: 280, width: 640 }),
+  17: artTheme('tajmahal', { backdrop: '#0f1b3a', main: '#f3ecd9', accent: '#e0bf78', left: 260, width: 680 }),
+  18: artTheme('kerala', { backdrop: '#0f2a1b', main: '#f6efdc', accent: '#e3bf6a', left: 280, width: 600 }),
+  21: artTheme('punjabi-heritage', { backdrop: '#f6e8cf', main: '#6d1d2a', accent: '#a8641a', left: 300, width: 520, company: { top: 534, alone: 500, size: 20 } }),
+  22: artTheme('arabesque-nikah', { backdrop: '#0f3b44', main: '#f5ecd6', accent: '#e1bf7c', left: 260, width: 640 }),
+  // Temple-border bands top and bottom: keep the text between them.
+  23: artTheme('tamil-wedding', {
+    backdrop: '#f6ead2', main: '#7a1a1f', accent: '#a8741f', left: 250, width: 700,
+    kicker: { top: 124, size: 20, spacing: 5 },
+    first: { top: 150, height: 104 },
+    joiner: { top: 254, height: 44, size: 44 },
+    second: { top: 294, height: 104 },
+    date: { top: 414, size: 26 },
+    celebrations: { top: 452, size: 24, small: 20 },
+    company: { top: 496, alone: 466, size: 20 },
+  }),
+  24: artTheme('botanical', { backdrop: '#f5eddf', main: '#4a5a3d', accent: '#8d7436', left: 260, width: 640 }),
+  25: artTheme('muslim-royal', { backdrop: '#f4efe4', main: '#1c5a43', accent: '#a8863a', left: 280, width: 640 }),
+  26: artTheme('punjabi-wedding', { backdrop: '#fbe9e4', main: '#7b3347', accent: '#b0703a', left: 250, width: 700 }),
+  27: artTheme('royal-hindu', { backdrop: '#f3e5c8', main: '#6b3a1b', accent: '#a8741f', left: 280, width: 620 }),
+  // The painted Santorini scene fills the left third, so text sits right of centre.
+  28: artTheme('santorini-blue', { backdrop: '#f9f7f1', main: '#1d4f8c', accent: '#c2306f', left: 470, width: 420, nameSize: { max: 96, min: 40, scale: 640 } }),
+  29: artTheme('darwaza', { backdrop: '#0b0906', main: '#f3e6c4', accent: '#d9ad55', left: 260, width: 680 }),
+}
+
+/** Centred card over generated artwork; most themes only choose colours and a text column. */
+function artTheme(file: string, over: Partial<CardTheme> & Pick<CardTheme, 'backdrop' | 'main' | 'accent'>): CardTheme {
+  return {
+    background: `public/og-${file}.jpg`,
+    nameSize: { max: 100, min: 44, scale: 900 },
+    left: 240,
+    width: 720,
+    kicker: { top: 118, size: 22, spacing: 5 },
+    first: { top: 148, height: 110 },
+    joiner: { top: 258, height: 46, size: 46 },
+    second: { top: 300, height: 110 },
+    date: { top: 428, size: 28 },
+    celebrations: { top: 470, size: 26, small: 22 },
+    company: { top: 514, alone: 486, size: 22 },
+    ...over,
+  }
 }
 
 /** Opening stills (relative to the project root) and sample backdrop colours for every
@@ -195,16 +262,13 @@ async function themeAssets(theme: CardTheme, origin: string) {
   ])
   if (!source) return null
   let background = source
-  if (theme.panel) {
-    // Stills may be webp/png or any size; satori needs JPEG, and the panel only shows 9:16.
-    try {
-      background = await sharp(source)
-        .resize(theme.panel.width * 2, 1260, { fit: 'cover', position: 'attention' })
-        .jpeg({ quality: 84, mozjpeg: true })
-        .toBuffer()
-    } catch {
-      return null
-    }
+  // Stills may be webp/png or any size, and generated art is 16:9; satori needs JPEG at the card's ratio.
+  try {
+    background = theme.panel
+      ? await sharp(source).resize(theme.panel.width * 2, 1260, { fit: 'cover', position: 'attention' }).jpeg({ quality: 84, mozjpeg: true }).toBuffer()
+      : await sharp(source).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 90, mozjpeg: true }).toBuffer()
+  } catch {
+    return null
   }
   return {
     background: `data:image/jpeg;base64,${background.toString('base64')}`,
@@ -430,8 +494,15 @@ async function renderPreview(req: Request) {
     { name: 'Preview Date', data: assets.dateFont, weight: 400 as const, style: 'normal' as const },
   ]
 
-  const theme = CARD_THEMES[template] ?? panelTheme(template)
-  const themed = theme ? await themeAssets(theme, new URL(req.url).origin) : null
+  const origin = new URL(req.url).origin
+  const handmade = CARD_THEMES[template]
+  let theme = handmade ?? panelTheme(template)
+  let themed = theme ? await themeAssets(theme, origin) : null
+  if (!themed && handmade) {
+    // Artwork missing from the deployment: fall back to the template's opening still.
+    theme = panelTheme(template)
+    themed = theme ? await themeAssets(theme, origin) : null
+  }
   if (theme && themed) {
     return new ImageResponse(
       themedCard(theme, { firstName, secondName, weddingDate, celebrationNames, companyName }, themed.background),
