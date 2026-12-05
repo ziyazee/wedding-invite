@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties, ReactNode, SyntheticEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -8,7 +8,6 @@ import 'lenis/dist/lenis.css'
 import InvitationPreviewFrame from '../invitations/InvitationPreviewFrame'
 import { invitationExample } from '../invitations/templateData'
 import { designs } from '../invitations/model'
-import CatalogScreen from '../invitations/CatalogScreen'
 import { loadTemplateCatalog } from '../invitations/templateCatalog'
 import type { InvitationTemplate } from '../invitations/templateCatalog'
 import { TEMPLATE_INTRO_VIDEOS, TEMPLATE_INTRO_IMAGES } from '../lib/templateCardData'
@@ -37,6 +36,34 @@ const HEARTS = Array.from({ length: 26 }, (_, index) => {
     tone: random(8) > .7 ? 'is-solid' : '',
   }
 })
+
+function LogoMark() {
+  return <svg className="nl-logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id="nl-logo-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#ffe3ea" />
+        <stop offset=".45" stopColor="#e9a9b9" />
+        <stop offset="1" stopColor="#b9667f" />
+      </linearGradient>
+      <radialGradient id="nl-logo-seal" cx=".38" cy=".3" r=".8">
+        <stop offset="0" stopColor="#ffd4de" />
+        <stop offset=".5" stopColor="#e07c98" />
+        <stop offset="1" stopColor="#9c2f52" />
+      </radialGradient>
+    </defs>
+    <rect x="7" y="15" width="50" height="36" rx="7" fill="none" stroke="url(#nl-logo-gold)" strokeWidth="2.4" />
+    <path d="M9 19.5 27.4 34.8M54.9 19.5 36.6 34.8M9.5 48.6 24 37.4M54.5 48.6 40 37.4" fill="none" stroke="url(#nl-logo-gold)" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M32 47.5C23.6 42.2 21.2 37.3 23.6 33.4c2.2-3.5 6.4-3.4 8.4-.3 2-3.1 6.2-3.2 8.4.3 2.4 3.9 0 8.8-8.4 14.1Z" fill="url(#nl-logo-seal)" stroke="#ffe3ea" strokeWidth="1.1" strokeLinejoin="round" />
+    <path d="M26.6 35.2c.6-1.4 2-2 3.2-1.6" fill="none" stroke="#fff3f6" strokeWidth="1.2" strokeLinecap="round" opacity=".85" />
+  </svg>
+}
+
+function Logo() {
+  return <>
+    <LogoMark />
+    <span className="nl-logo-word"><b>Shaadi</b><small>Invites</small></span>
+  </>
+}
 
 const HERO_FILM = { video: '/templates/majestic/assets/hero-bg-l-slFnvE.mp4', poster: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg' }
 
@@ -233,6 +260,13 @@ function Showcase({ templates, onOpen }: { templates: InvitationTemplate[]; onOp
   </section>
 }
 
+const CATALOG_SHOTS = '/landing/new-landing/catalog/'
+
+const fallBackTo = (src: string) => (event: SyntheticEvent<HTMLImageElement>) => {
+  if (event.currentTarget.src.endsWith(src)) return
+  event.currentTarget.src = src
+}
+
 function Collection({ templates, loading, error, onOpen }: {
   templates: InvitationTemplate[]; loading: boolean; error: string; onOpen: (template: InvitationTemplate) => void
 }) {
@@ -241,7 +275,6 @@ function Collection({ templates, loading, error, onOpen }: {
   const [searchOpen, setSearchOpen] = useState(false)
   const [sort, setSort] = useState('featured')
   const [favorites, setFavorites] = useState<number[]>([])
-  const [seed] = useState(() => Math.floor(Math.random() * 2 ** 32))
   const categories = ['All', ...new Set(templates.map(template => template.category).filter(Boolean))]
   const ordered = sort === 'name' ? [...templates].sort((a, b) => a.name.localeCompare(b.name)) : templates
   const shown = ordered.filter(template => (category === 'All' || template.category === category)
@@ -274,17 +307,12 @@ function Collection({ templates, loading, error, onOpen }: {
     <div className="nl-catalog-grid">
       {!loading && !error && shown.map(template => {
         const design = designs.find(item => item.id === template.id)
-        const screen = invitationExample(template.id)
-          ? `/client/live-preview?catalog=1&template=${template.id}`
-          : design?.route || template.preview_url
         const liked = favorites.includes(template.id)
-        return <article className="nl-catalog-card" key={template.id}>
+        return <article className="nl-catalog-card" key={template.id} data-template={template.id}>
           <div className="nl-catalog-stage">
             <button type="button" className="nl-catalog-pair" aria-label={`Preview ${template.name}`} onClick={() => onOpen(template)}>
-              <span className="nl-catalog-sheet">
-                <CatalogScreen src={screen} poster={template.thumbnail_url} title={`${template.name} interior`} seed={(seed ^ template.id) >>> 0} />
-              </span>
-              <span className="nl-catalog-handset"><img src={template.thumbnail_url} alt="" loading="lazy" /></span>
+              <span className="nl-catalog-sheet"><img src={`${CATALOG_SHOTS}${template.id}-sheet.jpg`} alt="" loading="lazy" decoding="async" onError={fallBackTo(template.thumbnail_url)} /></span>
+              <span className="nl-catalog-handset"><img src={`${CATALOG_SHOTS}${template.id}-phone.jpg`} alt="" loading="lazy" decoding="async" onError={fallBackTo(template.thumbnail_url)} /></span>
             </button>
             {template.category && <span className="nl-catalog-label">{template.category}</span>}
             <button type="button" className="nl-catalog-heart" aria-label={`Favourite ${template.name}`} aria-pressed={liked}
@@ -428,8 +456,8 @@ export default function NewLanding() {
     const hero = gsap.timeline({ defaults: { ease: 'power4.out' } })
     hero
       .from('.nl-set', { autoAlpha: 0, duration: 1.6, ease: 'power2.out' })
-      .from('.nl-scene-light', { autoAlpha: 0, scaleY: 0.4, transformOrigin: '50% 0%', duration: 2.2, ease: 'power3.out' }, 0.25)
-      .from('.nl-stand', { y: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.06 }, 0.55)
+      .from('.nl-stand', { y: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.06 }, 0.45)
+      .from('.nl-scene-light', { autoAlpha: 0, scaleY: 0.4, transformOrigin: '50% 0%', duration: 1.8, ease: 'expo.out' }, 0.75)
       .from('.nl-hero-rest', { y: -140, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)
       .from('.nl-hero-cast', { scaleX: 0.2, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)
       .fromTo('.nl-hero-rest .nl-phone-screen > video',
@@ -579,8 +607,7 @@ export default function NewLanding() {
 
     <header className="nl-nav">
       <a className="nl-brand" href="/new-landing" aria-label="Shaadi Invites home">
-        <img src="/logo-landing.png" alt="" />
-        <span>Shaadi Invites</span>
+        <Logo />
       </a>
       <nav aria-label="Sections">
         <button type="button" onClick={() => go('collection')}>Designs</button>
@@ -589,7 +616,6 @@ export default function NewLanding() {
         <button type="button" onClick={() => go('questions')}>Questions</button>
       </nav>
       <div className="nl-nav-end">
-        <a className="nl-nav-login" href="/login">Log in</a>
         <a className="nl-btn nl-btn-small" href={whatsapp()} target="_blank" rel="noreferrer">Start your card</a>
       </div>
     </header>
@@ -865,7 +891,7 @@ export default function NewLanding() {
     <footer className="nl-footer">
       <div className="nl-footer-grid">
         <div className="nl-footer-brand">
-          <span className="nl-brand"><img src="/logo-landing.png" alt="" /><span>Shaadi Invites</span></span>
+          <span className="nl-brand" aria-label="Shaadi Invites"><Logo /></span>
           <p>Digital wedding invitations with opening films, music and every function, made in India for families everywhere.</p>
         </div>
         <nav aria-label="Explore">
