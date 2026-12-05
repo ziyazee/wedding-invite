@@ -9,6 +9,7 @@ import { isSupabaseConfigured, supabase } from './lib/supabase'
 // Route boundaries keep dashboards, editor tools and unrelated designs out of
 // the initial guest-page dependency graph.
 const Landing = lazySitePage(() => import('./pages/Landing'))
+const NewLanding = lazy(() => import('./pages/NewLanding'))
 const Create = lazySitePage(() => import('./pages/Create'))
 const Preview = lazySitePage(() => import('./pages/Preview'))
 const PublicInvite = lazySitePage(() => import('./pages/PublicInvite'))
@@ -118,7 +119,7 @@ export default function App() {
   const { pathname } = useLocation()
   const invitationRoute = pathname === '/client/live-preview' || (
     pathname !== '/' &&
-    !/^\/(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy)(?:\/|$)/.test(pathname) &&
+    !/^\/(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy|new-landing)(?:\/|$)/.test(pathname) &&
     !/^\/(?:test-)?\d+-[A-Za-z0-9_-]{16}\/?$/.test(pathname)
   )
   // Store previews must reach the shared renderer on the same origin so they
@@ -135,6 +136,7 @@ export default function App() {
     <InvitationViewport><Suspense fallback={invitationRoute ? <InvitationLoading /> : null}>
     <InvitationLoadingBoundary key={pathname} enabled={invitationRoute && pathname !== '/client/live-preview'}><Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/new-landing" element={<NewLanding />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/login" element={<Login />} />
       <Route path="/account/setup" element={<AccountSetup />} />

@@ -14,6 +14,7 @@ Source: `src/App.tsx`
 |-------|-----------|------|---------|
 | `/` | `Landing` | Public | Template showcase landing page |
 | `/privacy` | `Privacy` | Public | Privacy policy |
+| `/new-landing` | `NewLanding` | Public | Draft dark-rose landing redesign (floating phone hero, card-turn scene); excluded from invitation viewport and proxy invite lookup |
 | `/login` | `Login` | Public | Email/password authentication |
 | `/client/dashboard` | `ClientDashboard` | Client | Client workspace |
 | `/testing567` | `ClientDashboardTesting` | Client | Testing dashboard (shows hidden templates) |

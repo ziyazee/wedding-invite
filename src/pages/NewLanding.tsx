@@ -1,0 +1,893 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import InvitationPreviewFrame from '../invitations/InvitationPreviewFrame'
+import { invitationExample } from '../invitations/templateData'
+import { designs } from '../invitations/model'
+import CatalogScreen from '../invitations/CatalogScreen'
+import { loadTemplateCatalog } from '../invitations/templateCatalog'
+import type { InvitationTemplate } from '../invitations/templateCatalog'
+import { TEMPLATE_INTRO_VIDEOS, TEMPLATE_INTRO_IMAGES } from '../lib/templateCardData'
+import './NewLanding.css'
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+const ART = '/landing/new-landing/'
+const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
+const WHATSAPP_NUMBER = '917975948093'
+const whatsapp = (message = 'Hi! I would like a wedding invitation.') => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+
+const HERO_FILM = { video: '/templates/majestic/assets/hero-bg-l-slFnvE.mp4', poster: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg' }
+
+const RIBBON = ['Every function on one link', 'Opens on any phone', 'No app for guests', 'Your own song', 'Live countdown', 'Venue maps', 'RSVP in one tap', 'Edit after sending', 'Made by our team']
+
+const STORY = [
+  { title: 'The card you would have printed', text: 'Your names, set like letterpress on blush paper. It reaches every family on WhatsApp as one link.' },
+  { title: 'Turn it over', text: 'It opens with its own film and the song you chose, the way a card is meant to be opened.' },
+  { title: 'Everything is inside', text: 'A live countdown, every function with its venue and map, and RSVP in one tap.' },
+]
+
+const FUNCTIONS = [
+  { name: 'Haldi', when: 'Fri, 10:00 am', tone: '#e2b867' },
+  { name: 'Mehndi', when: 'Fri, 6:00 pm', tone: '#9fae86' },
+  { name: 'Sangeet', when: 'Sat, 8:00 pm', tone: '#d9a0ab' },
+  { name: 'Wedding', when: 'Sun, 11:00 am', tone: '#b76e79' },
+  { name: 'Reception', when: 'Mon, 7:30 pm', tone: '#8e6a8a' },
+]
+
+const GUESTS = [
+  { name: 'Groom’s family', note: 'All functions', initials: ['R', 'S', 'K'] },
+  { name: 'Bride’s family', note: 'All functions', initials: ['M', 'P', 'A'] },
+  { name: 'College friends', note: 'Sangeet and wedding', initials: ['T', 'N', 'V'] },
+  { name: 'Office', note: 'Reception only', initials: ['D', 'J', 'L'] },
+]
+
+const COMPARE = [
+  { label: 'Opening film and music', us: true, print: false, image: false },
+  { label: 'Every function with its own venue map', us: true, print: false, image: false },
+  { label: 'Live countdown to the day', us: true, print: false, image: false },
+  { label: 'Guests RSVP from the invitation', us: true, print: false, image: false },
+  { label: 'Change details after sending', us: true, print: false, image: false },
+  { label: 'Reaches every relative instantly', us: true, print: false, image: true },
+  { label: 'Feels personal and keepsake-worthy', us: true, print: true, image: false },
+]
+
+const STEPS = [
+  { title: 'Choose a design', text: 'Open any design on a live phone and pick the one that feels like you.' },
+  { title: 'Send your details on WhatsApp', text: 'Names, families, functions, venues and the song you love. Voice notes are welcome.' },
+  { title: 'We build it, you approve', text: 'Our team sets every line by hand and sends you a preview. Share the link once you are happy.' },
+]
+
+const FAQS = [
+  { q: 'How do I order an invitation?', a: 'Choose a design from the collection and message us on WhatsApp. We confirm your package, collect your details and send you a first preview to approve.' },
+  { q: 'Who fills in our details?', a: 'Our team does. Send names, families, functions and venues in any format you like, and we place every line on the invitation for you.' },
+  { q: 'How do guests open it?', a: 'You share one link on WhatsApp. It opens in the phone’s browser, so guests do not need an app or an account.' },
+  { q: 'How many functions can we add?', a: 'Haldi, mehndi, sangeet, wedding, reception and more. Each function gets its own date, time and venue map on the same invitation.' },
+  { q: 'Can we change details after sending the link?', a: 'Yes. If a time or venue changes, we update the invitation and everyone sees the new details on the same link.' },
+  { q: 'Can we use our own song?', a: 'Yes. Send us the song and we set it to play softly as the invitation opens.' },
+  { q: 'Do guests RSVP from the invitation?', a: 'Yes. Guests confirm from the invitation itself, so you are not chasing replies across family groups.' },
+  { q: 'Can we see a design before choosing?', a: 'Every design in the collection opens as a live invitation on a phone, so you can tap through it before you decide.' },
+]
+
+function Icon({ name }: { name: 'arrow' | 'play' | 'check' | 'dash' | 'close' | 'whatsapp' | 'up' | 'turn' | 'search' | 'heart' }) {
+  if (name === 'whatsapp') return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" /></svg>
+  const paths = {
+    arrow: 'M5 12h14M13 6l6 6-6 6',
+    play: 'M8 5v14l11-7Z',
+    check: 'm5 12.5 4.2 4L19 7',
+    dash: 'M7 12h10',
+    close: 'M6 6l12 12M18 6 6 18',
+    up: 'M12 19V5M6 11l6-6 6 6',
+    turn: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
+    search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20',
+    heart: 'M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20Z',
+  }
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
+}
+
+function Lines({ children, as: Tag = 'h2', className }: { children: ReactNode[]; as?: 'h1' | 'h2' | 'h3'; className?: string }) {
+  return <Tag className={className} data-lines>
+    {children.map((line, index) => <span className="nl-line" key={index}><span className="nl-line-inner">{line}</span></span>)}
+  </Tag>
+}
+
+function Phone({ video, poster, className = '', children }: { video?: string; poster?: string; className?: string; children?: ReactNode }) {
+  return <div className={`nl-phone ${className}`}>
+    <div className="nl-phone-screen">
+      {children ?? (video
+        ? <video src={video} poster={poster} muted loop playsInline autoPlay preload="metadata" />
+        : <img src={poster} alt="" />)}
+      <span className="nl-phone-island" />
+    </div>
+  </div>
+}
+
+function Showcase({ templates, onOpen }: { templates: InvitationTemplate[]; onOpen: (template: InvitationTemplate) => void }) {
+  const [slide, setSlide] = useState(0)
+  const [tracking, setTracking] = useState(false)
+  const flow = useRef<HTMLDivElement>(null)
+  const touchX = useRef<number | null>(null)
+  const drag = useRef<{ x: number; slide: number; moved: boolean } | null>(null)
+  const dragged = useRef(false)
+  const count = templates.length
+  const centered = Math.round(slide) % (count || 1)
+  const go = (step: number) => setSlide(current => (Math.round(current) + step + count) % count)
+
+  useEffect(() => {
+    const element = flow.current
+    if (!element || count < 2) return
+    let settle: number
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
+      if (event.cancelable) event.preventDefault()
+      const width = element.clientWidth
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? width : 1
+      setTracking(true)
+      setSlide(current => ((current + event.deltaX * unit / Math.max(80, width * 0.157)) % count + count) % count)
+      window.clearTimeout(settle)
+      settle = window.setTimeout(() => {
+        setTracking(false)
+        setSlide(current => Math.round(current) % count)
+      }, 140)
+    }
+    element.addEventListener('wheel', onWheel, { passive: false })
+    return () => { window.clearTimeout(settle); element.removeEventListener('wheel', onWheel) }
+  }, [count])
+
+  return <section className="nl-showcase" id="popular" aria-label="Most popular invitation designs">
+    <div className="nl-showcase-head">
+      <Lines as="h2">{['Most popular designs']}</Lines>
+    </div>
+    <>
+      <div className="nl-flow-deck" ref={flow} data-tracking={tracking} tabIndex={0}
+        onKeyDown={event => { if (event.key === 'ArrowLeft') go(-1); if (event.key === 'ArrowRight') go(1) }}
+        onPointerDown={event => {
+          if (event.pointerType !== 'mouse' || event.button !== 0 || count < 2) return
+          drag.current = { x: event.clientX, slide, moved: false }
+          dragged.current = false
+        }}
+        onPointerMove={event => {
+          const state = drag.current
+          if (!state) return
+          const dx = event.clientX - state.x
+          if (!state.moved && Math.abs(dx) < 6) return
+          state.moved = true
+          setTracking(true)
+          const unit = Math.max(80, event.currentTarget.clientWidth * 0.157)
+          setSlide((((state.slide - dx / unit) % count) + count) % count)
+        }}
+        onPointerUp={() => {
+          if (!drag.current) return
+          dragged.current = drag.current.moved
+          drag.current = null
+          setTracking(false)
+          setSlide(current => Math.round(current) % count)
+        }}
+        onPointerLeave={() => {
+          if (!drag.current) return
+          drag.current = null
+          setTracking(false)
+          setSlide(current => Math.round(current) % count)
+        }}
+        onTouchStart={event => { touchX.current = event.touches[0].clientX }}
+        onTouchEnd={event => {
+          if (touchX.current === null) return
+          const dx = event.changedTouches[0].clientX - touchX.current
+          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1)
+          touchX.current = null
+        }}>
+        {templates.map((template, index) => {
+          const ahead = (index - slide + count) % count
+          const offset = ahead > count / 2 ? ahead - count : ahead
+          const depth = Math.abs(offset)
+          if (depth > 7) return null
+          const x = Math.sign(offset) * 44 * (1 - Math.exp(-depth / 2.8))
+          const isCenter = centered === index
+          return <button type="button" key={template.id} className="nl-cover" data-center={isCenter}
+            style={{ left: `${50 + x}%`, zIndex: 8 - Math.round(depth), opacity: 1 / (1 + depth * 0.32),
+              transform: `translate(-50%, -50%) perspective(800px) rotateY(${Math.sign(offset) * -Math.min(depth * 29, 68)}deg) scale(${1 / (1 + depth * 0.28)})` }}
+            tabIndex={isCenter ? 0 : -1}
+            aria-label={`${isCenter ? 'Preview' : 'Show'} ${template.name}`}
+            onClick={() => {
+              if (dragged.current) { dragged.current = false; return }
+              if (isCenter) onOpen(template)
+              else setSlide(index)
+            }}>
+            {isCenter && TEMPLATE_INTRO_VIDEOS[template.id]
+              ? <video src={TEMPLATE_INTRO_VIDEOS[template.id]} poster={template.thumbnail_url} muted loop playsInline autoPlay />
+              : <img src={TEMPLATE_INTRO_IMAGES[template.id] ?? template.thumbnail_url} alt="" loading="lazy" />}
+            <span className="nl-cover-name">{template.name}</span>
+            {isCenter && <span className="nl-cover-open">Open preview</span>}
+          </button>
+        })}
+        {count > 1 && ([-1, 1] as const).map(step => <button type="button" key={step}
+          className={`nl-cover-arrow ${step < 0 ? 'is-prev' : 'is-next'}`}
+          aria-label={step < 0 ? 'Previous design' : 'Next design'} onClick={() => go(step)}>
+          <Icon name="arrow" />
+        </button>)}
+      </div>
+      <div className="nl-cover-dots">{templates.map((template, index) => <button type="button" key={template.id}
+        aria-current={centered === index} aria-label={`Show ${template.name}`} onClick={() => setSlide(index)} />)}</div>
+    </>
+  </section>
+}
+
+function Collection({ templates, loading, error, onOpen }: {
+  templates: InvitationTemplate[]; loading: boolean; error: string; onOpen: (template: InvitationTemplate) => void
+}) {
+  const [category, setCategory] = useState('All')
+  const [query, setQuery] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [sort, setSort] = useState('featured')
+  const [favorites, setFavorites] = useState<number[]>([])
+  const [seed] = useState(() => Math.floor(Math.random() * 2 ** 32))
+  const categories = ['All', ...new Set(templates.map(template => template.category).filter(Boolean))]
+  const ordered = sort === 'name' ? [...templates].sort((a, b) => a.name.localeCompare(b.name)) : templates
+  const shown = ordered.filter(template => (category === 'All' || template.category === category)
+    && `${template.name} ${template.category}`.toLowerCase().includes(query.toLowerCase())
+    && (sort !== 'favorites' || favorites.includes(template.id)))
+  const reset = () => { setCategory('All'); setQuery(''); setSort('featured') }
+
+  return <section className="nl-catalog" id="collection" aria-labelledby="nl-catalog-title">
+    <div className="nl-catalog-head"><Lines>{['The invitation collection']}</Lines></div>
+    <div className="nl-catalog-tools">
+      <div className="nl-chips" role="group" aria-label="Design categories">
+        {categories.map(label => <button type="button" key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{label === 'All' ? 'All designs' : label}</button>)}
+      </div>
+      <div className="nl-catalog-order">
+        <button type="button" className="nl-catalog-search-toggle" aria-label="Search designs" aria-expanded={searchOpen}
+          onClick={() => { if (searchOpen) setQuery(''); setSearchOpen(!searchOpen) }}><Icon name="search" /></button>
+        <span>{shown.length} {shown.length === 1 ? 'design' : 'designs'}</span>
+        <select aria-label="Sort designs" value={sort} onChange={event => setSort(event.target.value)}>
+          <option value="featured">Featured</option>
+          <option value="name">Name: A–Z</option>
+          <option value="favorites">Your favourites</option>
+        </select>
+      </div>
+    </div>
+    {searchOpen && <label className="nl-catalog-search">
+      <Icon name="search" />
+      <input autoFocus value={query} onChange={event => setQuery(event.target.value)} placeholder="Find your invitation…" aria-label="Search designs" />
+      <button type="button" onClick={() => { setQuery(''); setSearchOpen(false) }} aria-label="Close search"><Icon name="close" /></button>
+    </label>}
+    <div className="nl-catalog-grid">
+      {!loading && !error && shown.map(template => {
+        const design = designs.find(item => item.id === template.id)
+        const screen = invitationExample(template.id)
+          ? `/client/live-preview?catalog=1&template=${template.id}`
+          : design?.route || template.preview_url
+        const liked = favorites.includes(template.id)
+        return <article className="nl-catalog-card" key={template.id}>
+          <div className="nl-catalog-stage">
+            <button type="button" className="nl-catalog-pair" aria-label={`Preview ${template.name}`} onClick={() => onOpen(template)}>
+              <span className="nl-catalog-sheet">
+                <CatalogScreen src={screen} poster={template.thumbnail_url} title={`${template.name} interior`} seed={(seed ^ template.id) >>> 0} />
+              </span>
+              <span className="nl-catalog-handset"><img src={template.thumbnail_url} alt="" loading="lazy" /></span>
+            </button>
+            {template.category && <span className="nl-catalog-label">{template.category}</span>}
+            <button type="button" className="nl-catalog-heart" aria-label={`Favourite ${template.name}`} aria-pressed={liked}
+              onClick={() => setFavorites(current => liked ? current.filter(id => id !== template.id) : [...current, template.id])}>
+              <Icon name="heart" />
+            </button>
+          </div>
+          <button type="button" className="nl-catalog-name" onClick={() => onOpen(template)}>{template.name}</button>
+          {design && <p className="nl-catalog-description">{design.description}</p>}
+        </article>
+      })}
+    </div>
+    {loading && <p className="nl-catalog-empty">Loading designs…</p>}
+    {error && <p className="nl-catalog-empty">The designs could not load right now. Message us on WhatsApp and we will send you the full collection.</p>}
+    {!loading && !error && shown.length === 0 && <div className="nl-catalog-empty">
+      <p>No designs match this selection yet.</p>
+      <button type="button" className="nl-btn nl-btn-ghost nl-btn-small" onClick={reset}>Explore all designs</button>
+    </div>}
+  </section>
+}
+
+function StoryFilm({ active }: { active: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    if (active) { video.currentTime = 0; video.play().catch(() => undefined) } else video.pause()
+  }, [active])
+  return <video ref={ref} src="/templates/royal-grace/opening-mobile.mp4" poster="/templates/royal-grace/opening-poster.webp" muted playsInline loop preload="metadata" />
+}
+
+function useCountdown(target: number) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+  const left = Math.max(0, target - now)
+  return [
+    [Math.floor(left / 864e5), 'days'],
+    [Math.floor(left / 36e5) % 24, 'hours'],
+    [Math.floor(left / 6e4) % 60, 'mins'],
+    [Math.floor(left / 1e3) % 60, 'secs'],
+  ] as const
+}
+
+function InviteInterior({ countdown }: { countdown: ReturnType<typeof useCountdown> }) {
+  return <div className="nl-interior">
+    <span className="nl-interior-kicker">The wedding of</span>
+    <strong className="nl-interior-names">Aarav &amp; Meera</strong>
+    <span className="nl-interior-date">Sunday, 14 February 2027</span>
+    <div className="nl-interior-count">
+      {countdown.map(([value, label]) => <div key={label}><b>{String(value).padStart(2, '0')}</b><span>{label}</span></div>)}
+    </div>
+    <div className="nl-interior-block">
+      <span>Programme</span>
+      {FUNCTIONS.slice(1, 4).map(item => <p key={item.name}><i style={{ background: item.tone }} />{item.name}<em>{item.when}</em></p>)}
+    </div>
+    <div className="nl-interior-block nl-interior-venue">
+      <span>Venue</span>
+      <p>Jagmandir Island Palace<em>Udaipur</em></p>
+      <b>Map</b>
+    </div>
+    <div className="nl-interior-rsvp"><b>Joyfully accept</b><b>Can’t make it</b></div>
+  </div>
+}
+
+function PaperCard() {
+  return <div className="nl-paper">
+    <span className="nl-paper-mono">A<i />M</span>
+    <small>Together with their families</small>
+    <strong>Aarav<em>&amp;</em>Meera</strong>
+    <small>request the pleasure of your company<br />at the celebration of their marriage</small>
+    <span className="nl-paper-date">Sunday, 14 February 2027</span>
+    <small>Jagmandir Island Palace, Udaipur</small>
+    <span className="nl-paper-turn"><Icon name="turn" />Turn over</span>
+  </div>
+}
+
+export default function NewLanding() {
+  const root = useRef<HTMLDivElement>(null)
+  const lenis = useRef<Lenis | null>(null)
+  const [templates, setTemplates] = useState<InvitationTemplate[]>([])
+  const [catalogLoading, setCatalogLoading] = useState(true)
+  const [catalogError, setCatalogError] = useState('')
+  const [preview, setPreview] = useState<InvitationTemplate | null>(null)
+  const [previewLoaded, setPreviewLoaded] = useState(false)
+  const [step, setStep] = useState(0)
+  const stepRef = useRef(0)
+  const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [weddingDate] = useState(() => Date.now() + 69 * 864e5 + 7 * 36e5)
+  const countdown = useCountdown(weddingDate)
+
+  useLayoutEffect(() => {
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'
+    link.href = FONT_URL
+    document.head.append(link)
+    const previousTitle = document.title
+    document.title = 'Shaadi Invites | Wedding invitations that feel like falling in love'
+    return () => { link.remove(); document.title = previousTitle }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    loadTemplateCatalog(true).then(items => { if (!cancelled) setTemplates(items) })
+      .catch(error => { if (!cancelled) setCatalogError(error instanceof Error ? error.message : 'Could not load designs.') })
+      .finally(() => { if (!cancelled) setCatalogLoading(false) })
+    return () => { cancelled = true }
+  }, [])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const instance = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 })
+    lenis.current = instance
+    instance.on('scroll', ScrollTrigger.update)
+    const tick = (time: number) => instance.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    return () => {
+      gsap.ticker.remove(tick)
+      instance.destroy()
+      lenis.current = null
+    }
+  }, [])
+
+  useGSAP(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const pointerFine = window.matchMedia('(pointer: fine)').matches
+
+    if (reduce) {
+      root.current?.querySelectorAll('[data-inview]').forEach(element => element.classList.add('is-in'))
+      gsap.set('.nl-turn-card', { rotateY: 180, width: '38%' })
+      stepRef.current = 2
+      setStep(2)
+      return
+    }
+
+    // Hero entrance, staged like lights coming up on a set: room, spotlight, stand, the phone descends,
+    // its screen opens, a glint crosses it, then headline, copy, actions and nav.
+    const hero = gsap.timeline({ defaults: { ease: 'power4.out' } })
+    hero
+      .from('.nl-set', { autoAlpha: 0, duration: 1.6, ease: 'power2.out' })
+      .from('.nl-scene-light', { autoAlpha: 0, scaleY: 0.4, transformOrigin: '50% 0%', duration: 2.2, ease: 'power3.out' }, 0.25)
+      .from('.nl-stand', { y: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.06 }, 0.55)
+      .from('.nl-hero-rest', { y: -140, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)
+      .from('.nl-hero-cast', { scaleX: 0.2, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)
+      .fromTo('.nl-hero-rest .nl-phone-screen > video',
+        { clipPath: 'inset(50% 0% 50% 0% round 28px)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.3, ease: 'power3.inOut', clearProps: 'clipPath' }, 1.35)
+      .fromTo('.nl-hero-glint i', { xPercent: -130 }, { xPercent: 130, duration: 1.4, ease: 'power2.inOut' }, 2.2)
+      .from('.nl-hero .nl-line-inner', { yPercent: 150, filter: 'blur(8px)', duration: 1.2, stagger: 0.12, clearProps: 'filter' }, 1)
+      .from('.nl-nav', { yPercent: -100, autoAlpha: 0, duration: 1, ease: 'power3.out' }, 1.4)
+      .from('.nl-hero-lede', { y: 22, autoAlpha: 0, filter: 'blur(6px)', duration: 1, clearProps: 'filter' }, 1.5)
+      .from('.nl-hero-actions > *', { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 1.75)
+      .from('.nl-hero-trust li', { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.07 }, 1.95)
+      .from('.nl-hero-tag', { x: -18, autoAlpha: 0, duration: 1 }, 2.3)
+
+    gsap.to('.nl-hero-rest', { y: -16, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.8 })
+    gsap.to('.nl-hero-cast', { scaleX: 0.82, opacity: 0.6, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.8 })
+    gsap.to('.nl-scene', { scale: 1.04, yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.nl-hero', start: 'top top', end: 'bottom top', scrub: 1 } })
+    gsap.to('.nl-hero-copy', { yPercent: -18, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: '.nl-hero', start: 'top top', end: 'bottom top', scrub: 1 } })
+
+    // Soft candlelight drifts behind the page as it scrolls.
+    gsap.to('.nl-sunlight', { xPercent: 18, yPercent: -26, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 2 } })
+
+    gsap.utils.toArray<HTMLElement>('[data-lines]').forEach(heading => {
+      if (heading.closest('.nl-hero')) return
+      gsap.from(heading.querySelectorAll('.nl-line-inner'), { yPercent: 110, duration: 1.05, ease: 'power4.out', stagger: 0.1, scrollTrigger: { trigger: heading, start: 'top 85%', once: true } })
+    })
+    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(element => {
+      gsap.from(element, { y: 30, autoAlpha: 0, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: element, start: 'top 86%', once: true } })
+    })
+    gsap.utils.toArray<HTMLElement>('[data-inview]').forEach(element => {
+      ScrollTrigger.create({ trigger: element, start: 'top 80%', once: true, onEnter: () => element.classList.add('is-in') })
+    })
+    gsap.utils.toArray<HTMLElement>('[data-clip]').forEach(figure => {
+      gsap.fromTo(figure, { clipPath: 'inset(14% 10% 14% 10% round 30px)' }, { clipPath: 'inset(0% 0% 0% 0% round 30px)', ease: 'none', scrollTrigger: { trigger: figure, start: 'top 90%', end: 'top 30%', scrub: 1 } })
+    })
+    gsap.utils.toArray<HTMLElement>('[data-speed]').forEach(layer => {
+      const speed = Number(layer.dataset.speed)
+      gsap.to(layer, { yPercent: speed * -100, ease: 'none', scrollTrigger: { trigger: layer.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1.2 } })
+    })
+
+    // The card turns: light passes over the paper card, it turns over and becomes the living invitation.
+    const turn = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.nl-story',
+        start: 'top top',
+        end: () => `+=${window.innerHeight * 2.6}`,
+        pin: '.nl-story-stage',
+        scrub: 1,
+        anticipatePin: 1,
+        refreshPriority: 2,
+        onUpdate: self => {
+          const next = self.progress < 0.3 ? 0 : self.progress < 0.7 ? 1 : 2
+          gsap.set('.nl-story-progress i', { scaleY: self.progress })
+          if (next !== stepRef.current) { stepRef.current = next; setStep(next) }
+        },
+      },
+    })
+    turn
+      .fromTo('.nl-turn-sheen', { xPercent: -160 }, { xPercent: 160, duration: 0.2, ease: 'power1.inOut' }, 0.03)
+      .to('.nl-turn-card', { rotateY: 180, duration: 0.36, ease: 'power2.inOut' }, 0.26)
+      .to('.nl-turn-card', { width: '38%', duration: 0.1, ease: 'power1.inOut' }, 0.39)
+      .to('.nl-turn-shadow', { scaleX: 0.66, duration: 0.1 }, 0.39)
+      .to({}, { duration: 0.38 })
+
+    gsap.from('.nl-wordmark span', { yPercent: 60, autoAlpha: 0, stagger: 0.04, ease: 'power3.out', scrollTrigger: { trigger: '.nl-footer', start: 'top 85%', end: 'bottom bottom', scrub: 1.2 } })
+
+    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', refresh)
+    document.fonts?.ready.then(refresh)
+    const cleanup = () => window.removeEventListener('load', refresh)
+
+    if (!pointerFine) return cleanup
+
+    const scene = root.current?.querySelector<HTMLElement>('.nl-hero')
+    const layers = gsap.utils.toArray<HTMLElement>('[data-depth]').map(layer => ({
+      depth: Number(layer.dataset.depth),
+      x: gsap.quickTo(layer, 'x', { duration: 1, ease: 'power3.out' }),
+      y: gsap.quickTo(layer, 'y', { duration: 1, ease: 'power3.out' }),
+    }))
+    const move = (event: PointerEvent) => {
+      const offsetX = event.clientX - window.innerWidth / 2
+      const offsetY = event.clientY - window.innerHeight / 2
+      layers.forEach(layer => { layer.x(offsetX * layer.depth); layer.y(offsetY * layer.depth) })
+    }
+    scene?.addEventListener('pointermove', move)
+    gsap.utils.toArray<HTMLElement>('[data-magnetic]').forEach(element => {
+      const x = gsap.quickTo(element, 'x', { duration: 0.45, ease: 'power3.out' })
+      const y = gsap.quickTo(element, 'y', { duration: 0.45, ease: 'power3.out' })
+      element.addEventListener('pointermove', event => {
+        const rect = element.getBoundingClientRect()
+        x((event.clientX - rect.left - rect.width / 2) * 0.22)
+        y((event.clientY - rect.top - rect.height / 2) * 0.3)
+      })
+      element.addEventListener('pointerleave', () => { x(0); y(0) })
+    })
+    return () => { cleanup(); scene?.removeEventListener('pointermove', move) }
+  }, { scope: root })
+
+  // The catalog grows the page once designs arrive, so later scroll scenes need fresh positions.
+  useEffect(() => {
+    if (!templates.length) return
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh())
+    return () => cancelAnimationFrame(frame)
+  }, [templates.length])
+
+  const previewData = preview ? invitationExample(preview.id) : undefined
+  const previewSrc = previewData ? '/client/live-preview' : preview?.preview_url ?? '/client/live-preview'
+
+  useLayoutEffect(() => {
+    if (!previewData) return
+    try { sessionStorage.setItem('shaadi-client-live-preview', JSON.stringify(previewData)) } catch { /* Preview still opens with template defaults. */ }
+  }, [previewData])
+
+  useEffect(() => {
+    if (!preview) return
+    lenis.current?.stop()
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setPreview(null) }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      lenis.current?.start()
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [preview])
+
+  function go(id: string) {
+    const target = document.getElementById(id)
+    if (!target) return
+    if (lenis.current) lenis.current.scrollTo(target, { offset: -70, duration: 1.6 })
+    else target.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  function openPreview(template: InvitationTemplate) {
+    setPreviewLoaded(false)
+    setPreview(template)
+  }
+
+  return <div className="nl-page" ref={root}>
+    <div className="nl-sunlight-layer" aria-hidden="true"><div className="nl-sunlight"><span /><span /><span /><span /><span /><span /></div></div>
+
+    <header className="nl-nav">
+      <a className="nl-brand" href="/new-landing" aria-label="Shaadi Invites home">
+        <img src="/logo-landing.png" alt="" />
+        <span>Shaadi Invites</span>
+      </a>
+      <nav aria-label="Sections">
+        <button type="button" onClick={() => go('collection')}>Designs</button>
+        <button type="button" onClick={() => go('inside')}>What’s inside</button>
+        <button type="button" onClick={() => go('how')}>How it works</button>
+        <button type="button" onClick={() => go('questions')}>Questions</button>
+      </nav>
+      <div className="nl-nav-end">
+        <a className="nl-nav-login" href="/login">Log in</a>
+        <a className="nl-btn nl-btn-small" href={whatsapp()} target="_blank" rel="noreferrer">Start your card</a>
+      </div>
+    </header>
+
+    <main>
+      <section className="nl-hero">
+        <div className="nl-scene" aria-hidden="true">
+          <div className="nl-set" />
+          <div className="nl-scene-light" />
+          <div className="nl-hero-phone" data-depth="0.012">
+            <span className="nl-hero-cast" />
+            <span className="nl-stand nl-stand-top" />
+            <div className="nl-hero-rest">
+              <Phone video={HERO_FILM.video} poster={HERO_FILM.poster} />
+              <span className="nl-hero-glint"><i /></span>
+            </div>
+            <span className="nl-stand nl-stand-front" />
+            <div className="nl-hero-tag">
+              <span className="nl-eq"><b /><b /><b /><b /></span>
+              <span><small>Now playing</small><b>Your song</b></span>
+            </div>
+          </div>
+        </div>
+        <div className="nl-hero-wash" aria-hidden="true" />
+
+        <div className="nl-hero-copy">
+          <Lines as="h1">{['Wedding invitations', 'that feel like', 'falling in love.']}</Lines>
+          <p className="nl-hero-lede">An opening film, your song and every function, on one link your whole family opens on WhatsApp.</p>
+          <div className="nl-hero-actions">
+            <button type="button" className="nl-btn" data-magnetic onClick={() => go('collection')}>Choose your design</button>
+            <button type="button" className="nl-text-link" onClick={() => go('story')}><span className="nl-play"><Icon name="play" /></span>Watch one open</button>
+          </div>
+          <ul className="nl-hero-trust">
+            <li>No app for guests</li>
+            <li>Opens on every phone</li>
+            <li>Change it anytime</li>
+          </ul>
+        </div>
+      </section>
+
+      <Showcase templates={templates} onOpen={openPreview} />
+
+      <Collection templates={templates} loading={catalogLoading} error={catalogError} onOpen={openPreview} />
+
+      <div className="nl-ribbon">
+        <div className="nl-ribbon-track">
+          {[0, 1].map(copy => <ul key={copy} aria-hidden={copy === 1}>
+            {RIBBON.map(item => <li key={item}>{item}</li>)}
+          </ul>)}
+        </div>
+      </div>
+
+      <section className="nl-story" id="story">
+        <div className="nl-story-stage">
+          <div className="nl-story-copy">
+            <p className="nl-kicker">How your invitation opens</p>
+            <Lines>{['A card in your hand.', 'A celebration on the other side.']}</Lines>
+            <div className="nl-story-track">
+              <ol className="nl-story-steps">
+                {STORY.map((item, index) => <li key={item.title} data-active={step === index} data-done={step > index}>
+                  <span className="nl-story-num">{index + 1}</span>
+                  <span className="nl-story-text"><b>{item.title}</b><span>{item.text}</span></span>
+                </li>)}
+              </ol>
+              <div className="nl-story-progress" aria-hidden="true"><i /></div>
+            </div>
+          </div>
+
+          <div className="nl-turn" data-step={step} aria-hidden="true">
+            <span className="nl-turn-plinth" />
+            <span className="nl-turn-shadow" />
+            <div className="nl-turn-card">
+              <div className="nl-turn-face nl-turn-front">
+                <PaperCard />
+                <span className="nl-turn-sheen" />
+              </div>
+              <div className="nl-turn-face nl-turn-back">
+                <Phone className="nl-turn-phone">
+                  <div className="nl-screen" data-show={step < 2}><StoryFilm active={step === 1} /></div>
+                  <div className="nl-screen nl-screen-inside" data-show={step === 2}><InviteInterior countdown={countdown} /></div>
+                </Phone>
+              </div>
+            </div>
+            <div className="nl-float nl-float-song"><i className="nl-eq"><b /><b /><b /><b /></i><div><small>Now playing</small><b>Your song</b></div></div>
+            <div className="nl-float nl-float-rsvp"><b>142</b><small>guests attending</small></div>
+            <div className="nl-float nl-float-map"><span className="nl-pin" /><div><small>Wedding venue</small><b>Open in Maps</b></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="nl-inside" id="inside">
+        <header className="nl-section-head nl-center">
+          <p className="nl-kicker">What’s inside</p>
+          <Lines>{['One link holds everything', 'your guests need to know.']}</Lines>
+        </header>
+        <div className="nl-bento">
+          <article className="nl-tile nl-tile-functions" data-inview>
+            <div className="nl-tile-copy">
+              <h3>Every function, its own page</h3>
+              <p>Haldi to reception, each with its own date, time and venue. Send us the list and we build it in.</p>
+            </div>
+            <ul className="nl-fn-list">
+              {FUNCTIONS.map((item, index) => <li key={item.name} style={{ '--d': `${index * 0.18}s`, '--tone': item.tone } as CSSProperties}>
+                <span className="nl-fn-dot" /><b>{item.name}</b><em>{item.when}</em><span className="nl-toggle" />
+              </li>)}
+            </ul>
+          </article>
+          <article className="nl-tile nl-tile-film" data-inview>
+            <div className="nl-film-fan">
+              <img src="/templates/bloom/assets/intro-video-2-poster.jpg" alt="" />
+              <img src="/templates/royal-grace/opening-poster.webp" alt="" />
+              <img src="/templates/secret-garden/assets/cover.jpg" alt="" />
+            </div>
+            <h3>Opening films</h3>
+            <p>Doors, curtains and palaces that open as guests arrive.</p>
+          </article>
+          <article className="nl-tile nl-tile-change" data-inview>
+            <h3>Changed plans? Same link.</h3>
+            <div className="nl-change">
+              <p><small>Sangeet venue</small><s>Rambagh Lawns</s><b>ITC Rajputana Ballroom</b></p>
+              <p><small>Reception time</small><s>7:00 pm</s><b>8:00 pm</b></p>
+            </div>
+          </article>
+          <article className="nl-tile nl-tile-link" data-inview>
+            <h3>Your own address</h3>
+            <div className="nl-address"><span>shaadiinvites.in/</span><b>aarav-weds-meera</b><i /></div>
+          </article>
+          <article className="nl-tile nl-tile-whatsapp" data-inview>
+            <h3>Made for WhatsApp</h3>
+            <div className="nl-wa-bubble">You are invited to celebrate Aarav &amp; Meera’s wedding. Tap to open your invitation.<small>9:41 ✓✓</small></div>
+          </article>
+          <article className="nl-tile nl-tile-song" data-inview>
+            <div className="nl-vinyl"><span /></div>
+            <div><h3>Your song</h3><p>It plays softly as the invitation opens.</p></div>
+          </article>
+          <article className="nl-tile nl-tile-rsvp" data-inview>
+            <h3>RSVPs that count themselves</h3>
+            <div className="nl-rsvp-bars">
+              <p><span>Attending</span><i style={{ '--w': '78%' } as CSSProperties} /><b>142</b></p>
+              <p><span>Maybe</span><i style={{ '--w': '14%' } as CSSProperties} /><b>18</b></p>
+              <p><span>Can’t come</span><i style={{ '--w': '8%' } as CSSProperties} /><b>9</b></p>
+            </div>
+          </article>
+        </div>
+        <div className="nl-center nl-inside-cta" data-reveal>
+          <button type="button" className="nl-btn" data-magnetic onClick={() => go('collection')}>See the designs</button>
+        </div>
+      </section>
+
+      <section className="nl-compare">
+        <div className="nl-compare-copy">
+          <p className="nl-kicker">Why a link, not a PDF</p>
+          <Lines>{['More than a picture', 'forwarded in the', 'family group.']}</Lines>
+          <p data-reveal>A printed card is lovely and slow. An image gets lost in the chat. Your invitation on its own link carries the film, the music and every function, and it stays up to date.</p>
+        </div>
+        <div className="nl-compare-table" data-inview>
+          <table>
+            <thead><tr><th scope="col"><span className="nl-sr">Feature</span></th><th scope="col" className="nl-us">Shaadi Invites</th><th scope="col">Printed card</th><th scope="col">Image or PDF</th></tr></thead>
+            <tbody>
+              {COMPARE.map((row, index) => <tr key={row.label} style={{ '--d': `${index * 0.07}s` } as CSSProperties}>
+                <th scope="row">{row.label}</th>
+                {[row.us, row.print, row.image].map((value, column) => <td key={column} className={column === 0 ? 'nl-us' : ''}>
+                  <span className={value ? 'nl-yes' : 'nl-no'} aria-label={value ? 'Yes' : 'No'}><Icon name={value ? 'check' : 'dash'} /></span>
+                </td>)}
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="nl-flow">
+        <header className="nl-section-head nl-center">
+          <p className="nl-kicker">How it reaches everyone</p>
+          <Lines>{['Every function in.', 'One link out to every family.']}</Lines>
+        </header>
+        <div className="nl-flow-map" data-inview>
+          <svg className="nl-flow-lines" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+            {FUNCTIONS.map((_, index) => {
+              const y = 80 + index * 110
+              const d = `M250 ${y} C 360 ${y}, 340 ${230 + index * 35}, 455 ${230 + index * 35}`
+              return <g key={`in-${index}`}>
+                <path d={d} pathLength={1} style={{ '--d': `${index * 0.12}s` } as CSSProperties} />
+                <circle r="4"><animateMotion dur="2.8s" begin={`${index * 0.5}s`} repeatCount="indefinite" path={d} /></circle>
+              </g>
+            })}
+            {GUESTS.map((_, index) => {
+              const y = 110 + index * 128
+              const d = `M745 ${250 + index * 33} C 860 ${250 + index * 33}, 840 ${y}, 950 ${y}`
+              return <g key={`out-${index}`}>
+                <path d={d} pathLength={1} style={{ '--d': `${0.7 + index * 0.12}s` } as CSSProperties} />
+                <circle r="4"><animateMotion dur="2.8s" begin={`${1 + index * 0.5}s`} repeatCount="indefinite" path={d} /></circle>
+              </g>
+            })}
+          </svg>
+          <div className="nl-flow-col nl-flow-in">
+            <span className="nl-flow-label">Your functions</span>
+            {FUNCTIONS.map((item, index) => <div className="nl-flow-node" key={item.name} style={{ top: `${(80 + index * 110) / 6}%` }}><i style={{ background: item.tone }} /><b>{item.name}</b><small>{item.when}</small></div>)}
+          </div>
+          <div className="nl-flow-hub">
+            <span className="nl-paper-mono nl-flow-mono" aria-hidden="true">A<i />M</span>
+            <span className="nl-flow-label">Your invitation</span>
+            <strong>Aarav &amp; Meera</strong>
+            <code>shaadiinvites.in/aarav-weds-meera</code>
+            <ul>
+              <li>5 functions</li><li>Opening film and song</li><li>Venue maps</li><li>RSVP</li>
+            </ul>
+          </div>
+          <div className="nl-flow-col nl-flow-out">
+            <span className="nl-flow-label">Your guests</span>
+            {GUESTS.map((group, index) => <div className="nl-flow-node nl-flow-guest" key={group.name} style={{ top: `${(110 + index * 128) / 6}%` }}>
+              <span className="nl-avatars">{group.initials.map(letter => <i key={letter}>{letter}</i>)}</span>
+              <div><b>{group.name}</b><small>{group.note}</small></div>
+              <em>Sent</em>
+            </div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="nl-studio" id="how">
+        <figure className="nl-studio-photo" data-clip>
+          <img src={`${ART}studio-seal.webp`} alt="Hands sealing an ivory envelope with a gold wax seal beside a tablet showing a wedding invitation" data-speed="0.08" />
+        </figure>
+        <div className="nl-studio-copy">
+          <p className="nl-kicker">Made by people, not an app</p>
+          <Lines>{['Our team makes it.', 'You approve it.']}</Lines>
+          <p data-reveal>You choose the design. We place your names, your families, each function and venue, and the song you want guests to hear first, then send you a preview on WhatsApp.</p>
+          <ol className="nl-steps">
+            {STEPS.map((item, index) => <li key={item.title} data-reveal><span>{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}
+          </ol>
+          <a className="nl-btn" data-magnetic href={whatsapp()} target="_blank" rel="noreferrer"><Icon name="whatsapp" />Send your details</a>
+        </div>
+      </section>
+
+      <section className="nl-faq" id="questions">
+        <div className="nl-faq-head">
+          <p className="nl-kicker">Questions</p>
+          <Lines>{['Everything families', 'usually ask us.']}</Lines>
+          <p className="nl-faq-more">Something else on your mind? <a href={whatsapp('Hi! I have a question about the invitations.')} target="_blank" rel="noreferrer">Ask us on WhatsApp</a></p>
+        </div>
+        <div className="nl-faq-list">
+          {FAQS.map((item, index) => {
+            const open = openFaq === index
+            return <div className="nl-faq-item" key={item.q} data-open={open}>
+              <button type="button" aria-expanded={open} onClick={() => setOpenFaq(open ? null : index)}>
+                <span className="nl-faq-q">{item.q}</span>
+                <i aria-hidden="true" />
+              </button>
+              <div className="nl-faq-a"><div><p>{item.a}</p></div></div>
+            </div>
+          })}
+        </div>
+      </section>
+
+      <section className="nl-closing">
+        <div className="nl-closing-phones" aria-hidden="true">
+          <Phone className="nl-closing-phone nl-closing-phone-a" poster="/templates/secret-garden/assets/cover.jpg" />
+          <Phone className="nl-closing-phone nl-closing-phone-b" poster="/templates/royal-grace/opening-poster.webp" />
+          <Phone className="nl-closing-phone nl-closing-phone-c" poster="/templates/bloom/assets/intro-video-2-poster.jpg" />
+          <Phone className="nl-closing-phone nl-closing-phone-d" poster="/templates/majestic/assets/hero-poster-DkA1j00-.jpg" />
+        </div>
+        <div className="nl-closing-card" data-reveal>
+          <p className="nl-kicker">With love, from our studio</p>
+          <Lines>{['Your love story deserves', 'a beautiful beginning.']}</Lines>
+          <p>Tell us your date and the design you love. We reply on WhatsApp with everything you need to begin.</p>
+          <div className="nl-hero-actions">
+            <a className="nl-btn" data-magnetic href={whatsapp()} target="_blank" rel="noreferrer"><Icon name="whatsapp" />Chat on WhatsApp</a>
+            <button type="button" className="nl-btn nl-btn-ghost" onClick={() => go('collection')}>See the designs</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer className="nl-footer">
+      <div className="nl-footer-grid">
+        <div className="nl-footer-brand">
+          <span className="nl-brand"><img src="/logo-landing.png" alt="" /><span>Shaadi Invites</span></span>
+          <p>Digital wedding invitations with opening films, music and every function, made in India for families everywhere.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h4>Explore</h4>
+          <button type="button" onClick={() => go('collection')}>Designs</button>
+          <button type="button" onClick={() => go('inside')}>What’s inside</button>
+          <button type="button" onClick={() => go('how')}>How it works</button>
+          <button type="button" onClick={() => go('questions')}>Questions</button>
+        </nav>
+        <nav aria-label="Your order">
+          <h4>Your order</h4>
+          <a href={whatsapp()} target="_blank" rel="noreferrer">Start your card</a>
+          <a href="/login">Log in</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <div>
+          <h4>Talk to us</h4>
+          <a href={whatsapp()} target="_blank" rel="noreferrer">WhatsApp +91 79759 48093</a>
+        </div>
+      </div>
+      <div className="nl-footer-base">
+        <span>© {new Date().getFullYear()} Shaadi Invites</span>
+        <button type="button" onClick={() => lenis.current ? lenis.current.scrollTo(0, { duration: 2 }) : window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top <Icon name="up" /></button>
+      </div>
+      <div className="nl-wordmark" aria-hidden="true">{'Shaadi Invites'.split('').map((letter, index) => <span key={index}>{letter === ' ' ? '\u00a0' : letter}</span>)}</div>
+    </footer>
+
+    <a className="nl-wa-float" href={whatsapp()} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"><Icon name="whatsapp" /><span>Ask us</span></a>
+
+    {preview && <div className="nl-modal" role="dialog" aria-modal="true" aria-label={`${preview.name} live preview`} data-lenis-prevent onClick={event => { if (event.target === event.currentTarget) setPreview(null) }}>
+      <button type="button" className="nl-modal-close" aria-label="Close preview" onClick={() => setPreview(null)}><Icon name="close" /></button>
+      <div className="nl-modal-phone">
+        <div className="nl-modal-screen">
+          {!previewLoaded && <img className="nl-modal-poster" src={preview.thumbnail_url} alt="" />}
+          <InvitationPreviewFrame templateId={preview.id} key={preview.id} src={previewSrc} title={`${preview.name}: interactive wedding invitation`}
+            allow="autoplay; fullscreen" allowFullScreen style={{ opacity: previewLoaded ? 1 : 0 }} onLoad={() => setPreviewLoaded(true)} />
+        </div>
+      </div>
+      <div className="nl-modal-side">
+        {preview.category && <p className="nl-kicker">{preview.category}</p>}
+        <h3>{preview.name}</h3>
+        <p>Tap through the live invitation. Our team personalises every detail for your wedding.</p>
+        <a className="nl-btn" href={whatsapp(`Hi! I would like the ${preview.name} invitation.`)} target="_blank" rel="noreferrer">Choose this design</a>
+      </div>
+    </div>}
+  </div>
+}
