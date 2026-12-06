@@ -36,8 +36,6 @@ const burst = () => Array.from({ length: 30 }, (_, index) => ({
   '--t': `${0.7 + Math.random() * 0.5}s`,
 }) as CSSProperties)
 
-const stop = (event: { stopPropagation: () => void }) => event.stopPropagation()
-
 type Phase = 'closed' | 'opening' | 'rising' | 'leaving'
 
 /* ------------------------------------------------------------------ cover -- */
