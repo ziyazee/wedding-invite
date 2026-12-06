@@ -11,6 +11,7 @@ import { designs } from '../invitations/model'
 import { loadTemplateCatalog } from '../invitations/templateCatalog'
 import type { InvitationTemplate } from '../invitations/templateCatalog'
 import { TEMPLATE_INTRO_VIDEOS, TEMPLATE_INTRO_IMAGES } from '../lib/templateCardData'
+import { HeartField } from './NewLandingHearts'
 import './NewLanding.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -19,23 +20,6 @@ const ART = '/landing/new-landing/'
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
 const WHATSAPP_NUMBER = '917975948093'
 const whatsapp = (message = 'Hi! I would like a wedding invitation.') => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
-
-const HEARTS = Array.from({ length: 26 }, (_, index) => {
-  const random = (salt: number) => {
-    const value = Math.sin((index + 1) * 12.9898 + salt * 78.233) * 43758.5453
-    return value - Math.floor(value)
-  }
-  return {
-    left: `${(index / 26) * 100 + random(1) * 3.8}%`,
-    size: `${10 + random(2) * 16}px`,
-    fall: `${13 + random(3) * 12}s`,
-    delay: `${-random(4) * 25}s`,
-    sway: `${3 + random(5) * 3}s`,
-    drift: `${(random(6) - .5) * 70}px`,
-    alpha: (.28 + random(7) * .45).toFixed(2),
-    tone: random(8) > .7 ? 'is-solid' : '',
-  }
-})
 
 function LogoMark() {
   return <svg className="nl-logo-mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -70,8 +54,8 @@ const HERO_FILM = { video: '/templates/majestic/assets/hero-bg-l-slFnvE.mp4', po
 const RIBBON = ['Every function on one link', 'Opens on any phone', 'No app for guests', 'Your own song', 'Live countdown', 'Venue maps', 'RSVP in one tap', 'Edit after sending', 'Made by our team']
 
 const STORY = [
-  { title: 'The card you would have printed', text: 'Your names, set like letterpress on blush paper. It reaches every family on WhatsApp as one link.' },
-  { title: 'Turn it over', text: 'It opens with its own film and the song you chose, the way a card is meant to be opened.' },
+  { title: 'It arrives on WhatsApp', text: 'One link reaches every family. No app to install, it opens on any phone.' },
+  { title: 'It opens like a film', text: 'Its own opening film plays with the song you chose.' },
   { title: 'Everything is inside', text: 'A live countdown, every function with its venue and map, and RSVP in one tap.' },
 ]
 
@@ -91,13 +75,13 @@ const GUESTS = [
 ]
 
 const COMPARE = [
-  { label: 'Opening film and music', us: true, print: false, image: false },
-  { label: 'Every function with its own venue map', us: true, print: false, image: false },
-  { label: 'Live countdown to the day', us: true, print: false, image: false },
-  { label: 'Guests RSVP from the invitation', us: true, print: false, image: false },
-  { label: 'Change details after sending', us: true, print: false, image: false },
-  { label: 'Reaches every relative instantly', us: true, print: false, image: true },
-  { label: 'Feels personal and keepsake-worthy', us: true, print: true, image: false },
+  { label: 'Opening film and music', us: true },
+  { label: 'Every function with its own venue map', us: true },
+  { label: 'Live countdown to the day', us: true },
+  { label: 'Guests RSVP from the invitation', us: true },
+  { label: 'Change details after sending', us: true },
+  { label: 'Reaches every relative instantly', us: true },
+  { label: 'Feels personal and keepsake-worthy', us: true },
 ]
 
 const STEPS = [
@@ -160,23 +144,43 @@ function Showcase({ templates, onOpen }: { templates: InvitationTemplate[]; onOp
   const count = templates.length
   const centered = Math.round(slide) % (count || 1)
   const go = (step: number) => setSlide(current => (Math.round(current) + step + count) % count)
+  const slideNow = useRef(slide)
+  useEffect(() => { slideNow.current = slide }, [slide])
 
   useEffect(() => {
-    const element = flow.current
-    if (!element || count < 2) return
-    let settle: number
+    const deck = flow.current
+    const element = deck?.closest<HTMLElement>('.nl-showcase')
+    if (!deck || !element || count < 2) return
+    let settle = 0
+    let gesture: { start: number; travel: number; dx: number; dy: number; axis: 'x' | 'y' | null } | null = null
     const onWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
-      if (event.cancelable) event.preventDefault()
-      const width = element.clientWidth
+      if (event.ctrlKey) return
+      const width = deck.clientWidth
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? width : 1
-      setTracking(true)
-      setSlide(current => ((current + event.deltaX * unit / Math.max(80, width * 0.157)) % count + count) % count)
+      const dx = event.deltaX * unit
+      const dy = event.deltaY * unit
+      if (!gesture) gesture = { start: Math.round(slideNow.current), travel: 0, dx: 0, dy: 0, axis: null }
+      gesture.dx += Math.abs(dx)
+      gesture.dy += Math.abs(dy)
+      if (!gesture.axis && gesture.dx + gesture.dy >= 12) gesture.axis = gesture.dx > gesture.dy * 1.3 ? 'x' : 'y'
       window.clearTimeout(settle)
       settle = window.setTimeout(() => {
+        const done = gesture
+        gesture = null
+        if (!done || (!done.travel && done.axis !== 'x')) return
+        const steps = done.axis === 'y' || Math.abs(done.travel) < .08 ? 0 : Math.sign(done.travel) * Math.max(1, Math.round(Math.abs(done.travel)))
         setTracking(false)
-        setSlide(current => Math.round(current) % count)
-      }, 140)
+        setSlide(((done.start + steps) % count + count) % count)
+      }, 160)
+      if (gesture.axis === 'y') {
+        if (gesture.travel) { gesture.travel = 0; setTracking(false); setSlide(gesture.start % count) }
+        return
+      }
+      if (!gesture.axis && Math.abs(dx) <= Math.abs(dy)) return
+      if (event.cancelable) event.preventDefault()
+      gesture.travel += dx / Math.max(70, width * 0.12)
+      setTracking(true)
+      setSlide(((gesture.start + gesture.travel) % count + count) % count)
     }
     element.addEventListener('wheel', onWheel, { passive: false })
     return () => { window.clearTimeout(settle); element.removeEventListener('wheel', onWheel) }
@@ -380,18 +384,6 @@ function InviteInterior({ countdown }: { countdown: ReturnType<typeof useCountdo
   </div>
 }
 
-function PaperCard() {
-  return <div className="nl-paper">
-    <span className="nl-paper-mono">A<i />M</span>
-    <small>Together with their families</small>
-    <strong>Aarav<em>&amp;</em>Meera</strong>
-    <small>request the pleasure of your company<br />at the celebration of their marriage</small>
-    <span className="nl-paper-date">Sunday, 14 February 2027</span>
-    <small>Jagmandir Island Palace, Udaipur</small>
-    <span className="nl-paper-turn"><Icon name="turn" />Turn over</span>
-  </div>
-}
-
 export default function NewLanding() {
   const root = useRef<HTMLDivElement>(null)
   const lenis = useRef<Lenis | null>(null)
@@ -425,6 +417,13 @@ export default function NewLanding() {
   }, [])
 
   useEffect(() => {
+    const html = document.documentElement
+    const previous = html.style.overscrollBehaviorX
+    html.style.overscrollBehaviorX = 'none'
+    return () => { html.style.overscrollBehaviorX = previous }
+  }, [])
+
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const instance = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 })
     lenis.current = instance
@@ -445,7 +444,6 @@ export default function NewLanding() {
 
     if (reduce) {
       root.current?.querySelectorAll('[data-inview]').forEach(element => element.classList.add('is-in'))
-      gsap.set('.nl-turn-card', { rotateY: 180, width: '38%' })
       stepRef.current = 2
       setStep(2)
       return
@@ -459,8 +457,7 @@ export default function NewLanding() {
       .from('.nl-stand', { y: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.06 }, 0.45)
       .from('.nl-scene-light', { autoAlpha: 0, scaleY: 0.4, transformOrigin: '50% 0%', duration: 1.8, ease: 'expo.out' }, 0.75)
       .from('.nl-hero-rest', { y: -140, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)
-      .from('.nl-hero-cast', { scaleX: 0.2, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)
-      .fromTo('.nl-hero-rest .nl-phone-screen > video',
+      .from('.nl-hero-cast', { scaleX: 0.2, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)      .fromTo('.nl-hero-rest .nl-phone-screen > video',
         { clipPath: 'inset(50% 0% 50% 0% round 28px)' },
         { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.3, ease: 'power3.inOut', clearProps: 'clipPath' }, 1.35)
       .fromTo('.nl-hero-glint i', { xPercent: -130 }, { xPercent: 130, duration: 1.4, ease: 'power2.inOut' }, 2.2)
@@ -497,17 +494,14 @@ export default function NewLanding() {
       gsap.to(layer, { yPercent: speed * -100, ease: 'none', scrollTrigger: { trigger: layer.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1.2 } })
     })
 
-    // The card turns: light passes over the paper card, it turns over and becomes the living invitation.
+    // The invitation opens on one phone as the section scrolls past; it is never pinned.
     const turn = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: '.nl-story',
-        start: 'top top',
-        end: () => `+=${window.innerHeight * 2.6}`,
-        pin: '.nl-story-stage',
+        start: 'top 65%',
+        end: 'bottom 35%',
         scrub: 1,
-        anticipatePin: 1,
-        refreshPriority: 2,
         onUpdate: self => {
           const next = self.progress < 0.3 ? 0 : self.progress < 0.7 ? 1 : 2
           gsap.set('.nl-story-progress i', { scaleY: self.progress })
@@ -516,13 +510,8 @@ export default function NewLanding() {
       },
     })
     turn
-      .fromTo('.nl-turn-sheen', { xPercent: -160 }, { xPercent: 160, duration: 0.2, ease: 'power1.inOut' }, 0.03)
-      .to('.nl-turn-card', { rotateY: 180, duration: 0.36, ease: 'power2.inOut' }, 0.26)
-      .to('.nl-turn-card', { width: '38%', duration: 0.1, ease: 'power1.inOut' }, 0.39)
-      .to('.nl-turn-shadow', { scaleX: 0.66, duration: 0.1 }, 0.39)
-      .to({}, { duration: 0.38 })
-
-    gsap.from('.nl-wordmark span', { yPercent: 60, autoAlpha: 0, stagger: 0.04, ease: 'power3.out', scrollTrigger: { trigger: '.nl-footer', start: 'top 85%', end: 'bottom bottom', scrub: 1.2 } })
+      .fromTo('.nl-turn-card', { scale: 0.92 }, { scale: 1, duration: 0.4, ease: 'power2.out' }, 0)
+      .to({}, { duration: 0.6 })
 
     const refresh = () => ScrollTrigger.refresh()
     window.addEventListener('load', refresh)
@@ -563,6 +552,33 @@ export default function NewLanding() {
     return () => cancelAnimationFrame(frame)
   }, [templates.length])
 
+  useEffect(() => {
+    const layer = root.current?.querySelector<HTMLElement>('.nl-heart-field.is-fixed')
+    const quiet = [document.getElementById('collection'), root.current?.querySelector<HTMLElement>('.nl-flow')]
+    if (!layer || quiet.some(section => !section)) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      quiet.forEach((section, index) => {
+        const { top, bottom } = section!.getBoundingClientRect()
+        layer.style.setProperty(`--gap${index}-top`, `${top}px`)
+        layer.style.setProperty(`--gap${index}-bottom`, `${bottom}px`)
+      })
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    const size = new ResizeObserver(schedule)
+    quiet.forEach(section => size.observe(section!))
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      size.disconnect()
+    }
+  }, [])
+
   const previewData = preview ? invitationExample(preview.id) : undefined
   const previewSrc = previewData ? '/client/live-preview' : preview?.preview_url ?? '/client/live-preview'
 
@@ -599,12 +615,7 @@ export default function NewLanding() {
 
   return <div className="nl-page" ref={root}>
     <div className="nl-sunlight-layer" aria-hidden="true"><div className="nl-sunlight"><span /><span /><span /><span /><span /><span /></div></div>
-    <div className="nl-hearts" aria-hidden="true">
-      {HEARTS.map((heart, index) => <span key={index} className={heart.tone} style={{ left: heart.left, opacity: heart.alpha, '--size': heart.size, '--fall': heart.fall, '--delay': heart.delay, '--sway': heart.sway, '--drift': heart.drift } as CSSProperties}>
-        <svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11.4A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3c0 6.2-8.5 11.4-8.5 11.4Z" /></svg>
-      </span>)}
-    </div>
-
+    <HeartField page />
     <header className="nl-nav">
       <a className="nl-brand" href="/new-landing" aria-label="Shaadi Invites home">
         <Logo />
@@ -625,6 +636,7 @@ export default function NewLanding() {
         <div className="nl-scene" aria-hidden="true">
           <div className="nl-set" />
           <div className="nl-scene-light" />
+          <HeartField />
           <div className="nl-hero-phone" data-depth="0.012">
             <span className="nl-hero-cast" />
             <span className="nl-stand nl-stand-top" />
@@ -672,7 +684,7 @@ export default function NewLanding() {
         <div className="nl-story-stage">
           <div className="nl-story-copy">
             <p className="nl-kicker">How your invitation opens</p>
-            <Lines>{['A card in your hand.', 'A celebration on the other side.']}</Lines>
+            <Lines>{['One tap on WhatsApp.', 'A celebration opens.']}</Lines>
             <div className="nl-story-track">
               <ol className="nl-story-steps">
                 {STORY.map((item, index) => <li key={item.title} data-active={step === index} data-done={step > index}>
@@ -688,17 +700,12 @@ export default function NewLanding() {
             <span className="nl-turn-plinth" />
             <span className="nl-turn-shadow" />
             <div className="nl-turn-card">
-              <div className="nl-turn-face nl-turn-front">
-                <PaperCard />
-                <span className="nl-turn-sheen" />
-              </div>
-              <div className="nl-turn-face nl-turn-back">
-                <Phone className="nl-turn-phone">
-                  <div className="nl-screen" data-show={step < 2}><StoryFilm active={step === 1} /></div>
-                  <div className="nl-screen nl-screen-inside" data-show={step === 2}><InviteInterior countdown={countdown} /></div>
-                </Phone>
-              </div>
+              <Phone className="nl-turn-phone">
+                <div className="nl-screen" data-show={step < 2}><StoryFilm active={step === 1} /></div>
+                <div className="nl-screen nl-screen-inside" data-show={step === 2}><InviteInterior countdown={countdown} /></div>
+              </Phone>
             </div>
+            <div className="nl-float nl-float-link"><span className="nl-float-dot" /><div><small>New message</small><b>Aarav &amp; Meera’s wedding</b></div></div>
             <div className="nl-float nl-float-song"><i className="nl-eq"><b /><b /><b /><b /></i><div><small>Now playing</small><b>Your song</b></div></div>
             <div className="nl-float nl-float-rsvp"><b>142</b><small>guests attending</small></div>
             <div className="nl-float nl-float-map"><span className="nl-pin" /><div><small>Wedding venue</small><b>Open in Maps</b></div></div>
@@ -769,15 +776,15 @@ export default function NewLanding() {
         <div className="nl-compare-copy">
           <p className="nl-kicker">Why a link, not a PDF</p>
           <Lines>{['More than a picture', 'forwarded in the', 'family group.']}</Lines>
-          <p data-reveal>A printed card is lovely and slow. An image gets lost in the chat. Your invitation on its own link carries the film, the music and every function, and it stays up to date.</p>
+          <p data-reveal>An image gets lost in the chat. Your invitation on its own link carries the film, the music and every function, and it stays up to date.</p>
         </div>
         <div className="nl-compare-table" data-inview>
           <table>
-            <thead><tr><th scope="col"><span className="nl-sr">Feature</span></th><th scope="col" className="nl-us">Shaadi Invites</th><th scope="col">Printed card</th><th scope="col">Image or PDF</th></tr></thead>
+            <thead><tr><th scope="col"><span className="nl-sr">Feature</span></th><th scope="col" className="nl-us">Shaadi Invites</th></tr></thead>
             <tbody>
               {COMPARE.map((row, index) => <tr key={row.label} style={{ '--d': `${index * 0.07}s` } as CSSProperties}>
                 <th scope="row">{row.label}</th>
-                {[row.us, row.print, row.image].map((value, column) => <td key={column} className={column === 0 ? 'nl-us' : ''}>
+                {[row.us].map((value, column) => <td key={column} className={column === 0 ? 'nl-us' : ''}>
                   <span className={value ? 'nl-yes' : 'nl-no'} aria-label={value ? 'Yes' : 'No'}><Icon name={value ? 'check' : 'dash'} /></span>
                 </td>)}
               </tr>)}
@@ -916,7 +923,6 @@ export default function NewLanding() {
         <span>© {new Date().getFullYear()} Shaadi Invites</span>
         <button type="button" onClick={() => lenis.current ? lenis.current.scrollTo(0, { duration: 2 }) : window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top <Icon name="up" /></button>
       </div>
-      <div className="nl-wordmark" aria-hidden="true">{'Shaadi Invites'.split('').map((letter, index) => <span key={index}>{letter === ' ' ? '\u00a0' : letter}</span>)}</div>
     </footer>
 
     <a className="nl-wa-float" href={whatsapp()} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"><Icon name="whatsapp" /><span>Ask us</span></a>

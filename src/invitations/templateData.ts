@@ -295,6 +295,27 @@ templateInvitationData[29] = {
   ],
 }
 
+templateInvitationData[30] = {
+  ...examples[1],
+  template: 30,
+  groom: 'Zayan',
+  bride: 'Mariyam',
+  date: '2027-02-06',
+  time: '11:30',
+  offset: '+05:30',
+  venue: 'Al Noor Convention Hall',
+  address: 'Kasaragod, Kerala',
+  groomFamily: 'Ibrahim Khalil',
+  brideFamily: 'Mohammed Rafeeq',
+  message: '',
+  dressCode: '',
+  giftNote: '',
+  events: [
+    { id: 'nikah', title: 'Nikah Ceremony', date: '2027-02-06', time: '11:30', venue: 'Al Noor Convention Hall', address: 'Kasaragod, Kerala', map: '' },
+    { id: 'reception', title: 'Wedding Reception', date: '2027-02-08', time: '12:00', venue: 'Rose Garden Hall', address: 'Surathkal, Mangaluru', map: '' },
+  ],
+}
+
 export function invitationExample(templateId: number): InvitationData | undefined {
   return templateInvitationData[templateId]
 }

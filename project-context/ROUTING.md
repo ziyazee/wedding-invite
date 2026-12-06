@@ -14,7 +14,7 @@ Source: `src/App.tsx`
 |-------|-----------|------|---------|
 | `/` | `Landing` | Public | Template showcase landing page |
 | `/privacy` | `Privacy` | Public | Privacy policy |
-| `/new-landing` | `NewLanding` | Public | Draft dark-rose landing redesign (floating phone hero, card-turn scene); excluded from invitation viewport and proxy invite lookup |
+| `/new-landing` | `NewLanding` | Public | Draft dark-rose landing redesign (floating phone hero, phone story scene); excluded from invitation viewport and proxy invite lookup |
 | `/login` | `Login` | Public | Email/password authentication |
 | `/client/dashboard` | `ClientDashboard` | Client | Client workspace |
 | `/testing567` | `ClientDashboardTesting` | Client | Testing dashboard (shows hidden templates) |
@@ -49,6 +49,7 @@ Source: `src/App.tsx`
 | `/royal-hindu` | `RoyalHinduPreview` | Royal Hindu (template 27, inactive until its catalog migration is applied) |
 | `/santorini-blue` | `SantoriniBluePreview` | Santorini Blue (template 28, inactive until its catalog migration is applied) |
 | `/darwaza` | `Darwaza` (`src/pages/darwaza/`) | Darwaza (template 29, live once `202612040001` is applied) |
+| `/crimson-scroll` | `CrimsonScroll` (`src/pages/crimson-scroll/`) | Crimson Scroll (template 30, live in the catalogue once `202612060001` is applied) |
 | `/templates/a-timeless-union/celebrations` | `CelebrationsEmbed` | Celebrations carousel |
 
 ## Testing Template Routes

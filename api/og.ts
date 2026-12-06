@@ -147,6 +147,7 @@ const CARD_THEMES: Record<number, CardTheme> = {
   // The painted Santorini scene fills the left third, so text sits right of centre.
   28: artTheme('santorini-blue', { backdrop: '#f9f7f1', main: '#1d4f8c', accent: '#c2306f', left: 470, width: 420, nameSize: { max: 96, min: 40, scale: 640 } }),
   29: artTheme('darwaza', { backdrop: '#0b0906', main: '#f3e6c4', accent: '#d9ad55', left: 260, width: 680 }),
+  30: artTheme('crimson-scroll', { backdrop: '#f6e4da', main: '#7a1a1f', accent: '#b8741f', left: 260, width: 680 }),
 }
 
 /** Centred card over generated artwork; most themes only choose colours and a text column. */
@@ -197,6 +198,7 @@ const PANEL_CARDS: Record<number, { image: string; color: string }> = {
   27: { image: 'public/templates/royal-hindu/opening-far-sarovar.jpg', color: '#f6ecda' },
   28: { image: 'public/templates/santorini-blue/opening-caldera-scene.jpg', color: '#faf8f3' },
   29: { image: 'public/templates/darwaza/mahal-bg.webp', color: '#0d0b07' },
+  30: { image: 'public/templates/crimson-scroll/crimson-scroll-bg.jpg', color: '#1a0808' },
 }
 
 function relativeLuminance(hex: string): number {

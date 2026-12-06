@@ -210,7 +210,16 @@ function EditsWorkspace() {
           preview_url: '/darwaza',
           is_active: true,
         }]
-        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage, ...arabesqueNikah, ...tamilWedding, ...botanical, ...muslimRoyal, ...punjabiWedding, ...royalHindu, ...santoriniBlue, ...darwaza].sort((a, b) => a.id - b.id))
+        const crimsonScroll = data.some(template => template.id === 30) ? [] : [{
+          id: 30,
+          template_code: 'crimson-scroll',
+          name: 'Crimson Scroll',
+          category: 'Muslim',
+          thumbnail_url: '/templates/crimson-scroll/crimson-scroll-bg.jpg',
+          preview_url: '/crimson-scroll',
+          is_active: true,
+        }]
+        setTemplates([...data, ...tajmahal, ...keralaDawn, ...punjabiHeritage, ...arabesqueNikah, ...tamilWedding, ...botanical, ...muslimRoyal, ...punjabiWedding, ...royalHindu, ...santoriniBlue, ...darwaza, ...crimsonScroll].sort((a, b) => a.id - b.id))
       }
     }).catch(fetchError => {
       if (!cancelled) setError(fetchError instanceof Error ? fetchError.message : 'Could not load templates.')

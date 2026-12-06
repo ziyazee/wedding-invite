@@ -42,6 +42,7 @@ const PunjabiWeddingOrder = lazy(() => import('../experimental-template/punjabi-
 const RoyalHinduOrder = lazy(() => import('../experimental-template/royal-hindu').then(module => ({ default: module.RoyalHinduOrder })))
 const SantoriniBlueOrder = lazy(() => import('../experimental-template/santorini-blue').then(module => ({ default: module.SantoriniBlueOrder })))
 const DarwazaNative = lazy(() => import('../pages/darwaza/Darwaza'))
+const CrimsonScrollNative = lazy(() => import('../pages/crimson-scroll/CrimsonScroll'))
 const KeralaDawnOrder = lazy(() => import('../experimental-template/kerala-dawn').then(module => ({ default: module.KeralaDawnOrder })))
 const OrderFrameInvitation = lazy(() => import('./OrderFrameInvitation'))
 const DesignedByFooter = lazy(() => import('./components/DesignedByFooter'))
@@ -90,7 +91,8 @@ export default function InvitationRenderer({ details: raw, rsvpTarget }: { detai
   return <InvitationContext.Provider value={details}><Suspense fallback={fallback}>
     <InvitationLoadingBoundary key={details.template}>
     {renderTemplate(details, animatedDetails, rsvpTarget)}
-    <DesignedByFooter />
+    {/* Crimson Scroll places the shared footer inside its own scroll column. */}
+    {details.template !== 30 && <DesignedByFooter />}
     </InvitationLoadingBoundary>
   </Suspense></InvitationContext.Provider>
 }
@@ -119,6 +121,7 @@ function renderTemplate(details: InvitationData, animatedDetails: InvitationData
   if (template === 26) return <TextLayoutLayer details={details} layout={details.textOverrides}><PunjabiWeddingOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
   if (template === 27) return <TextLayoutLayer details={details} layout={details.textOverrides}><RoyalHinduOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
   if (template === 29) return <DarwazaNative details={details} rsvpTarget={rsvpTarget} />
+  if (template === 30) return <CrimsonScrollNative details={details} rsvpTarget={rsvpTarget} />
   if (template === 28) return <TextLayoutLayer details={details} layout={details.textOverrides}><SantoriniBlueOrder details={details} rsvpTarget={rsvpTarget} /></TextLayoutLayer>
 
   // Standalone page component (no SiteFonts or TextLayoutLayer)
