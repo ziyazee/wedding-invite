@@ -58,9 +58,9 @@ const HERO_FILM = { video: '/templates/majestic/assets/hero-bg-l-slFnvE.mp4', po
 const RIBBON = ['Every function on one link', 'Opens on any phone', 'No app for guests', 'Your own song', 'Live countdown', 'Venue maps', 'RSVP in one tap', 'Edit after sending', 'Made by our team']
 
 const STORY = [
-  { title: 'Choose the template', text: 'Browse the collection and pick the design you love.' },
-  { title: 'WhatsApp us the template and your details', text: 'Send the design name with your names, dates and venues.' },
-  { title: 'Get your personalized invitation ready', text: 'Same day delivery, ready to share with every family.' },
+  { title: 'Choose the design you love', text: 'Pick your favourite from the collection and send us your request on WhatsApp.' },
+  { title: 'Share your details', text: 'Your names, dates and venues, or simply a soft copy of your printed invitation card.' },
+  { title: 'Get your website invitation', text: 'Same day delivery, ready to share with every family.' },
 ]
 
 const FUNCTIONS = [
@@ -77,6 +77,63 @@ const GUESTS = [
   { name: 'College friends', note: 'Sangeet and wedding', initials: ['T', 'N', 'V'] },
   { name: 'Office', note: 'Reception only', initials: ['D', 'J', 'L'] },
 ]
+
+
+// Mobile flow map, in a 400 × 500 space: four function tags arch into the invitation card (y 180–320),
+// which fans out to three guest groups.
+const FLOW_M_FNS = [
+  { ...FUNCTIONS[1], at: [140, 38], into: 168 },
+  { ...FUNCTIONS[2], at: [260, 38], into: 232 },
+  { ...FUNCTIONS[3], at: [62, 110], into: 104 },
+  { ...FUNCTIONS[4], at: [338, 110], into: 296 },
+]
+const FLOW_M_GUESTS = [
+  { name: 'Family', note: 'All functions', initials: ['R', 'S', 'K'], at: [68, 430], from: 140 },
+  { name: 'Friends', note: 'Sangeet and wedding', initials: ['T', 'N', 'V'], at: [200, 430], from: 200 },
+  { name: 'Office', note: 'Reception only', initials: ['D', 'J', 'L'], at: [332, 430], from: 260 },
+]
+const FLOW_M_HUB = { top: 180, bottom: 320 }
+const flowAt = ([x, y]: number[]) => ({ left: `${x / 4}%`, top: `${y / 5}%` })
+
+function MobileFlow() {
+  return <div className="nl-flow-m" data-inview>
+    <svg className="nl-flow-m-lines" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+      {FLOW_M_FNS.map((item, index) => {
+        const [x, y] = item.at
+        const from = y + 22, to = FLOW_M_HUB.top, mid = (from + to) / 2
+        const d = `M${x} ${from} C ${x} ${mid + 10}, ${item.into} ${mid - 10}, ${item.into} ${to}`
+        return <g key={item.name}>
+          <path d={d} pathLength={1} style={{ '--d': `${index * 0.12}s` } as CSSProperties} />
+          <circle r="3.5"><animateMotion dur="2.4s" begin={`${index * 0.45}s`} repeatCount="indefinite" path={d} /></circle>
+        </g>
+      })}
+      {FLOW_M_GUESTS.map((group, index) => {
+        const [x, y] = group.at
+        const from = FLOW_M_HUB.bottom, to = y - 46, mid = (from + to) / 2
+        const d = `M${group.from} ${from} C ${group.from} ${mid + 14}, ${x} ${mid - 14}, ${x} ${to}`
+        return <g key={group.name}>
+          <path d={d} pathLength={1} style={{ '--d': `${0.9 + index * 0.15}s` } as CSSProperties} />
+          <circle r="3.5"><animateMotion dur="2.4s" begin={`${1.2 + index * 0.45}s`} repeatCount="indefinite" path={d} /></circle>
+        </g>
+      })}
+    </svg>
+    {FLOW_M_FNS.map((item, index) => <div className="nl-flow-m-fn" key={item.name} style={{ ...flowAt(item.at), '--i': index } as CSSProperties}>
+      <i style={{ background: item.tone }} /><b>{item.name}</b><small>{item.when}</small>
+    </div>)}
+    <div className="nl-flow-m-hub">
+      <span className="nl-paper-mono nl-flow-mono" aria-hidden="true">A<i />M</span>
+      <span>Your invitation</span>
+      <strong>Aarav &amp; Meera</strong>
+      <code>shaadiinvites.in/aarav-weds-meera</code>
+    </div>
+    {FLOW_M_GUESTS.map((group, index) => <div className="nl-flow-m-guest" key={group.name} style={{ ...flowAt(group.at), '--i': index } as CSSProperties}>
+      <span className="nl-avatars">{group.initials.map(letter => <i key={letter}>{letter}</i>)}</span>
+      <b>{group.name}</b>
+      <small>{group.note}</small>
+      <em><Icon name="check" />Sent</em>
+    </div>)}
+  </div>
+}
 
 const COMPARE = [
   { label: 'Opening film and music', us: true },
@@ -356,49 +413,95 @@ function Collection({ templates, loading, error, onOpen }: {
   </section>
 }
 
-const RANGE_IDS = [1, 2, 28, 29, 3, 5, 4, 6, 7, 13, 14, 15, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+// The picked design (Punjabi Heritage) sits in the second row so the tap lands on screen after the browse.
+const RANGE_IDS = [2, 28, 29, 3, 5, 21, 4, 6, 7, 13, 14, 15, 17, 19, 20, 1, 22, 23, 24, 25, 26, 27]
+const PICKED = 21
+// Real captures of /punjabi-heritage: the opening, then four sections stacked in one 9:16 strip.
+const PICKED_COVER = `${ART}punjabi-heritage-cover.jpg`
+const PICKED_SITE = `${ART}punjabi-heritage-site.jpg`
 const RANGE = RANGE_IDS.map(id => ({ id, name: designs.find(design => design.id === id)?.name ?? '' }))
 
-function TabletScreen() {
-  const tile = (pick: typeof RANGE[number], copy: number) => <figure key={`${copy}-${pick.id}`} data-picked={pick.id === 1}>
-    <img src={`${CATALOG_SHOTS}${pick.id}-phone.jpg`} alt="" loading="lazy" decoding="async" />
-    <figcaption>{pick.name}</figcaption>
-  </figure>
-  return <div className="nl-range">
-    <header className="nl-range-head">
-      <span>Choose your design</span>
-      <div className="nl-range-chips"><b>All</b><i>Floral</i><i>Royal</i><i>Destination</i><i>Islamic</i></div>
-    </header>
-    <div className="nl-range-window">
-      <div className="nl-range-track">{RANGE.map(pick => tile(pick, 0))}{RANGE.map(pick => tile(pick, 1))}</div>
-    </div>
-  </div>
+const BURST = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+
+function HeartBurst({ big = false }: { big?: boolean }) {
+  return <span className={`nl-burst${big ? ' is-big' : ''}`}>
+    {BURST.map(index => <i key={index} style={{ '--a': `${index * 30 + (index % 2) * 11}deg`, '--d': [1, .7, .86][index % 3], '--s': [1, .75, .9][(index + 1) % 3] } as CSSProperties} />)}
+  </span>
 }
 
-function ChatScreen() {
-  return <div className="nl-chat">
-    <header className="nl-chat-bar"><span className="nl-chat-avatar"><LogoMark /></span><div><b>Shaadi Invites</b><small>online</small></div></header>
-    <div className="nl-chat-thread">
-      <p className="nl-chat-out nl-chat-template"><img src={`${CATALOG_SHOTS}1-phone.jpg`} alt="" loading="lazy" decoding="async" /><span>Royal Grace, please</span></p>
-      <p className="nl-chat-out">Aarav &amp; Meera<br />14 February 2027<br />Jagmandir, Udaipur</p>
-      <p className="nl-chat-in">Lovely choice! Your invitation will be ready today.</p>
+function TabletScreen({ step }: { step: number }) {
+  const at = (index: number) => step === index ? 'now' : step > index ? 'past' : 'next'
+  return <>
+    <div className="nl-tab-scene nl-range" data-at={at(0)}>
+      <header className="nl-range-head">
+        <span>Choose your design</span>
+        <div className="nl-range-chips"><b>All</b><i>Floral</i><i>Royal</i><i>Destination</i><i>Islamic</i></div>
+      </header>
+      <div className="nl-range-window">
+        <div className="nl-range-track">{RANGE.map(pick => <figure key={pick.id} data-picked={pick.id === PICKED}>
+          <img src={`${CATALOG_SHOTS}${pick.id}-phone.jpg`} alt="" loading="lazy" decoding="async" />
+          <figcaption>{pick.name}</figcaption>
+          {pick.id === PICKED && <><span className="nl-range-tap" /><HeartBurst /></>}
+        </figure>)}</div>
+      </div>
+      <div className="nl-range-sheet">
+        <img src={`${CATALOG_SHOTS}${PICKED}-phone.jpg`} alt="" loading="lazy" decoding="async" />
+        <div><small>You picked</small><b>Punjabi Heritage</b></div>
+        <span className="nl-range-wa"><Icon name="whatsapp" />WhatsApp us</span>
+      </div>
     </div>
-  </div>
+
+    <div className="nl-tab-scene nl-tchat" data-at={at(1)}>
+      <header className="nl-chat-bar"><span className="nl-chat-avatar"><LogoMark /></span><div><b>Shaadi Invites</b><small>online</small></div></header>
+      <div className="nl-tchat-thread">
+        <p className="nl-tchat-out nl-tchat-pick"><img src={`${CATALOG_SHOTS}${PICKED}-phone.jpg`} alt="" loading="lazy" decoding="async" /><span>Hi! We would love <b>Punjabi Heritage</b> for our wedding</span></p>
+        <p className="nl-tchat-in">Lovely choice! Share your details, or simply send a soft copy of your card.</p>
+        <p className="nl-tchat-out">Arjun &amp; Simran<br />Sunday, 14 February 2027<br />Sandhu Haveli, Patiala</p>
+        <p className="nl-tchat-out nl-tchat-file">
+          <span className="nl-tchat-card"><em>A &amp; S</em><i /><i /><i /></span>
+          <span><b>Our wedding card.pdf</b><small>2 pages · soft copy</small></span>
+        </p>
+        <p className="nl-tchat-in nl-tchat-reply"><span className="nl-tchat-dots"><i /><i /><i /></span><span>All received! Your invitation will be ready today.</span></p>
+      </div>
+    </div>
+
+    <div className="nl-tab-scene nl-tready" data-at={at(2)}>
+      <div className="nl-tdeliver">
+        <header className="nl-chat-bar"><span className="nl-chat-avatar"><LogoMark /></span><div><b>Shaadi Invites</b><small>online</small></div></header>
+        <div className="nl-tchat-thread">
+          <p className="nl-tchat-out nl-tdeliver-sent">Arjun &amp; Simran<br />Sunday, 14 February 2027<br />Sandhu Haveli, Patiala</p>
+          <p className="nl-tchat-in nl-tdeliver-link">
+            <span className="nl-tdeliver-preview">
+              <img src={PICKED_COVER} alt="" loading="lazy" decoding="async" />
+              <span><b>Arjun &amp; Simran · Wedding invitation</b><small>shaadiinvites.in</small></span>
+            </span>
+            <span className="nl-tdeliver-url">shaadiinvites.in/punjabi-heritage</span>
+            <span>Your invitation is ready! Same day, as promised.</span>
+            <span className="nl-range-tap" />
+          </p>
+        </div>
+      </div>
+    </div>
+  </>
 }
 
-function useCountdown(target: number) {
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1000)
-    return () => window.clearInterval(timer)
-  }, [])
-  const left = Math.max(0, target - now)
-  return [
-    [Math.floor(left / 864e5), 'days'],
-    [Math.floor(left / 36e5) % 24, 'hours'],
-    [Math.floor(left / 6e4) % 60, 'mins'],
-    [Math.floor(left / 1e3) % 60, 'secs'],
-  ] as const
+// The face the tablet flips to: the delivered link opened in a browser.
+function TabletBrowser() {
+  return <div className="nl-tbrowser">
+        <div className="nl-tready-bar">
+          <span className="nl-tready-lights"><i /><i /><i /></span>
+          <span className="nl-tready-url"><span>shaadiinvites.in/punjabi-heritage</span></span>
+        </div>
+        <span className="nl-tready-load" />
+        <div className="nl-tbrowser-view">
+          <img className="nl-tbrowser-blur" src={PICKED_COVER} alt="" loading="lazy" decoding="async" />
+          <div className="nl-tbrowser-page"><div className="nl-tbrowser-track">
+            {[0, 1].map(copy => <img key={copy} src={PICKED_SITE} alt="" loading="lazy" decoding="async" />)}
+          </div></div>
+        </div>
+        <span className="nl-tready-stamp"><Icon name="check" />Same day delivery</span>
+        <HeartBurst big />
+  </div>
 }
 
 function StatusBar({ light = false }: { light?: boolean }) {
@@ -472,27 +575,6 @@ function HeroFold() {
   </div>
 }
 
-function InviteInterior({ countdown }: { countdown: ReturnType<typeof useCountdown> }) {
-  return <div className="nl-interior">
-    <span className="nl-interior-kicker">The wedding of</span>
-    <strong className="nl-interior-names">Aarav &amp; Meera</strong>
-    <span className="nl-interior-date">Sunday, 14 February 2027</span>
-    <div className="nl-interior-count">
-      {countdown.map(([value, label]) => <div key={label}><b>{String(value).padStart(2, '0')}</b><span>{label}</span></div>)}
-    </div>
-    <div className="nl-interior-block">
-      <span>Programme</span>
-      {FUNCTIONS.slice(1, 4).map(item => <p key={item.name}><i style={{ background: item.tone }} />{item.name}<em>{item.when}</em></p>)}
-    </div>
-    <div className="nl-interior-block nl-interior-venue">
-      <span>Venue</span>
-      <p>Jagmandir Island Palace<em>Udaipur</em></p>
-      <b>Map</b>
-    </div>
-    <div className="nl-interior-rsvp"><b>Joyfully accept</b><b>Can’t make it</b></div>
-  </div>
-}
-
 export default function NewLanding() {
   const root = useRef<HTMLDivElement>(null)
   const lenis = useRef<Lenis | null>(null)
@@ -504,9 +586,6 @@ export default function NewLanding() {
   const [step, setStep] = useState(0)
   const stepRef = useRef(0)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
-  const [weddingDate] = useState(() => Date.now() + 69 * 864e5 + 7 * 36e5)
-  const countdown = useCountdown(weddingDate)
-
   useLayoutEffect(() => {
     const link = document.createElement('link')
     link.rel = 'stylesheet'
@@ -603,6 +682,33 @@ export default function NewLanding() {
       gsap.to(layer, { yPercent: speed * -100, ease: 'none', scrollTrigger: { trigger: layer.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1.2 } })
     })
 
+    // The first time the last step is reached, the page holds on it until the delivery has played through
+    // (WhatsApp link, spin, address, site), so a fast scroll can't skip past it.
+    let delivered = false
+    let holdTimer = 0
+    const blockScroll = (event: Event) => event.preventDefault()
+    const blockKeys = (event: KeyboardEvent) => {
+      if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'End', 'Home'].includes(event.key)) event.preventDefault()
+    }
+    const release = () => {
+      window.clearTimeout(holdTimer)
+      document.documentElement.style.overflow = ''
+      window.removeEventListener('wheel', blockScroll)
+      window.removeEventListener('touchmove', blockScroll)
+      window.removeEventListener('keydown', blockKeys)
+      lenis.current?.start()
+    }
+    const holdForDelivery = (self: ScrollTrigger) => {
+      const y = self.start + (self.end - self.start) * 0.86
+      if (lenis.current) { lenis.current.scrollTo(y, { immediate: true, force: true }); lenis.current.stop() }
+      else window.scrollTo(0, y)
+      document.documentElement.style.overflow = 'hidden'
+      window.addEventListener('wheel', blockScroll, { passive: false })
+      window.addEventListener('touchmove', blockScroll, { passive: false })
+      window.addEventListener('keydown', blockKeys)
+      holdTimer = window.setTimeout(release, 7200)
+    }
+
     // The section holds while the three steps play, then releases.
     const turn = gsap.timeline({
       defaults: { ease: 'none' },
@@ -618,17 +724,18 @@ export default function NewLanding() {
           const next = self.progress < 0.3 ? 0 : self.progress < 0.7 ? 1 : 2
           gsap.set('.nl-story-progress i', { scaleY: self.progress })
           if (next !== stepRef.current) { stepRef.current = next; setStep(next) }
+          if (next === 2 && !delivered) { delivered = true; holdForDelivery(self) }
         },
       },
     })
     turn
-      .fromTo('.nl-turn-card', { scale: 0.92 }, { scale: 1, duration: 0.4, ease: 'power2.out' }, 0)
+      .fromTo('.nl-tablet', { scale: 0.94, rotationX: 10, transformPerspective: 1400 }, { scale: 1, rotationX: 0, duration: 0.4, ease: 'power2.out' }, 0)
       .to({}, { duration: 0.6 })
 
     const refresh = () => ScrollTrigger.refresh()
     window.addEventListener('load', refresh)
     document.fonts?.ready.then(refresh)
-    const cleanup = () => window.removeEventListener('load', refresh)
+    const cleanup = () => { window.removeEventListener('load', refresh); release() }
 
     if (!pointerFine) return cleanup
 
@@ -807,20 +914,17 @@ export default function NewLanding() {
             </div>
           </div>
 
-          <div className="nl-turn" data-step={step} aria-hidden="true">
+          <div className="nl-turn" data-step={step} data-inview aria-hidden="true">
             <span className="nl-turn-plinth" />
             <span className="nl-turn-shadow" />
-            <div className="nl-tablet"><div className="nl-tablet-screen"><TabletScreen /></div></div>
-            <div className="nl-turn-card">
-              <Phone className="nl-turn-phone">
-                <div className="nl-screen nl-screen-chat" data-show={step <= 1}><ChatScreen /></div>
-                <div className="nl-screen nl-screen-inside" data-show={step === 2}><InviteInterior countdown={countdown} /></div>
-              </Phone>
+            <div className="nl-tablet">
+              <div className="nl-tablet-body">
+                <div className="nl-tablet-faces">
+                  <div className="nl-tablet-screen"><TabletScreen step={step} /></div>
+                  <div className="nl-tablet-screen nl-tablet-flip"><TabletBrowser /></div>
+                </div>
+              </div>
             </div>
-            <div className="nl-float nl-float-pick"><img src={`${CATALOG_SHOTS}1-phone.jpg`} alt="" /><div><small>Selected design</small><b>Royal Grace</b></div></div>
-            <div className="nl-float nl-float-sent"><span className="nl-float-dot" /><div><small>WhatsApp</small><b>Template and details sent</b></div></div>
-            <div className="nl-float nl-float-ready"><span className="nl-float-tick" /><div><small>Same day delivery</small><b>Your invitation is ready</b></div></div>
-            <div className="nl-float nl-float-names"><div><small>Personalised for</small><b>Aarav &amp; Meera</b></div></div>
           </div>
         </div>
       </section>
@@ -931,7 +1035,10 @@ export default function NewLanding() {
           </svg>
           <div className="nl-flow-col nl-flow-in">
             <span className="nl-flow-label">Your functions</span>
-            {FUNCTIONS.map((item, index) => <div className="nl-flow-node" key={item.name} style={{ top: `${(80 + index * 110) / 6}%` }}><i style={{ background: item.tone }} /><b>{item.name}</b><small>{item.when}</small></div>)}
+            {FUNCTIONS.map((item, index) => <div className="nl-flow-node" key={item.name}
+              style={{ '--top': `${(80 + index * 110) / 6}%` } as CSSProperties}>
+              <i style={{ background: item.tone }} /><b>{item.name}</b><small>{item.when}</small>
+            </div>)}
           </div>
           <div className="nl-flow-hub">
             <span className="nl-paper-mono nl-flow-mono" aria-hidden="true">A<i />M</span>
@@ -944,13 +1051,15 @@ export default function NewLanding() {
           </div>
           <div className="nl-flow-col nl-flow-out">
             <span className="nl-flow-label">Your guests</span>
-            {GUESTS.map((group, index) => <div className="nl-flow-node nl-flow-guest" key={group.name} style={{ top: `${(110 + index * 128) / 6}%` }}>
+            {GUESTS.map((group, index) => <div className="nl-flow-node nl-flow-guest" key={group.name}
+              style={{ '--top': `${(110 + index * 128) / 6}%` } as CSSProperties}>
               <span className="nl-avatars">{group.initials.map(letter => <i key={letter}>{letter}</i>)}</span>
               <div><b>{group.name}</b><small>{group.note}</small></div>
               <em>Sent</em>
             </div>)}
           </div>
         </div>
+        <MobileFlow />
       </section>
 
       <section className="nl-studio" id="how">
