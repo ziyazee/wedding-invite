@@ -49,6 +49,9 @@ function Logo() {
   </>
 }
 
+// Most popular carousel: five designs with an opening video; Mandap at Dusk always first
+const POPULAR_IDS = [4, 2, 1, 5, 7]
+
 const MAJESTIC_SITE = `${ART}majestic-site.jpg`
 const HERO_FILM = { video: '/templates/majestic/assets/hero-bg-l-slFnvE.mp4', poster: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg' }
 
@@ -267,6 +270,11 @@ function Showcase({ templates, onOpen }: { templates: InvitationTemplate[]; onOp
 
 const CATALOG_SHOTS = '/landing/new-landing/catalog/'
 
+// Designs whose sheet screenshot is replaced by a custom image (none need it now that real captures exist).
+const SHEET_ART: Record<number, { src: string; style?: CSSProperties }> = {
+  29: { src: '/templates/darwaza/mahal-bg.webp', style: { objectPosition: '50% 50%' } },
+}
+
 const fallBackTo = (src: string) => (event: SyntheticEvent<HTMLImageElement>) => {
   if (event.currentTarget.src.endsWith(src)) return
   event.currentTarget.src = src
@@ -285,6 +293,8 @@ function Collection({ templates, loading, error, onOpen }: {
   const shown = ordered.filter(template => (category === 'All' || template.category === category)
     && `${template.name} ${template.category}`.toLowerCase().includes(query.toLowerCase())
     && (sort !== 'favorites' || favorites.includes(template.id)))
+  const groups = [...new Set(shown.map(template => template.category || 'More designs'))]
+    .map(label => ({ label, items: shown.filter(template => (template.category || 'More designs') === label) }))
   const reset = () => { setCategory('All'); setQuery(''); setSort('featured') }
 
   return <section className="nl-catalog" id="collection" aria-labelledby="nl-catalog-title">
@@ -310,13 +320,18 @@ function Collection({ templates, loading, error, onOpen }: {
       <button type="button" onClick={() => { setQuery(''); setSearchOpen(false) }} aria-label="Close search"><Icon name="close" /></button>
     </label>}
     <div className="nl-catalog-grid">
-      {!loading && !error && shown.map(template => {
+      {!loading && !error && groups.map(group => <div className="nl-catalog-group" key={group.label}>
+        <h3 className="nl-catalog-group-title">{group.label}</h3>
+        <div className="nl-catalog-row">
+      {group.items.map(template => {
         const design = designs.find(item => item.id === template.id)
         const liked = favorites.includes(template.id)
         return <article className="nl-catalog-card" key={template.id} data-template={template.id}>
           <div className="nl-catalog-stage">
             <button type="button" className="nl-catalog-pair" aria-label={`Preview ${template.name}`} onClick={() => onOpen(template)}>
-              <span className="nl-catalog-sheet"><img src={`${CATALOG_SHOTS}${template.id}-sheet.jpg`} alt="" loading="lazy" decoding="async" onError={fallBackTo(template.thumbnail_url)} /></span>
+              <span className="nl-catalog-sheet">{SHEET_ART[template.id]
+                ? <img src={SHEET_ART[template.id].src} alt="" loading="lazy" decoding="async" style={SHEET_ART[template.id].style} />
+                : <img src={`${CATALOG_SHOTS}${template.id}-sheet.jpg`} alt="" loading="lazy" decoding="async" onError={fallBackTo(template.thumbnail_url)} />}</span>
               <span className="nl-catalog-handset"><img src={`${CATALOG_SHOTS}${template.id}-phone.jpg`} alt="" loading="lazy" decoding="async" onError={fallBackTo(template.thumbnail_url)} /></span>
             </button>
             {template.category && <span className="nl-catalog-label">{template.category}</span>}
@@ -329,6 +344,8 @@ function Collection({ templates, loading, error, onOpen }: {
           {design && <p className="nl-catalog-description">{design.description}</p>}
         </article>
       })}
+        </div>
+      </div>)}
     </div>
     {loading && <p className="nl-catalog-empty">Loading designs…</p>}
     {error && <p className="nl-catalog-empty">The designs could not load right now. Message us on WhatsApp and we will send you the full collection.</p>}
@@ -762,7 +779,7 @@ export default function NewLanding() {
         </div>
       </section>
 
-      <Showcase templates={templates} onOpen={openPreview} />
+      <Showcase templates={POPULAR_IDS.flatMap(id => templates.find(template => template.id === id) ?? [])} onOpen={openPreview} />
 
       <Collection templates={templates} loading={catalogLoading} error={catalogError} onOpen={openPreview} />
 

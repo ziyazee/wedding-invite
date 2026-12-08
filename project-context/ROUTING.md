@@ -13,6 +13,7 @@ Source: `src/App.tsx`
 | Route | Component | Auth | Purpose |
 |-------|-----------|------|---------|
 | `/` | `Landing` | Public | Template showcase landing page |
+| `/embed/templates` | `EmbedTemplates` | Public | Templates-only embeddable catalog (used by `public/embed.js`) |
 | `/privacy` | `Privacy` | Public | Privacy policy |
 | `/new-landing` | `NewLanding` | Public | Draft dark-rose landing redesign (floating phone hero, phone story scene); excluded from invitation viewport and proxy invite lookup |
 | `/login` | `Login` | Public | Email/password authentication |
