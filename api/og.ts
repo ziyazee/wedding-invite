@@ -588,7 +588,15 @@ export default async function og(request: IncomingMessage, response: ServerRespo
     return
   }
   const url = new URL(request.url || '/api/og', `https://${request.headers.host || 'www.shaadiinvites.in'}`)
-  const image = await renderPreview(new Request(url))
+  let image: Response
+  try {
+    image = await renderPreview(new Request(url))
+  } catch (error) {
+    // Never return an error to a link crawler: send the bundled artwork and log the cause.
+    console.error('og render failed', error)
+    const fallback = await readFile(join(process.cwd(), 'public/og-background-optimized.jpg'))
+    image = new Response(new Uint8Array(fallback), { status: 200, headers: { 'Cache-Control': 'public, max-age=300' } })
+  }
   const bytes = await sharp(Buffer.from(await image.arrayBuffer()))
     .jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' })
     .toBuffer()

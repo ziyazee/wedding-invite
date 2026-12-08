@@ -49,14 +49,15 @@ function Logo() {
   </>
 }
 
+const MAJESTIC_SITE = `${ART}majestic-site.jpg`
 const HERO_FILM = { video: '/templates/majestic/assets/hero-bg-l-slFnvE.mp4', poster: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg' }
 
 const RIBBON = ['Every function on one link', 'Opens on any phone', 'No app for guests', 'Your own song', 'Live countdown', 'Venue maps', 'RSVP in one tap', 'Edit after sending', 'Made by our team']
 
 const STORY = [
-  { title: 'It arrives on WhatsApp', text: 'One link reaches every family. No app to install, it opens on any phone.' },
-  { title: 'It opens like a film', text: 'Its own opening film plays with the song you chose.' },
-  { title: 'Everything is inside', text: 'A live countdown, every function with its venue and map, and RSVP in one tap.' },
+  { title: 'Choose the template', text: 'Browse the collection and pick the design you love.' },
+  { title: 'WhatsApp us the template and your details', text: 'Send the design name with your names, dates and venues.' },
+  { title: 'Get your personalized invitation ready', text: 'Same day delivery, ready to share with every family.' },
 ]
 
 const FUNCTIONS = [
@@ -338,14 +339,34 @@ function Collection({ templates, loading, error, onOpen }: {
   </section>
 }
 
-function StoryFilm({ active }: { active: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null)
-  useEffect(() => {
-    const video = ref.current
-    if (!video) return
-    if (active) { video.currentTime = 0; video.play().catch(() => undefined) } else video.pause()
-  }, [active])
-  return <video ref={ref} src="/templates/royal-grace/opening-mobile.mp4" poster="/templates/royal-grace/opening-poster.webp" muted playsInline loop preload="metadata" />
+const RANGE_IDS = [1, 2, 28, 29, 3, 5, 4, 6, 7, 13, 14, 15, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+const RANGE = RANGE_IDS.map(id => ({ id, name: designs.find(design => design.id === id)?.name ?? '' }))
+
+function TabletScreen() {
+  const tile = (pick: typeof RANGE[number], copy: number) => <figure key={`${copy}-${pick.id}`} data-picked={pick.id === 1}>
+    <img src={`${CATALOG_SHOTS}${pick.id}-phone.jpg`} alt="" loading="lazy" decoding="async" />
+    <figcaption>{pick.name}</figcaption>
+  </figure>
+  return <div className="nl-range">
+    <header className="nl-range-head">
+      <span>Choose your design</span>
+      <div className="nl-range-chips"><b>All</b><i>Floral</i><i>Royal</i><i>Destination</i><i>Islamic</i></div>
+    </header>
+    <div className="nl-range-window">
+      <div className="nl-range-track">{RANGE.map(pick => tile(pick, 0))}{RANGE.map(pick => tile(pick, 1))}</div>
+    </div>
+  </div>
+}
+
+function ChatScreen() {
+  return <div className="nl-chat">
+    <header className="nl-chat-bar"><span className="nl-chat-avatar"><LogoMark /></span><div><b>Shaadi Invites</b><small>online</small></div></header>
+    <div className="nl-chat-thread">
+      <p className="nl-chat-out nl-chat-template"><img src={`${CATALOG_SHOTS}1-phone.jpg`} alt="" loading="lazy" decoding="async" /><span>Royal Grace, please</span></p>
+      <p className="nl-chat-out">Aarav &amp; Meera<br />14 February 2027<br />Jagmandir, Udaipur</p>
+      <p className="nl-chat-in">Lovely choice! Your invitation will be ready today.</p>
+    </div>
+  </div>
 }
 
 function useCountdown(target: number) {
@@ -361,6 +382,77 @@ function useCountdown(target: number) {
     [Math.floor(left / 6e4) % 60, 'mins'],
     [Math.floor(left / 1e3) % 60, 'secs'],
   ] as const
+}
+
+function StatusBar({ light = false }: { light?: boolean }) {
+  return <div className={`nl-sb${light ? ' is-light' : ''}`}><b>9:41</b><span><i /><i /><i /><em /></span></div>
+}
+
+const FOLD_EDGE = [-7, -5, -3, -1, 1, 3, 5, 7].map(step => step / 16)
+
+function FoldEdge() {
+  return <>{FOLD_EDGE.map(z => <i key={z} className="nl-fold-edge" style={{ '--z': z } as CSSProperties} />)}</>
+}
+
+function HeroFold() {
+  const device = useRef<HTMLDivElement>(null)
+
+  // Screens are laid out at a fixed 300px width and scaled to the panel, so the text keeps its proportions.
+  useEffect(() => {
+    const element = device.current
+    if (!element) return
+    const fit = () => element.style.setProperty('--k', String(element.offsetWidth / 2 * 0.93 / 300))
+    fit()
+    const size = new ResizeObserver(fit)
+    size.observe(element)
+    return () => size.disconnect()
+  }, [])
+
+  return <div className="nl-fold" ref={device}>
+    <div className="nl-fold-r">
+      <FoldEdge />
+      <div className="nl-fold-face nl-fold-front">
+        <div className="nl-fold-ui nl-fold-site">
+          <div className="nl-fold-track">
+            {[0, 1].map(copy => <div className="nl-fold-page" key={copy}><img src={MAJESTIC_SITE} alt="" /></div>)}
+          </div>
+          <StatusBar />
+        </div>
+      </div>
+      <div className="nl-fold-face nl-fold-back nl-fold-cam">
+        <span className="nl-fold-bump"><i /><i /><b /></span>
+        <LogoMark />
+      </div>
+    </div>
+    <div className="nl-fold-l">
+      <FoldEdge />
+      <div className="nl-fold-face nl-fold-front">
+        <div className="nl-fold-ui">
+          <video src={HERO_FILM.video} poster={HERO_FILM.poster} muted loop playsInline autoPlay preload="metadata" />
+          <StatusBar />
+          <div className="nl-fold-title">
+            <small>We are getting married</small>
+            <b>Adil</b>
+            <i>&amp;</i>
+            <b>Sana</b>
+            <span>10 April 2027</span>
+          </div>
+        </div>
+      </div>
+      <div className="nl-fold-face nl-fold-back">
+        <div className="nl-fold-ui nl-fold-cover">
+          <img src={HERO_FILM.poster} alt="" />
+          <StatusBar />
+          <div className="nl-fold-cv">
+            <small>The wedding of</small>
+            <b>Adil <i>&amp;</i> Sana</b>
+            <span>10 · 04 · 2027</span>
+            <em>Tap to open</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 }
 
 function InviteInterior({ countdown }: { countdown: ReturnType<typeof useCountdown> }) {
@@ -449,18 +541,18 @@ export default function NewLanding() {
       return
     }
 
-    // Hero entrance, staged like lights coming up on a set: room, spotlight, stand, the phone descends,
-    // its screen opens, a glint crosses it, then headline, copy, actions and nav.
+    // Hero entrance, staged like lights coming up on a set: room, spotlight, stand, the folded phone descends
+    // and opens like a book, then headline, copy, actions and nav.
     const hero = gsap.timeline({ defaults: { ease: 'power4.out' } })
     hero
       .from('.nl-set', { autoAlpha: 0, duration: 1.6, ease: 'power2.out' })
       .from('.nl-stand', { y: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.06 }, 0.45)
       .from('.nl-scene-light', { autoAlpha: 0, scaleY: 0.4, transformOrigin: '50% 0%', duration: 1.8, ease: 'expo.out' }, 0.75)
       .from('.nl-hero-rest', { y: -140, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)
-      .from('.nl-hero-cast', { scaleX: 0.2, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)      .fromTo('.nl-hero-rest .nl-phone-screen > video',
-        { clipPath: 'inset(50% 0% 50% 0% round 28px)' },
-        { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.3, ease: 'power3.inOut', clearProps: 'clipPath' }, 1.35)
-      .fromTo('.nl-hero-glint i', { xPercent: -130 }, { xPercent: 130, duration: 1.4, ease: 'power2.inOut' }, 2.2)
+      .from('.nl-hero-cast', { scaleX: 0.2, autoAlpha: 0, duration: 1.8, ease: 'expo.out' }, 0.75)
+      .fromTo('.nl-fold',
+        { xPercent: -25, rotationX: 8, rotationY: -26, '--fold': '180deg', '--gl': '15%' },
+        { xPercent: 0, rotationX: 3, rotationY: -7, '--fold': '0deg', '--gl': '85%', duration: 2, ease: 'power3.inOut' }, 2)
       .from('.nl-hero .nl-line-inner', { yPercent: 150, filter: 'blur(8px)', duration: 1.2, stagger: 0.12, clearProps: 'filter' }, 1)
       .from('.nl-nav', { yPercent: -100, autoAlpha: 0, duration: 1, ease: 'power3.out' }, 1.4)
       .from('.nl-hero-lede', { y: 22, autoAlpha: 0, filter: 'blur(6px)', duration: 1, clearProps: 'filter' }, 1.5)
@@ -494,14 +586,17 @@ export default function NewLanding() {
       gsap.to(layer, { yPercent: speed * -100, ease: 'none', scrollTrigger: { trigger: layer.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1.2 } })
     })
 
-    // The invitation opens on one phone as the section scrolls past; it is never pinned.
+    // The section holds while the three steps play, then releases.
     const turn = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: '.nl-story',
-        start: 'top 65%',
-        end: 'bottom 35%',
+        start: 'top top',
+        end: () => `+=${window.innerHeight * 2}`,
+        pin: '.nl-story-stage',
         scrub: 1,
+        anticipatePin: 1,
+        refreshPriority: 2,
         onUpdate: self => {
           const next = self.progress < 0.3 ? 0 : self.progress < 0.7 ? 1 : 2
           gsap.set('.nl-story-progress i', { scaleY: self.progress })
@@ -641,8 +736,7 @@ export default function NewLanding() {
             <span className="nl-hero-cast" />
             <span className="nl-stand nl-stand-top" />
             <div className="nl-hero-rest">
-              <Phone video={HERO_FILM.video} poster={HERO_FILM.poster} />
-              <span className="nl-hero-glint"><i /></span>
+              <HeroFold />
             </div>
             <span className="nl-stand nl-stand-front" />
             <div className="nl-hero-tag">
@@ -683,7 +777,7 @@ export default function NewLanding() {
       <section className="nl-story" id="story">
         <div className="nl-story-stage">
           <div className="nl-story-copy">
-            <p className="nl-kicker">How your invitation opens</p>
+            <p className="nl-kicker">How it works</p>
             <Lines>{['One tap on WhatsApp.', 'A celebration opens.']}</Lines>
             <div className="nl-story-track">
               <ol className="nl-story-steps">
@@ -699,16 +793,17 @@ export default function NewLanding() {
           <div className="nl-turn" data-step={step} aria-hidden="true">
             <span className="nl-turn-plinth" />
             <span className="nl-turn-shadow" />
+            <div className="nl-tablet"><div className="nl-tablet-screen"><TabletScreen /></div></div>
             <div className="nl-turn-card">
               <Phone className="nl-turn-phone">
-                <div className="nl-screen" data-show={step < 2}><StoryFilm active={step === 1} /></div>
+                <div className="nl-screen nl-screen-chat" data-show={step <= 1}><ChatScreen /></div>
                 <div className="nl-screen nl-screen-inside" data-show={step === 2}><InviteInterior countdown={countdown} /></div>
               </Phone>
             </div>
-            <div className="nl-float nl-float-link"><span className="nl-float-dot" /><div><small>New message</small><b>Aarav &amp; Meera’s wedding</b></div></div>
-            <div className="nl-float nl-float-song"><i className="nl-eq"><b /><b /><b /><b /></i><div><small>Now playing</small><b>Your song</b></div></div>
-            <div className="nl-float nl-float-rsvp"><b>142</b><small>guests attending</small></div>
-            <div className="nl-float nl-float-map"><span className="nl-pin" /><div><small>Wedding venue</small><b>Open in Maps</b></div></div>
+            <div className="nl-float nl-float-pick"><img src={`${CATALOG_SHOTS}1-phone.jpg`} alt="" /><div><small>Selected design</small><b>Royal Grace</b></div></div>
+            <div className="nl-float nl-float-sent"><span className="nl-float-dot" /><div><small>WhatsApp</small><b>Template and details sent</b></div></div>
+            <div className="nl-float nl-float-ready"><span className="nl-float-tick" /><div><small>Same day delivery</small><b>Your invitation is ready</b></div></div>
+            <div className="nl-float nl-float-names"><div><small>Personalised for</small><b>Aarav &amp; Meera</b></div></div>
           </div>
         </div>
       </section>

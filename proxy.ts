@@ -79,7 +79,7 @@ type PreviewCard = {
 }
 
 type StoreLanding = { company?: { company_name?: string; tagline?: string | null } }
-const CUSTOM_STORE_CARDS = new Set(['citymart'])
+const CUSTOM_STORE_CARDS = new Set(['citymart', 'izzhaar'])
 
 /** `{slug}.shaadiinvites.in/` is a company landing or a published invitation; `www` is the main site. */
 function storeSlug(requestUrl: URL): string | null {

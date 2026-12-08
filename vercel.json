@@ -58,6 +58,21 @@
       "destination": "/citymart-preview.html"
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "izzhaar.shaadiinvites.in"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|Facebot|facebot).*"
+        }
+      ],
+      "destination": "/izzhaar-preview.html"
+    },
+    {
       "source": "/arjunbhavana",
       "destination": "/arjunbhavana.html"
     },
