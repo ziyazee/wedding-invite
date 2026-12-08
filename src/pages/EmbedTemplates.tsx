@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import InvitationPreviewFrame from '../invitations/InvitationPreviewFrame'
 import { invitationExample } from '../invitations/templateData'
 import { designs } from '../invitations/model'
 import CatalogScreen from '../invitations/CatalogScreen'
@@ -61,6 +62,8 @@ export default function EmbedTemplates() {
   const [sort, setSort] = useState('featured')
   const [favorites, setFavorites] = useState<(number | string)[]>([])
   const [sectionSeed] = useState(() => Math.floor(Math.random() * 2 ** 32))
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+  const [previewLoaded, setPreviewLoaded] = useState(false)
 
   const switchingCategory = visibleCategory !== category
 
@@ -153,13 +156,31 @@ export default function EmbedTemplates() {
   )
   const visibleIds = new Set(filtered.map(template => template.id))
   const orderedTemplates = sort === 'name' ? [...templates].sort((a, b) => a.name.localeCompare(b.name)) : templates
+  const activeTemplate = selectedId !== null ? templates.find(t => t.id === selectedId) ?? null : null
+  const previewData = activeTemplate ? invitationExample(activeTemplate.id) : undefined
+  const previewPath = previewData ? '/client/live-preview' : activeTemplate?.preview_url ?? '/client/live-preview'
+
+  useLayoutEffect(() => {
+    if (!previewData) return
+    try {
+      sessionStorage.setItem('shaadi-client-live-preview', JSON.stringify(previewData))
+    } catch {
+      /* Preview can still open with template defaults. */
+    }
+  }, [previewData])
+
+  useEffect(() => {
+    if (selectedId === null) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedId(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [selectedId])
 
   function openTemplate(template: InvitationTemplate) {
-    const design = designs.find(item => item.id === template.id)
-    const targetUrl = design?.route || template.preview_url
-    if (!targetUrl) return
-    const absoluteUrl = new URL(targetUrl, window.location.origin).toString()
-    window.open(absoluteUrl, '_blank', 'noopener,noreferrer')
+    setPreviewLoaded(false)
+    setSelectedId(template.id)
   }
 
   return (
@@ -302,6 +323,56 @@ export default function EmbedTemplates() {
           </div>
         </section>
       </main>
+      {activeTemplate && (
+        <div
+          className="embed-preview-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeTemplate.name} mobile preview`}
+          onClick={() => setSelectedId(null)}
+        >
+          <div className="embed-preview-shell" onClick={event => event.stopPropagation()}>
+            <div className="embed-preview-bar">
+              <span className="embed-preview-name">{activeTemplate.name}</span>
+              <button
+                type="button"
+                className="embed-preview-close"
+                aria-label="Close preview"
+                onClick={() => setSelectedId(null)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="phone-stage">
+              <div className="iphone-frame">
+                <div className="iphone-screen">
+                  {!previewLoaded && (
+                    <img
+                      className="phone-placeholder"
+                      style={{ zIndex: 2, pointerEvents: 'none' }}
+                      src={activeTemplate.thumbnail_url}
+                      alt="Loading invitation preview"
+                    />
+                  )}
+                  <InvitationPreviewFrame
+                    templateId={activeTemplate.id}
+                    key={activeTemplate.id}
+                    src={previewPath}
+                    title={`${activeTemplate.name}: interactive wedding invitation`}
+                    allow="autoplay; fullscreen"
+                    style={{ opacity: previewLoaded ? 1 : 0 }}
+                    onLoad={() => setPreviewLoaded(true)}
+                    allowFullScreen
+                  />
+                  <div className="dynamic-island" aria-hidden="true">
+                    <span />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
