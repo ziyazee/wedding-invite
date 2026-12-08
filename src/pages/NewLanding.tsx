@@ -19,6 +19,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const ART = '/landing/new-landing/'
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
 const WHATSAPP_NUMBER = '917975948093'
+const OFFER = { was: '3,999', now: '699', off: 82 }
 const whatsapp = (message = 'Hi! I would like a wedding invitation.') => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
 function LogoMark() {
@@ -40,6 +41,38 @@ function LogoMark() {
     <path d="M32 47.5C23.6 42.2 21.2 37.3 23.6 33.4c2.2-3.5 6.4-3.4 8.4-.3 2-3.1 6.2-3.2 8.4.3 2.4 3.9 0 8.8-8.4 14.1Z" fill="url(#nl-logo-seal)" stroke="#ffe3ea" strokeWidth="1.1" strokeLinejoin="round" />
     <path d="M26.6 35.2c.6-1.4 2-2 3.2-1.6" fill="none" stroke="#fff3f6" strokeWidth="1.2" strokeLinecap="round" opacity=".85" />
   </svg>
+}
+
+function Offer() {
+  return <a className="nl-promo" href={whatsapp(`Hi! I would like a wedding invitation at the launch offer of ₹${OFFER.now}.`)} target="_blank" rel="noreferrer">
+    <span className="nl-promo-frame" />
+    <span className="nl-promo-body">
+      <span className="nl-promo-head"><span className="nl-offer-tag">Launch offer</span><span className="nl-promo-limited">Limited period</span></span>
+      <span className="nl-promo-amount"><s>₹{OFFER.was}</s><b>₹{OFFER.now}</b></span>
+      <span className="nl-promo-note">Complete website invitation · same day delivery</span>
+    </span>
+    <span className="nl-promo-stamp">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="nl-promo-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fff3c4" /><stop offset=".28" stopColor="#e6bd64" /><stop offset=".52" stopColor="#a8761f" />
+            <stop offset=".76" stopColor="#f7dd90" /><stop offset="1" stopColor="#b5832c" />
+          </linearGradient>
+          <path id="nl-promo-ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
+        </defs>
+        <circle cx="60" cy="60" r="59" fill="url(#nl-promo-gold)" />
+        <circle cx="60" cy="60" r="55.5" fill="#3b0c22" />
+        <circle cx="60" cy="60" r="53.5" fill="none" stroke="url(#nl-promo-gold)" strokeWidth=".6" />
+        <circle cx="60" cy="60" r="36.5" fill="none" stroke="url(#nl-promo-gold)" strokeWidth="1" />
+        <g className="nl-promo-orbit">
+          <text fill="url(#nl-promo-gold)" fontSize="8" fontWeight="600" dominantBaseline="central">
+            <textPath href="#nl-promo-ring" textLength="280" lengthAdjust="spacing">LAUNCH OFFER ✦ LIMITED PERIOD ✦ </textPath>
+          </text>
+        </g>
+      </svg>
+      <span><b>{OFFER.off}%</b>off</span>
+    </span>
+  </a>
 }
 
 function Logo() {
@@ -79,25 +112,25 @@ const GUESTS = [
 ]
 
 
-// Mobile flow map, in a 400 × 500 space: four function tags arch into the invitation card (y 180–320),
-// which fans out to three guest groups.
+// Mobile flow map, in a 400 × 690 space that fills most of a phone screen: four function tags scattered
+// above the invitation card (y 210–405), three guest cards scattered below, joined by curved lines.
 const FLOW_M_FNS = [
-  { ...FUNCTIONS[1], at: [140, 38], into: 168 },
-  { ...FUNCTIONS[2], at: [260, 38], into: 232 },
-  { ...FUNCTIONS[3], at: [62, 110], into: 104 },
-  { ...FUNCTIONS[4], at: [338, 110], into: 296 },
+  { ...FUNCTIONS[1], at: [128, 40], into: 168 },
+  { ...FUNCTIONS[2], at: [288, 64], into: 232 },
+  { ...FUNCTIONS[3], at: [62, 132], into: 104 },
+  { ...FUNCTIONS[4], at: [338, 150], into: 296 },
 ]
 const FLOW_M_GUESTS = [
-  { name: 'Family', note: 'All functions', initials: ['R', 'S', 'K'], at: [68, 430], from: 140 },
-  { name: 'Friends', note: 'Sangeet and wedding', initials: ['T', 'N', 'V'], at: [200, 430], from: 200 },
-  { name: 'Office', note: 'Reception only', initials: ['D', 'J', 'L'], at: [332, 430], from: 260 },
+  { name: 'Family', note: 'All functions', initials: ['R', 'S', 'K'], at: [82, 490], from: 130 },
+  { name: 'Friends', note: 'Sangeet and wedding', initials: ['T', 'N', 'V'], at: [200, 628], from: 200 },
+  { name: 'Office', note: 'Reception only', initials: ['D', 'J', 'L'], at: [318, 520], from: 270 },
 ]
-const FLOW_M_HUB = { top: 180, bottom: 320 }
-const flowAt = ([x, y]: number[]) => ({ left: `${x / 4}%`, top: `${y / 5}%` })
+const FLOW_M_HUB = { top: 210, bottom: 405 }
+const flowAt = ([x, y]: number[]) => ({ left: `${x / 4}%`, top: `${y / 6.9}%` })
 
 function MobileFlow() {
   return <div className="nl-flow-m" data-inview>
-    <svg className="nl-flow-m-lines" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+    <svg className="nl-flow-m-lines" viewBox="0 0 400 690" preserveAspectRatio="none" aria-hidden="true">
       {FLOW_M_FNS.map((item, index) => {
         const [x, y] = item.at
         const from = y + 22, to = FLOW_M_HUB.top, mid = (from + to) / 2
@@ -109,7 +142,7 @@ function MobileFlow() {
       })}
       {FLOW_M_GUESTS.map((group, index) => {
         const [x, y] = group.at
-        const from = FLOW_M_HUB.bottom, to = y - 46, mid = (from + to) / 2
+        const from = FLOW_M_HUB.bottom, to = y - 50, mid = (from + to) / 2
         const d = `M${group.from} ${from} C ${group.from} ${mid + 14}, ${x} ${mid - 14}, ${x} ${to}`
         return <g key={group.name}>
           <path d={d} pathLength={1} style={{ '--d': `${0.9 + index * 0.15}s` } as CSSProperties} />
@@ -125,12 +158,12 @@ function MobileFlow() {
       <span>Your invitation</span>
       <strong>Aarav &amp; Meera</strong>
       <code>shaadiinvites.in/aarav-weds-meera</code>
+      <ul><li>4 functions</li><li>Film and song</li><li>Venue maps</li><li>RSVP</li></ul>
     </div>
     {FLOW_M_GUESTS.map((group, index) => <div className="nl-flow-m-guest" key={group.name} style={{ ...flowAt(group.at), '--i': index } as CSSProperties}>
       <span className="nl-avatars">{group.initials.map(letter => <i key={letter}>{letter}</i>)}</span>
       <b>{group.name}</b>
       <small>{group.note}</small>
-      <em><Icon name="check" />Sent</em>
     </div>)}
   </div>
 }
@@ -652,6 +685,7 @@ export default function NewLanding() {
       .from('.nl-hero .nl-line-inner', { yPercent: 150, filter: 'blur(8px)', duration: 1.2, stagger: 0.12, clearProps: 'filter' }, 1)
       .from('.nl-nav', { yPercent: -100, autoAlpha: 0, duration: 1, ease: 'power3.out' }, 1.4)
       .from('.nl-hero-lede', { y: 22, autoAlpha: 0, filter: 'blur(6px)', duration: 1, clearProps: 'filter' }, 1.5)
+      .from('.nl-promo', { y: 24, scale: 0.9, autoAlpha: 0, duration: 1, ease: 'back.out(1.8)' }, 1.6)
       .from('.nl-hero-actions > *', { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 1.75)
       .from('.nl-hero-trust li', { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.07 }, 1.95)
       .from('.nl-hero-tag', { x: -18, autoAlpha: 0, duration: 1 }, 2.3)
@@ -874,6 +908,7 @@ export default function NewLanding() {
         <div className="nl-hero-copy">
           <Lines as="h1">{['Wedding invitations', 'that feel like', 'falling in love.']}</Lines>
           <p className="nl-hero-lede">An opening film, your song and every function, on one link your whole family opens on WhatsApp.</p>
+          <Offer />
           <div className="nl-hero-actions">
             <button type="button" className="nl-btn" data-magnetic onClick={() => go('collection')}>Choose your design</button>
             <button type="button" className="nl-text-link" onClick={() => go('story')}><span className="nl-play"><Icon name="play" /></span>Watch one open</button>
@@ -1108,6 +1143,11 @@ export default function NewLanding() {
           <p className="nl-kicker">With love, from our studio</p>
           <Lines>{['Your love story deserves', 'a beautiful beginning.']}</Lines>
           <p>Tell us your date and the design you love. We reply on WhatsApp with everything you need to begin.</p>
+          <div className="nl-offer-price">
+            <span className="nl-offer-tag">Launch offer</span>
+            <p><s>₹{OFFER.was}</s><b>₹{OFFER.now}</b></p>
+            <small>Your complete website invitation, delivered the same day</small>
+          </div>
           <div className="nl-hero-actions">
             <a className="nl-btn" data-magnetic href={whatsapp()} target="_blank" rel="noreferrer"><Icon name="whatsapp" />Chat on WhatsApp</a>
             <button type="button" className="nl-btn nl-btn-ghost" onClick={() => go('collection')}>See the designs</button>
@@ -1132,7 +1172,6 @@ export default function NewLanding() {
         <nav aria-label="Your order">
           <h4>Your order</h4>
           <a href={whatsapp()} target="_blank" rel="noreferrer">Start your card</a>
-          <a href="/login">Log in</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <div>
