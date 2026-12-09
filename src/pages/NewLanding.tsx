@@ -210,7 +210,7 @@ const FAQS = [
   { q: 'Can we see a design before choosing?', a: 'Every design in the collection opens as a live invitation on a phone, so you can tap through it before you decide.' },
 ]
 
-function Icon({ name }: { name: 'arrow' | 'play' | 'check' | 'dash' | 'close' | 'whatsapp' | 'up' | 'turn' | 'search' | 'heart' }) {
+function Icon({ name }: { name: 'arrow' | 'play' | 'check' | 'dash' | 'close' | 'whatsapp' | 'up' | 'turn' | 'search' | 'heart' | 'eye' }) {
   if (name === 'whatsapp') return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" /></svg>
   const paths = {
     arrow: 'M5 12h14M13 6l6 6-6 6',
@@ -222,6 +222,7 @@ function Icon({ name }: { name: 'arrow' | 'play' | 'check' | 'dash' | 'close' | 
     turn: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
     search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20',
     heart: 'M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20Z',
+    eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
   }
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
 }
@@ -457,6 +458,10 @@ function Collection({ templates, loading, error, onOpen }: {
           <button type="button" className="nl-catalog-name" onClick={() => onOpen(template)}>{template.name}</button>
           {design && <p className="nl-catalog-description">{design.description}</p>}
           {SHOW_PRICING && <p className="nl-catalog-price"><s>₹{listPrice(template.id)}</s><b>₹{OFFER.now}</b><span>Launch offer</span></p>}
+          <div className="nl-catalog-actions">
+            <button type="button" onClick={() => onOpen(template)}><Icon name="eye" />Live preview</button>
+            <a href={whatsapp(`Hi! I would like the ${template.name} design for our wedding invitation.`)} target="_blank" rel="noreferrer"><Icon name="whatsapp" />Get this design</a>
+          </div>
         </article>
       })}
         </div>
@@ -641,6 +646,7 @@ export default function NewLanding() {
   const [catalogError, setCatalogError] = useState('')
   const [preview, setPreview] = useState<InvitationTemplate | null>(null)
   const [previewLoaded, setPreviewLoaded] = useState(false)
+  const [fullPreview, setFullPreview] = useState(false)
   const [step, setStep] = useState(0)
   const stepRef = useRef(0)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -887,6 +893,7 @@ export default function NewLanding() {
 
   function openPreview(template: InvitationTemplate) {
     setPreviewLoaded(false)
+    setFullPreview(window.matchMedia('(max-width: 760px)').matches)
     setPreview(template)
   }
 
@@ -1210,7 +1217,16 @@ export default function NewLanding() {
 
     <a className="nl-wa-float" href={whatsapp()} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"><Icon name="whatsapp" /><span>Ask us</span></a>
 
-    {preview && <div className="nl-modal" role="dialog" aria-modal="true" aria-label={`${preview.name} live preview`} data-lenis-prevent onClick={event => { if (event.target === event.currentTarget) setPreview(null) }}>
+    {preview && fullPreview && <div className="nl-modal nl-modal-full" role="dialog" aria-modal="true" aria-label={`${preview.name} live preview`} data-lenis-prevent>
+      {!previewLoaded && <img className="nl-modal-poster" src={preview.thumbnail_url} alt="" />}
+      <iframe key={preview.id} src={previewSrc} title={`${preview.name}: interactive wedding invitation`} allow="autoplay; fullscreen" allowFullScreen
+        style={{ opacity: previewLoaded ? 1 : 0 }} onLoad={() => setPreviewLoaded(true)} />
+      <button type="button" className="nl-modal-close" aria-label="Close preview" onClick={() => setPreview(null)}><Icon name="close" /></button>
+      <div className="nl-modal-full-bar">
+        <a className="nl-btn" href={whatsapp(`Hi! I would like the ${preview.name} design for our wedding invitation.`)} target="_blank" rel="noreferrer"><Icon name="whatsapp" />Get this design</a>
+      </div>
+    </div>}
+    {preview && !fullPreview && <div className="nl-modal" role="dialog" aria-modal="true" aria-label={`${preview.name} live preview`} data-lenis-prevent onClick={event => { if (event.target === event.currentTarget) setPreview(null) }}>
       <button type="button" className="nl-modal-close" aria-label="Close preview" onClick={() => setPreview(null)}><Icon name="close" /></button>
       <div className="nl-modal-phone">
         <div className="nl-modal-screen">
