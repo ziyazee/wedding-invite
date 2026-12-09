@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode, SyntheticEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -15,11 +15,15 @@ import { HeartField } from './NewLandingHearts'
 import './NewLanding.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 const ART = '/landing/new-landing/'
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
 const WHATSAPP_NUMBER = '917975948093'
 const OFFER = { was: '3,999', now: '699', off: 82 }
+// Placeholder list prices until real per-design pricing is set.
+const LIST_PRICES = ['1,999', '2,499', '2,999', '3,499', '3,999']
+const listPrice = (id: number) => LIST_PRICES[id % LIST_PRICES.length]
 const whatsapp = (message = 'Hi! I would like a wedding invitation.') => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
 function LogoMark() {
@@ -50,36 +54,40 @@ function Offer() {
       <span className="nl-promo-head"><span className="nl-offer-tag">Launch offer</span><span className="nl-promo-limited">Limited period</span></span>
       <span className="nl-promo-amount"><s>₹{OFFER.was}</s><b>₹{OFFER.now}</b></span>
       <span className="nl-promo-note">Complete website invitation · same day delivery</span>
+      <span className="nl-promo-free"><Icon name="check" />Free preview before you pay</span>
     </span>
-    <span className="nl-promo-stamp">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <defs>
-          <linearGradient id="nl-promo-gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#fff3c4" /><stop offset=".28" stopColor="#e6bd64" /><stop offset=".52" stopColor="#a8761f" />
-            <stop offset=".76" stopColor="#f7dd90" /><stop offset="1" stopColor="#b5832c" />
-          </linearGradient>
-          <path id="nl-promo-ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
-        </defs>
-        <circle cx="60" cy="60" r="59" fill="url(#nl-promo-gold)" />
-        <circle cx="60" cy="60" r="55.5" fill="#3b0c22" />
-        <circle cx="60" cy="60" r="53.5" fill="none" stroke="url(#nl-promo-gold)" strokeWidth=".6" />
-        <circle cx="60" cy="60" r="36.5" fill="none" stroke="url(#nl-promo-gold)" strokeWidth="1" />
-        <g className="nl-promo-orbit">
-          <text fill="url(#nl-promo-gold)" fontSize="8" fontWeight="600" dominantBaseline="central">
-            <textPath href="#nl-promo-ring" textLength="280" lengthAdjust="spacing">LAUNCH OFFER ✦ LIMITED PERIOD ✦ </textPath>
-          </text>
-        </g>
-      </svg>
-      <span><b>{OFFER.off}%</b>off</span>
-    </span>
+    <OfferSeal />
   </a>
 }
 
+function OfferSeal({ className = '' }: { className?: string }) {
+  const id = useId().replace(/:/g, '')
+  const gold = `url(#${id}-gold)`
+  return <span className={`nl-promo-stamp ${className}`}>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff3c4" /><stop offset=".28" stopColor="#e6bd64" /><stop offset=".52" stopColor="#a8761f" />
+          <stop offset=".76" stopColor="#f7dd90" /><stop offset="1" stopColor="#b5832c" />
+        </linearGradient>
+        <path id={`${id}-ring`} d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
+      </defs>
+      <circle cx="60" cy="60" r="59" fill={gold} />
+      <circle cx="60" cy="60" r="55.5" fill="#3b0c22" />
+      <circle cx="60" cy="60" r="53.5" fill="none" stroke={gold} strokeWidth=".6" />
+      <circle cx="60" cy="60" r="36.5" fill="none" stroke={gold} strokeWidth="1" />
+      <g className="nl-promo-orbit">
+        <text fill={gold} fontSize="8" fontWeight="600" dominantBaseline="central">
+          <textPath href={`#${id}-ring`} textLength="280" lengthAdjust="spacing">LAUNCH OFFER ✦ LIMITED PERIOD ✦ </textPath>
+        </text>
+      </g>
+    </svg>
+    <span><b>{OFFER.off}%</b>off</span>
+  </span>
+}
+
 function Logo() {
-  return <>
-    <LogoMark />
-    <span className="nl-logo-word"><b>Shaadi</b><small>Invites</small></span>
-  </>
+  return <img className="nl-logo-img" src="/landing/new-landing/logo-wordmark.png" alt="" width="670" height="90" />
 }
 
 // Most popular carousel: five designs with an opening video; Mandap at Dusk always first
@@ -389,6 +397,15 @@ function Collection({ templates, loading, error, onOpen }: {
 
   return <section className="nl-catalog" id="collection" aria-labelledby="nl-catalog-title">
     <div className="nl-catalog-head"><Lines>{['The invitation collection']}</Lines></div>
+    <a className="nl-promo nl-catalog-offer" href={whatsapp(`Hi! I would like a wedding invitation at the launch offer of ₹${OFFER.now}.`)} target="_blank" rel="noreferrer">
+      <span className="nl-promo-frame" />
+      <span className="nl-promo-body">
+        <span className="nl-promo-head"><span className="nl-offer-tag">Launch offer</span><span className="nl-promo-limited">Limited period</span></span>
+        <span className="nl-catalog-offer-line">Everything at <b>₹{OFFER.now}</b></span>
+        <span className="nl-promo-note">Every design in the collection, delivered the same day</span>
+        <span className="nl-promo-free"><Icon name="check" />Free preview before you pay</span>
+      </span>
+    </a>
     <div className="nl-catalog-tools">
       <div className="nl-chips" role="group" aria-label="Design categories">
         {categories.map(label => <button type="button" key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{label === 'All' ? 'All designs' : label}</button>)}
@@ -432,6 +449,7 @@ function Collection({ templates, loading, error, onOpen }: {
           </div>
           <button type="button" className="nl-catalog-name" onClick={() => onOpen(template)}>{template.name}</button>
           {design && <p className="nl-catalog-description">{design.description}</p>}
+          <p className="nl-catalog-price"><s>₹{listPrice(template.id)}</s><b>₹{OFFER.now}</b><span>Launch offer</span></p>
         </article>
       })}
         </div>
@@ -685,8 +703,7 @@ export default function NewLanding() {
       .from('.nl-hero .nl-line-inner', { yPercent: 150, filter: 'blur(8px)', duration: 1.2, stagger: 0.12, clearProps: 'filter' }, 1)
       .from('.nl-nav', { yPercent: -100, autoAlpha: 0, duration: 1, ease: 'power3.out' }, 1.4)
       .from('.nl-hero-lede', { y: 22, autoAlpha: 0, filter: 'blur(6px)', duration: 1, clearProps: 'filter' }, 1.5)
-      .from('.nl-promo', { y: 24, scale: 0.9, autoAlpha: 0, duration: 1, ease: 'back.out(1.8)' }, 1.6)
-      .from('.nl-hero-actions > *', { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 1.75)
+      .from('.nl-hero .nl-promo', { y: 24, scale: 0.9, autoAlpha: 0, duration: 1, ease: 'back.out(1.8)' }, 1.6)      .from('.nl-hero-actions > *', { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 1.75)
       .from('.nl-hero-trust li', { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.07 }, 1.95)
       .from('.nl-hero-tag', { x: -18, autoAlpha: 0, duration: 1 }, 2.3)
 
@@ -894,8 +911,7 @@ export default function NewLanding() {
             <span className="nl-hero-cast" />
             <span className="nl-stand nl-stand-top" />
             <div className="nl-hero-rest">
-              <HeroFold />
-            </div>
+              <HeroFold />            </div>
             <span className="nl-stand nl-stand-front" />
             <div className="nl-hero-tag">
               <span className="nl-eq"><b /><b /><b /><b /></span>
