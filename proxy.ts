@@ -42,7 +42,7 @@ function invitationPath(requestUrl: URL): string | null {
   // Ignore asset and app routes before treating a root segment as an invite.
   const path = requestUrl.pathname.replace(/^\/+|\/+$/g, '')
   if (!path || /\.(?:html?|js|css|json|xml|txt|png|jpe?g|webp|avif|svg|gif|mp4|mov|webm|mp3|woff2?|ttf|otf)$/i.test(path)) return null
-  if (/^(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy|new-landing|api|assets|templates|images)(?:\/|$)/i.test(path)) return null
+  if (/^(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy|new-landing|tmp-landing|api|assets|templates|images)(?:\/|$)/i.test(path)) return null
   if (/^test-invite\/[a-z0-9-]+$/i.test(path)) return path
   if (/^\d+\/[A-Za-z0-9_-]+$/.test(path) || /^[A-Za-z0-9_-]+$/.test(path)) return path
   return null

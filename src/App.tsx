@@ -121,7 +121,7 @@ export default function App() {
   const { pathname } = useLocation()
   const invitationRoute = pathname === '/client/live-preview' || (
     pathname !== '/' &&
-    !/^\/(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy|new-landing|embed)(?:\/|$)/.test(pathname) &&
+    !/^\/(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy|new-landing|tmp-landing|embed)(?:\/|$)/.test(pathname) &&
     !/^\/(?:test-)?\d+-[A-Za-z0-9_-]{16}\/?$/.test(pathname)
   )
   // Store previews must reach the shared renderer on the same origin so they
@@ -137,9 +137,10 @@ export default function App() {
   return (
     <InvitationViewport><Suspense fallback={invitationRoute ? <InvitationLoading /> : null}>
     <InvitationLoadingBoundary key={pathname} enabled={invitationRoute && pathname !== '/client/live-preview'}><Routes>
-      <Route path="/" element={<Landing />} />
+      <Route path="/" element={<NewLanding />} />
       <Route path="/embed/templates" element={<EmbedTemplates />} />
       <Route path="/new-landing" element={<NewLanding />} />
+      <Route path="/tmp-landing" element={<Landing />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/login" element={<Login />} />
       <Route path="/account/setup" element={<AccountSetup />} />

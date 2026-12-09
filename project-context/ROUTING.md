@@ -12,10 +12,11 @@ Source: `src/App.tsx`
 
 | Route | Component | Auth | Purpose |
 |-------|-----------|------|---------|
-| `/` | `Landing` | Public | Template showcase landing page |
+| `/` | `NewLanding` | Public | Main landing page (dark-rose redesign: foldable hero, popular films, collection, tablet story) |
+| `/new-landing` | `NewLanding` | Public | Alias of `/`, kept so earlier shared links still work |
+| `/tmp-landing` | `Landing` | Public | Previous landing page (template showcase), parked here |
 | `/embed/templates` | `EmbedTemplates` | Public | Templates-only embeddable catalog (used by `public/embed.js`) |
 | `/privacy` | `Privacy` | Public | Privacy policy |
-| `/new-landing` | `NewLanding` | Public | Draft dark-rose landing redesign (floating phone hero, phone story scene); excluded from invitation viewport and proxy invite lookup |
 | `/login` | `Login` | Public | Email/password authentication |
 | `/client/dashboard` | `ClientDashboard` | Client | Client workspace |
 | `/testing567` | `ClientDashboardTesting` | Client | Testing dashboard (shows hidden templates) |
@@ -134,6 +135,6 @@ Session cache: `sessionStorage` key `si:subdomain:{slug}` caches resolution resu
 `main.tsx` pre-React check:
 - `window.self === window.top` (not already in iframe)
 - `min-width: 768px` (desktop)
-- `isPublicInvitationRoute()` — excludes: `/`, app routes, management links, celebrations embed
+- `isPublicInvitationRoute()` — excludes: `/`, app routes (including `/new-landing` and `/tmp-landing`), management links, celebrations embed. Any new top-level app route must be added to the exclusion lists in `main.tsx`, `App.tsx` and `proxy.ts`, or it is treated as an invitation slug.
 - Excluded: subdomain routes (resolved inside React)
 - Creates portrait iframe at 9:16 ratio with ivory surround

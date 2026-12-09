@@ -894,7 +894,7 @@ export default function NewLanding() {
     <div className="nl-sunlight-layer" aria-hidden="true"><div className="nl-sunlight"><span /><span /><span /><span /><span /><span /></div></div>
     <HeartField page />
     <header className="nl-nav">
-      <a className="nl-brand" href="/new-landing" aria-label="Shaadi Invites home">
+      <a className="nl-brand" href="/" aria-label="Shaadi Invites home">
         <Logo />
       </a>
       <nav aria-label="Sections">
