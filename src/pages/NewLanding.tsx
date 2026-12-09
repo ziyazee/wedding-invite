@@ -359,6 +359,7 @@ function Showcase({ templates, onOpen }: { templates: InvitationTemplate[]; onOp
               ? <video src={POPULAR_FILMS[template.id]} poster={TEMPLATE_INTRO_IMAGES[template.id] ?? template.thumbnail_url} muted loop playsInline autoPlay />
               : <img src={TEMPLATE_INTRO_IMAGES[template.id] ?? template.thumbnail_url} alt="" loading="lazy" />}
             <span className="nl-cover-name">{template.name}</span>
+            {isCenter && POPULAR_FILMS[template.id] && <span className="nl-cover-chip" aria-hidden="true"><Icon name="eye" />Preview</span>}
             {isCenter && <span className="nl-cover-open">Open preview</span>}
           </button>
         })}

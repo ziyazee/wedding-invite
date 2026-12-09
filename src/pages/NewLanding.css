@@ -283,6 +283,8 @@
 .nl-cover :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nl-cover::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, transparent, rgba(30, 6, 18, .78)); pointer-events: none; }
 .nl-cover-name { position: absolute; left: 14px; right: 14px; bottom: 13px; z-index: 1; font-family: var(--display); font-size: 19px; font-weight: 500; text-align: left; color: var(--text); }
+.nl-cover-chip { position: absolute; right: 8px; bottom: 10%; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 84px; height: 30px; padding: 0 12px; translate: 0 50%; border-radius: 999px; background: rgba(255, 248, 240, .92); box-shadow: 0 4px 14px rgba(20, 4, 12, .3); color: var(--berry); font-size: 12px; font-weight: 500; }
+.nl-cover-chip svg { width: 14px; height: 14px; }
 .nl-cover-open { position: absolute; top: 12px; right: 12px; z-index: 1; padding: 6px 11px; border-radius: 999px; background: rgba(245, 201, 210, .92); color: var(--berry); font-size: 11.5px; font-weight: 500; opacity: 0; translate: 0 -6px; transition: opacity .4s, translate .5s var(--ease); }
 .nl-cover[data-center='true'] { box-shadow: 0 40px 80px rgba(14, 1, 7, .6), inset 0 0 0 1px rgba(245, 201, 210, .45), 0 0 70px rgba(245, 170, 195, .22); }
 .nl-cover[data-center='true']:hover .nl-cover-open, .nl-cover[data-center='true']:focus-visible .nl-cover-open { opacity: 1; translate: 0 0; }
