@@ -20,6 +20,7 @@ ScrollTrigger.config({ ignoreMobileResize: true })
 const ART = '/landing/new-landing/'
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
 const WHATSAPP_NUMBER = '917975948093'
+const SHOW_PRICING = false
 const OFFER = { was: '3,999', now: '699', off: 82 }
 // Placeholder list prices until real per-design pricing is set.
 const LIST_PRICES = ['1,999', '2,499', '2,999', '3,499', '3,999']
@@ -90,8 +91,14 @@ function Logo() {
   return <img className="nl-logo-img" src="/landing/new-landing/logo-wordmark.png" alt="" width="670" height="90" />
 }
 
-// Most popular carousel: five designs with an opening video; Mandap at Dusk always first
-const POPULAR_IDS = [4, 2, 1, 5, 7]
+// Most popular carousel: the nine designs with an opening video; Mandap at Dusk always first
+const POPULAR_IDS = [4, 2, 1, 5, 7, 6, 17, 19, 20]
+const POPULAR_FILMS: Record<number, string> = {
+  ...TEMPLATE_INTRO_VIDEOS,
+  17: '/templates/tajmahal/assets/opening.mp4',
+  19: '/templates/pearl/opening-v2.mp4',
+  20: '/templates/kerala-dawn/kerala.mp4',
+}
 
 const MAJESTIC_SITE = `${ART}majestic-site.jpg`
 const HERO_FILM = { video: '/templates/majestic/assets/hero-bg-l-slFnvE.mp4', poster: '/templates/majestic/assets/hero-poster-DkA1j00-.jpg' }
@@ -347,8 +354,8 @@ function Showcase({ templates, onOpen }: { templates: InvitationTemplate[]; onOp
               if (isCenter) onOpen(template)
               else setSlide(index)
             }}>
-            {isCenter && TEMPLATE_INTRO_VIDEOS[template.id]
-              ? <video src={TEMPLATE_INTRO_VIDEOS[template.id]} poster={template.thumbnail_url} muted loop playsInline autoPlay />
+            {isCenter && POPULAR_FILMS[template.id]
+              ? <video src={POPULAR_FILMS[template.id]} poster={TEMPLATE_INTRO_IMAGES[template.id] ?? template.thumbnail_url} muted loop playsInline autoPlay />
               : <img src={TEMPLATE_INTRO_IMAGES[template.id] ?? template.thumbnail_url} alt="" loading="lazy" />}
             <span className="nl-cover-name">{template.name}</span>
             {isCenter && <span className="nl-cover-open">Open preview</span>}
@@ -397,7 +404,7 @@ function Collection({ templates, loading, error, onOpen }: {
 
   return <section className="nl-catalog" id="collection" aria-labelledby="nl-catalog-title">
     <div className="nl-catalog-head"><Lines>{['The invitation collection']}</Lines></div>
-    <a className="nl-promo nl-catalog-offer" href={whatsapp(`Hi! I would like a wedding invitation at the launch offer of ₹${OFFER.now}.`)} target="_blank" rel="noreferrer">
+    {SHOW_PRICING && <a className="nl-promo nl-catalog-offer" href={whatsapp(`Hi! I would like a wedding invitation at the launch offer of ₹${OFFER.now}.`)} target="_blank" rel="noreferrer">
       <span className="nl-promo-frame" />
       <span className="nl-promo-body">
         <span className="nl-promo-head"><span className="nl-offer-tag">Launch offer</span><span className="nl-promo-limited">Limited period</span></span>
@@ -405,7 +412,7 @@ function Collection({ templates, loading, error, onOpen }: {
         <span className="nl-promo-note">Every design in the collection, delivered the same day</span>
         <span className="nl-promo-free"><Icon name="check" />Free preview before you pay</span>
       </span>
-    </a>
+    </a>}
     <div className="nl-catalog-tools">
       <div className="nl-chips" role="group" aria-label="Design categories">
         {categories.map(label => <button type="button" key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{label === 'All' ? 'All designs' : label}</button>)}
@@ -449,7 +456,7 @@ function Collection({ templates, loading, error, onOpen }: {
           </div>
           <button type="button" className="nl-catalog-name" onClick={() => onOpen(template)}>{template.name}</button>
           {design && <p className="nl-catalog-description">{design.description}</p>}
-          <p className="nl-catalog-price"><s>₹{listPrice(template.id)}</s><b>₹{OFFER.now}</b><span>Launch offer</span></p>
+          {SHOW_PRICING && <p className="nl-catalog-price"><s>₹{listPrice(template.id)}</s><b>₹{OFFER.now}</b><span>Launch offer</span></p>}
         </article>
       })}
         </div>
@@ -924,7 +931,7 @@ export default function NewLanding() {
         <div className="nl-hero-copy">
           <Lines as="h1">{['Wedding invitations', 'that feel like', 'falling in love.']}</Lines>
           <p className="nl-hero-lede">An opening film, your song and every function, on one link your whole family opens on WhatsApp.</p>
-          <Offer />
+          {SHOW_PRICING && <Offer />}
           <div className="nl-hero-actions">
             <button type="button" className="nl-btn" data-magnetic onClick={() => go('collection')}>Choose your design</button>
             <button type="button" className="nl-text-link" onClick={() => go('story')}><span className="nl-play"><Icon name="play" /></span>Watch one open</button>
@@ -1159,11 +1166,11 @@ export default function NewLanding() {
           <p className="nl-kicker">With love, from our studio</p>
           <Lines>{['Your love story deserves', 'a beautiful beginning.']}</Lines>
           <p>Tell us your date and the design you love. We reply on WhatsApp with everything you need to begin.</p>
-          <div className="nl-offer-price">
+          {SHOW_PRICING && <div className="nl-offer-price">
             <span className="nl-offer-tag">Launch offer</span>
             <p><s>₹{OFFER.was}</s><b>₹{OFFER.now}</b></p>
             <small>Your complete website invitation, delivered the same day</small>
-          </div>
+          </div>}
           <div className="nl-hero-actions">
             <a className="nl-btn" data-magnetic href={whatsapp()} target="_blank" rel="noreferrer"><Icon name="whatsapp" />Chat on WhatsApp</a>
             <button type="button" className="nl-btn nl-btn-ghost" onClick={() => go('collection')}>See the designs</button>
