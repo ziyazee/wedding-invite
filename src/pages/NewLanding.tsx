@@ -21,9 +21,11 @@ const ART = '/landing/new-landing/'
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
 const WHATSAPP_NUMBER = '917975948093'
 const SHOW_PRICING = false
+const SHOW_CARD_PRICES = true
+const SHOW_HERO_OFFER = true
 const OFFER = { was: '3,999', now: '699', off: 82 }
 // Placeholder list prices until real per-design pricing is set.
-const LIST_PRICES = ['1,999', '2,499', '2,999', '3,499', '3,999']
+const LIST_PRICES = ['3,499', '3,699', '3,999']
 const listPrice = (id: number) => LIST_PRICES[id % LIST_PRICES.length]
 const whatsapp = (message = 'Hi! I would like a wedding invitation.') => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
@@ -48,14 +50,17 @@ function LogoMark() {
   </svg>
 }
 
+function FreeClaim({ className = 'nl-promo-free' }: { className?: string }) {
+  return <span className={className}><Icon name="check" /><span><b>Get your invitation free to preview</b>Pay only if you want to keep it</span></span>
+}
+
 function Offer() {
   return <a className="nl-promo" href={whatsapp(`Hi! I would like a wedding invitation at the launch offer of ₹${OFFER.now}.`)} target="_blank" rel="noreferrer">
     <span className="nl-promo-frame" />
     <span className="nl-promo-body">
       <span className="nl-promo-head"><span className="nl-offer-tag">Launch offer</span><span className="nl-promo-limited">Limited period</span></span>
-      <span className="nl-promo-amount"><s>₹{OFFER.was}</s><b>₹{OFFER.now}</b></span>
-      <span className="nl-promo-note">Complete website invitation · same day delivery</span>
-      <span className="nl-promo-free"><Icon name="check" />Free preview before you pay</span>
+      <span className="nl-promo-claim"><b><small>Get your invitation</small><span><em>Free</em> to preview</span></b><span><Icon name="check" />Pay only if you want to keep it</span></span>
+      <span className="nl-promo-amount"><s>₹{OFFER.was}</s><b>₹{OFFER.now}</b><span className="nl-promo-note">Complete website invitation<br />same day delivery</span></span>
     </span>
     <OfferSeal />
   </a>
@@ -194,9 +199,10 @@ const COMPARE = [
 ]
 
 const STEPS = [
-  { title: 'Choose a design', text: 'Open any design on a live phone and pick the one that feels like you.' },
-  { title: 'Send your details on WhatsApp', text: 'Names, families, functions, venues and the song you love. Voice notes are welcome.' },
-  { title: 'We build it, you approve', text: 'Our team sets every line by hand and sends you a preview. Share the link once you are happy.' },
+  { title: 'Choose your design', text: 'Open any design on a live phone and pick the one that feels like you.' },
+  { title: 'Message us on WhatsApp', text: 'Send names, families, functions, venues and your song. Voice notes are welcome.' },
+  { title: 'Get your invitation free to preview', text: 'Our team builds it by hand and sends you the live link. No payment yet.' },
+  { title: 'Pay only if you are convinced', text: 'Love it? Pay and share it with everyone. Not sure? There is nothing to pay.' },
 ]
 
 const FAQS = [
@@ -412,7 +418,7 @@ function Collection({ templates, loading, error, onOpen }: {
         <span className="nl-promo-head"><span className="nl-offer-tag">Launch offer</span><span className="nl-promo-limited">Limited period</span></span>
         <span className="nl-catalog-offer-line">Everything at <b>₹{OFFER.now}</b></span>
         <span className="nl-promo-note">Every design in the collection, delivered the same day</span>
-        <span className="nl-promo-free"><Icon name="check" />Free preview before you pay</span>
+        <FreeClaim />
       </span>
     </a>}
     <div className="nl-catalog-tools">
@@ -458,7 +464,8 @@ function Collection({ templates, loading, error, onOpen }: {
           </div>
           <button type="button" className="nl-catalog-name" onClick={() => onOpen(template)}>{template.name}</button>
           {design && <p className="nl-catalog-description">{design.description}</p>}
-          {SHOW_PRICING && <p className="nl-catalog-price"><s>₹{listPrice(template.id)}</s><b>₹{OFFER.now}</b><span>Launch offer</span></p>}
+          <p className="nl-catalog-free"><FreeClaim /></p>
+          {SHOW_CARD_PRICES && <p className="nl-catalog-price"><s>₹{listPrice(template.id)}</s><b>₹{OFFER.now}</b><span>Launch offer</span></p>}
           <div className="nl-catalog-actions">
             <button type="button" onClick={() => onOpen(template)}><Icon name="eye" />Live preview</button>
             <a href={whatsapp(`Hi! I would like the ${template.name} design for our wedding invitation.`)} target="_blank" rel="noreferrer"><Icon name="whatsapp" />Get this design</a>
@@ -939,11 +946,12 @@ export default function NewLanding() {
         <div className="nl-hero-copy">
           <Lines as="h1">{['Wedding invitations', 'that feel like', 'falling in love.']}</Lines>
           <p className="nl-hero-lede">An opening film, your song and every function, on one link your whole family opens on WhatsApp.</p>
-          {SHOW_PRICING && <Offer />}
+          {SHOW_HERO_OFFER && <Offer />}
           <div className="nl-hero-actions">
             <button type="button" className="nl-btn" data-magnetic onClick={() => go('collection')}>Choose your design</button>
             <button type="button" className="nl-text-link" onClick={() => go('story')}><span className="nl-play"><Icon name="play" /></span>Watch one open</button>
           </div>
+          <FreeClaim className="nl-promo-free nl-hero-free" />
           <ul className="nl-hero-trust">
             <li>No app for guests</li>
             <li>Opens on every phone</li>
