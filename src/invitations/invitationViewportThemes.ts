@@ -39,4 +39,6 @@ export const INVITATION_VIEWPORT_THEMES: Readonly<Record<number, InvitationViewp
   28: { backgroundColor: '#FAF8F3', routes: ['/santorini-blue'] },
   29: { backgroundColor: '#0D0B07', routes: ['/darwaza'] },
   30: { backgroundColor: '#1A0808', routes: ['/crimson-scroll'] },
+  31: { backgroundColor: '#F6F2EB', routes: ['/wisteria-garden'] },
+  32: { backgroundColor: '#191324', routes: ['/wisteria-nikah'] },
 }

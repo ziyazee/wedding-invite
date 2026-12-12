@@ -1,33 +1,27 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode, SyntheticEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
-import InvitationPreviewFrame from '../invitations/InvitationPreviewFrame'
-import { invitationExample } from '../invitations/templateData'
+import { useNavigate } from 'react-router-dom'
 import { designs } from '../invitations/model'
 import { loadTemplateCatalog } from '../invitations/templateCatalog'
 import type { InvitationTemplate } from '../invitations/templateCatalog'
 import { TEMPLATE_INTRO_VIDEOS, TEMPLATE_INTRO_IMAGES } from '../lib/templateCardData'
 import { HeartField } from './NewLandingHearts'
+import { FONT_URL, Icon, Logo, OFFER, designPath, listPrice, whatsapp } from './landingShared'
 import './NewLanding.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 ScrollTrigger.config({ ignoreMobileResize: true })
 
 const ART = '/landing/new-landing/'
-const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
-const WHATSAPP_NUMBER = '917975948093'
 const SHOW_PRICING = false
-const SHOW_CARD_PRICES = true
-const SHOW_HERO_OFFER = true
-const OFFER = { was: '3,999', now: '699', off: 82 }
-// Placeholder list prices until real per-design pricing is set.
-const LIST_PRICES = ['3,499', '3,699', '3,999']
-const listPrice = (id: number) => LIST_PRICES[id % LIST_PRICES.length]
-const whatsapp = (message = 'Hi! I would like a wedding invitation.') => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+const SHOW_CARD_PRICES = false
+const SHOW_HERO_OFFER = false
+const SHOW_DELIVERY_RIBBON = false
 
 function LogoMark() {
   return <svg className="nl-logo-mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -50,50 +44,20 @@ function LogoMark() {
   </svg>
 }
 
-function FreeClaim({ className = 'nl-promo-free' }: { className?: string }) {
-  return <span className={className}><Icon name="check" /><span><b>Get your invitation free to preview</b>Pay only if you want to keep it</span></span>
-}
-
 function Offer() {
   return <a className="nl-promo" href={whatsapp(`Hi! I would like a wedding invitation at the launch offer of ₹${OFFER.now}.`)} target="_blank" rel="noreferrer">
     <span className="nl-promo-frame" />
+    {SHOW_DELIVERY_RIBBON && <span className="nl-hang">
+      <span className="nl-hang-roll" />
+      <span className="nl-hang-body"><span className="nl-hang-shine" /><small>Same day</small><small>delivery</small><i /><b>Guaranteed</b></span>
+    </span>}
     <span className="nl-promo-body">
       <span className="nl-promo-head"><span className="nl-offer-tag">Launch offer</span><span className="nl-promo-limited">Limited period</span></span>
-      <span className="nl-promo-claim"><b><small>Get your invitation</small><span><em>Free</em> to preview</span></b><span><Icon name="check" />Pay only if you want to keep it</span></span>
-      <span className="nl-promo-amount"><s>₹{OFFER.was}</s><b>₹{OFFER.now}</b><span className="nl-promo-note">Complete website invitation<br />same day delivery</span></span>
+      <span className="nl-promo-amount"><s>₹{OFFER.was}</s><b>₹{OFFER.now}</b></span>
+      <span className="nl-promo-note">Complete website invitation{!SHOW_DELIVERY_RIBBON && ' · same day delivery'}</span>
+      <span className="nl-promo-free"><Icon name="check" /><span>Free preview before you pay</span></span>
     </span>
-    <OfferSeal />
   </a>
-}
-
-function OfferSeal({ className = '' }: { className?: string }) {
-  const id = useId().replace(/:/g, '')
-  const gold = `url(#${id}-gold)`
-  return <span className={`nl-promo-stamp ${className}`}>
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff3c4" /><stop offset=".28" stopColor="#e6bd64" /><stop offset=".52" stopColor="#a8761f" />
-          <stop offset=".76" stopColor="#f7dd90" /><stop offset="1" stopColor="#b5832c" />
-        </linearGradient>
-        <path id={`${id}-ring`} d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
-      </defs>
-      <circle cx="60" cy="60" r="59" fill={gold} />
-      <circle cx="60" cy="60" r="55.5" fill="#3b0c22" />
-      <circle cx="60" cy="60" r="53.5" fill="none" stroke={gold} strokeWidth=".6" />
-      <circle cx="60" cy="60" r="36.5" fill="none" stroke={gold} strokeWidth="1" />
-      <g className="nl-promo-orbit">
-        <text fill={gold} fontSize="8" fontWeight="600" dominantBaseline="central">
-          <textPath href={`#${id}-ring`} textLength="280" lengthAdjust="spacing">LAUNCH OFFER ✦ LIMITED PERIOD ✦ </textPath>
-        </text>
-      </g>
-    </svg>
-    <span><b>{OFFER.off}%</b>off</span>
-  </span>
-}
-
-function Logo() {
-  return <img className="nl-logo-img" src="/landing/new-landing/logo-wordmark.png" alt="" width="670" height="90" />
 }
 
 // Most popular carousel: the nine designs with an opening video; Mandap at Dusk always first
@@ -215,23 +179,6 @@ const FAQS = [
   { q: 'Do guests RSVP from the invitation?', a: 'Yes. Guests confirm from the invitation itself, so you are not chasing replies across family groups.' },
   { q: 'Can we see a design before choosing?', a: 'Every design in the collection opens as a live invitation on a phone, so you can tap through it before you decide.' },
 ]
-
-function Icon({ name }: { name: 'arrow' | 'play' | 'check' | 'dash' | 'close' | 'whatsapp' | 'up' | 'turn' | 'search' | 'heart' | 'eye' }) {
-  if (name === 'whatsapp') return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" /></svg>
-  const paths = {
-    arrow: 'M5 12h14M13 6l6 6-6 6',
-    play: 'M8 5v14l11-7Z',
-    check: 'm5 12.5 4.2 4L19 7',
-    dash: 'M7 12h10',
-    close: 'M6 6l12 12M18 6 6 18',
-    up: 'M12 19V5M6 11l6-6 6 6',
-    turn: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
-    search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20',
-    heart: 'M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20Z',
-    eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
-  }
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
-}
 
 function Lines({ children, as: Tag = 'h2', className }: { children: ReactNode[]; as?: 'h1' | 'h2' | 'h3'; className?: string }) {
   return <Tag className={className} data-lines>
@@ -418,7 +365,7 @@ function Collection({ templates, loading, error, onOpen }: {
         <span className="nl-promo-head"><span className="nl-offer-tag">Launch offer</span><span className="nl-promo-limited">Limited period</span></span>
         <span className="nl-catalog-offer-line">Everything at <b>₹{OFFER.now}</b></span>
         <span className="nl-promo-note">Every design in the collection, delivered the same day</span>
-        <FreeClaim />
+        <span className="nl-promo-free"><Icon name="check" /><span>Free preview before you pay</span></span>
       </span>
     </a>}
     <div className="nl-catalog-tools">
@@ -456,15 +403,13 @@ function Collection({ templates, loading, error, onOpen }: {
                 : <img src={`${CATALOG_SHOTS}${template.id}-sheet.jpg`} alt="" loading="lazy" decoding="async" onError={fallBackTo(template.thumbnail_url)} />}</span>
               <span className="nl-catalog-handset"><img src={`${CATALOG_SHOTS}${template.id}-phone.jpg`} alt="" loading="lazy" decoding="async" onError={fallBackTo(template.thumbnail_url)} /></span>
             </button>
-            {template.category && <span className="nl-catalog-label">{template.category}</span>}
-            <button type="button" className="nl-catalog-heart" aria-label={`Favourite ${template.name}`} aria-pressed={liked}
+            {template.category && <span className="nl-catalog-label">{template.category}</span>}            <button type="button" className="nl-catalog-heart" aria-label={`Favourite ${template.name}`} aria-pressed={liked}
               onClick={() => setFavorites(current => liked ? current.filter(id => id !== template.id) : [...current, template.id])}>
               <Icon name="heart" />
             </button>
           </div>
           <button type="button" className="nl-catalog-name" onClick={() => onOpen(template)}>{template.name}</button>
           {design && <p className="nl-catalog-description">{design.description}</p>}
-          <p className="nl-catalog-free"><FreeClaim /></p>
           {SHOW_CARD_PRICES && <p className="nl-catalog-price"><s>₹{listPrice(template.id)}</s><b>₹{OFFER.now}</b><span>Launch offer</span></p>}
           <div className="nl-catalog-actions">
             <button type="button" onClick={() => onOpen(template)}><Icon name="eye" />Live preview</button>
@@ -652,9 +597,7 @@ export default function NewLanding() {
   const [templates, setTemplates] = useState<InvitationTemplate[]>([])
   const [catalogLoading, setCatalogLoading] = useState(true)
   const [catalogError, setCatalogError] = useState('')
-  const [preview, setPreview] = useState<InvitationTemplate | null>(null)
-  const [previewLoaded, setPreviewLoaded] = useState(false)
-  const [fullPreview, setFullPreview] = useState(false)
+  const navigate = useNavigate()
   const [step, setStep] = useState(0)
   const stepRef = useRef(0)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -675,6 +618,15 @@ export default function NewLanding() {
       .finally(() => { if (!cancelled) setCatalogLoading(false) })
     return () => { cancelled = true }
   }, [])
+
+  useEffect(() => {
+    if (catalogLoading || window.location.hash !== '#collection') return
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById('collection')
+      if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 70, behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [catalogLoading])
 
   useEffect(() => {
     const html = document.documentElement
@@ -724,9 +676,28 @@ export default function NewLanding() {
       .from('.nl-hero .nl-line-inner', { yPercent: 150, filter: 'blur(8px)', duration: 1.2, stagger: 0.12, clearProps: 'filter' }, 1)
       .from('.nl-nav', { yPercent: -100, autoAlpha: 0, duration: 1, ease: 'power3.out' }, 1.4)
       .from('.nl-hero-lede', { y: 22, autoAlpha: 0, filter: 'blur(6px)', duration: 1, clearProps: 'filter' }, 1.5)
-      .from('.nl-hero .nl-promo', { y: 24, scale: 0.9, autoAlpha: 0, duration: 1, ease: 'back.out(1.8)' }, 1.6)      .from('.nl-hero-actions > *', { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 1.75)
+      .from('.nl-hero .nl-promo', { y: 24, scale: 0.96, autoAlpha: 0, duration: 1, ease: 'power4.out' }, 1.6)
+      .from('.nl-hero-actions > *', { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 1.75)
       .from('.nl-hero-trust li', { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.07 }, 1.95)
       .from('.nl-hero-tag', { x: -18, autoAlpha: 0, duration: 1 }, 2.3)
+
+    // The ribbon: the roll stretches across the card edge, the ribbon swings forward from behind it into
+    // the light, then settles like a pendulum.
+    if (SHOW_DELIVERY_RIBBON && SHOW_HERO_OFFER) {
+      hero
+        .from('.nl-hang-roll', { scaleX: 0.15, autoAlpha: 0, duration: 0.8, ease: 'expo.out' }, 1.95)
+        .fromTo('.nl-hang-body',
+          { rotationX: -100, transformPerspective: 420, filter: 'brightness(.45)', clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 50% 0%, 0% 0%)' },
+          { rotationX: 0, filter: 'brightness(1)', clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 50% 90%, 0% 100%)', duration: 1.5, ease: 'expo.out', clearProps: 'filter' }, 2.2)
+        .from('.nl-hang-body small, .nl-hang-body b', { y: -12, autoAlpha: 0, filter: 'blur(6px)', duration: 0.9, stagger: 0.07, ease: 'power4.out', clearProps: 'filter' }, 2.55)
+        .from('.nl-hang-body i', { scale: 0, rotation: -180, duration: 0.9, ease: 'expo.out' }, 2.75)
+        .to('.nl-hang', { keyframes: [{ rotation: 4.5, duration: 0.5 }, { rotation: -2.8, duration: 0.7 }, { rotation: 1.4, duration: 0.7 }, { rotation: -0.5, duration: 0.6 }, { rotation: 0, duration: 0.5 }], ease: 'sine.inOut' }, 2.35)
+      gsap.timeline({ delay: 5.4 })
+        .to('.nl-hang', { rotation: 1.2, duration: 1.7, ease: 'sine.inOut' })
+        .to('.nl-hang', { rotation: -1.2, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 })
+      gsap.fromTo('.nl-hang-shine', { yPercent: -110 }, { yPercent: 110, duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 3.6, delay: 3.6 })
+      gsap.timeline({ repeat: -1, repeatDelay: 4.2, delay: 5 }).to('.nl-hang-body i', { scale: 1.8, rotation: 90, duration: 0.45, ease: 'power3.out' }).to('.nl-hang-body i', { scale: 1, rotation: 180, duration: 0.6, ease: 'power3.inOut' })
+    }
 
     gsap.to('.nl-hero-rest', { y: -16, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.8 })
     gsap.to('.nl-hero-cast', { scaleX: 0.82, opacity: 0.6, duration: 3.8, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.8 })
@@ -833,7 +804,33 @@ export default function NewLanding() {
       })
       element.addEventListener('pointerleave', () => { x(0); y(0) })
     })
-    return () => { cleanup(); scene?.removeEventListener('pointermove', move) }
+
+    // The ribbon turns towards the pointer like fabric, its gold highlight follows the pointer, and it is
+    // tugged down while the card is hovered.
+    const card = root.current?.querySelector<HTMLElement>('.nl-hero .nl-promo')
+    const ribbon = card?.querySelector<HTMLElement>('.nl-hang-body')
+    const ribbonTurn = ribbon && gsap.quickTo(ribbon, 'rotationY', { duration: 0.8, ease: 'power3.out' })
+    const ribbonLean = ribbon && gsap.quickTo(ribbon, 'rotation', { duration: 0.9, ease: 'power3.out' })
+    const ribbonLight = ribbon && gsap.quickTo(ribbon, '--lx', { duration: 0.6, ease: 'power3.out', unit: '%' })
+    const ribbonTug = ribbon && gsap.quickTo(ribbon, 'y', { duration: 0.5, ease: 'power3.out' })
+    const steer = (event: PointerEvent) => {
+      if (!card || !ribbon) return
+      const box = ribbon.getBoundingClientRect()
+      const across = gsap.utils.clamp(-1, 1, (event.clientX - (box.left + box.width / 2)) / (card.offsetWidth / 2))
+      ribbonTurn?.(across * -22)
+      ribbonLean?.(across * -3)
+      ribbonLight?.(50 + across * 38)
+      ribbonTug?.(6)
+    }
+    const letGo = () => { ribbonTurn?.(0); ribbonLean?.(0); ribbonLight?.(42); ribbonTug?.(0) }
+    card?.addEventListener('pointermove', steer)
+    card?.addEventListener('pointerleave', letGo)
+    return () => {
+      cleanup()
+      scene?.removeEventListener('pointermove', move)
+      card?.removeEventListener('pointermove', steer)
+      card?.removeEventListener('pointerleave', letGo)
+    }
   }, { scope: root })
 
   // The catalog grows the page once designs arrive, so later scroll scenes need fresh positions.
@@ -870,28 +867,6 @@ export default function NewLanding() {
     }
   }, [])
 
-  const previewData = preview ? invitationExample(preview.id) : undefined
-  const previewSrc = previewData ? '/client/live-preview' : preview?.preview_url ?? '/client/live-preview'
-
-  useLayoutEffect(() => {
-    if (!previewData) return
-    try { sessionStorage.setItem('shaadi-client-live-preview', JSON.stringify(previewData)) } catch { /* Preview still opens with template defaults. */ }
-  }, [previewData])
-
-  useEffect(() => {
-    if (!preview) return
-    lenis.current?.stop()
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setPreview(null) }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      lenis.current?.start()
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [preview])
-
   function go(id: string) {
     const target = document.getElementById(id)
     if (!target) return
@@ -900,9 +875,7 @@ export default function NewLanding() {
   }
 
   function openPreview(template: InvitationTemplate) {
-    setPreviewLoaded(false)
-    setFullPreview(window.matchMedia('(max-width: 760px)').matches)
-    setPreview(template)
+    navigate(designPath(template), { state: { template } })
   }
 
   return <div className="nl-page" ref={root}>
@@ -920,8 +893,7 @@ export default function NewLanding() {
       </nav>
       <div className="nl-nav-end">
         <a className="nl-btn nl-btn-small" href={whatsapp()} target="_blank" rel="noreferrer">Start your card</a>
-      </div>
-    </header>
+      </div>    </header>
 
     <main>
       <section className="nl-hero">
@@ -950,9 +922,7 @@ export default function NewLanding() {
           <div className="nl-hero-actions">
             <button type="button" className="nl-btn" data-magnetic onClick={() => go('collection')}>Choose your design</button>
             <button type="button" className="nl-text-link" onClick={() => go('story')}><span className="nl-play"><Icon name="play" /></span>Watch one open</button>
-          </div>
-          <FreeClaim className="nl-promo-free nl-hero-free" />
-          <ul className="nl-hero-trust">
+          </div>          <ul className="nl-hero-trust">
             <li>No app for guests</li>
             <li>Opens on every phone</li>
             <li>Change it anytime</li>
@@ -1225,31 +1195,5 @@ export default function NewLanding() {
     </footer>
 
     <a className="nl-wa-float" href={whatsapp()} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"><Icon name="whatsapp" /><span>Ask us</span></a>
-
-    {preview && fullPreview && <div className="nl-modal nl-modal-full" role="dialog" aria-modal="true" aria-label={`${preview.name} live preview`} data-lenis-prevent>
-      {!previewLoaded && <img className="nl-modal-poster" src={preview.thumbnail_url} alt="" />}
-      <iframe key={preview.id} src={previewSrc} title={`${preview.name}: interactive wedding invitation`} allow="autoplay; fullscreen" allowFullScreen
-        style={{ opacity: previewLoaded ? 1 : 0 }} onLoad={() => setPreviewLoaded(true)} />
-      <button type="button" className="nl-modal-close" aria-label="Close preview" onClick={() => setPreview(null)}><Icon name="close" /></button>
-      <div className="nl-modal-full-bar">
-        <a className="nl-btn" href={whatsapp(`Hi! I would like the ${preview.name} design for our wedding invitation.`)} target="_blank" rel="noreferrer"><Icon name="whatsapp" />Get this design</a>
-      </div>
-    </div>}
-    {preview && !fullPreview && <div className="nl-modal" role="dialog" aria-modal="true" aria-label={`${preview.name} live preview`} data-lenis-prevent onClick={event => { if (event.target === event.currentTarget) setPreview(null) }}>
-      <button type="button" className="nl-modal-close" aria-label="Close preview" onClick={() => setPreview(null)}><Icon name="close" /></button>
-      <div className="nl-modal-phone">
-        <div className="nl-modal-screen">
-          {!previewLoaded && <img className="nl-modal-poster" src={preview.thumbnail_url} alt="" />}
-          <InvitationPreviewFrame templateId={preview.id} key={preview.id} src={previewSrc} title={`${preview.name}: interactive wedding invitation`}
-            allow="autoplay; fullscreen" allowFullScreen style={{ opacity: previewLoaded ? 1 : 0 }} onLoad={() => setPreviewLoaded(true)} />
-        </div>
-      </div>
-      <div className="nl-modal-side">
-        {preview.category && <p className="nl-kicker">{preview.category}</p>}
-        <h3>{preview.name}</h3>
-        <p>Tap through the live invitation. Our team personalises every detail for your wedding.</p>
-        <a className="nl-btn" href={whatsapp(`Hi! I would like the ${preview.name} invitation.`)} target="_blank" rel="noreferrer">Choose this design</a>
-      </div>
-    </div>}
   </div>
 }

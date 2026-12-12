@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Italianno&family=Gilda+Display&family=Amiri:ital,wght@0,400;0,700;1,400&family=Mulish:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+.wisteria-nikah {
+  --wk-script: 'Italianno', 'Gilda Display', cursive;
+  --wk-head: 'Gilda Display', Georgia, serif;
+  --wk-body: 'Mulish', system-ui, sans-serif;
+  --wk-eyebrow-font: 'Gilda Display', Georgia, serif;
+  --wk-ui: 'Mulish', system-ui, sans-serif;
+
+  --wk-backdrop: #0d0a1c;
+  --wk-backdrop-art: radial-gradient(60% 50% at 30% 20%, #3b2e75, transparent), radial-gradient(50% 50% at 75% 80%, #1d5a49, transparent);
+  --wk-page: #17122e;
+  --wk-ink: #f1ebf8;
+  --wk-ink-soft: #c2b6d9;
+  --wk-accent: #dcbc78;
+  --wk-gold: #d2ae63;
+  --wk-on-gold: #1a1430;
+
+  --wk-door-light: rgba(214, 196, 255, 0.95);
+  --wk-seal-ink: #2a1f52;
+  --wk-seal-y: 54%;
+
+  --wk-hero-bg: #1c1438;
+  --wk-hero-ink: #f6efff;
+  --wk-hero-soft: #d6c8f0;
+  --wk-hero-glow: 0 0 22px rgba(170, 140, 255, 0.55), 0 2px 10px rgba(10, 6, 30, 0.6);
+  --wk-hero-copy-y: 60%;
+  --wk-hero-copy-w: 58%;
+  --wk-light-blend: screen;
+  --wk-light-a: rgba(140, 110, 220, 0.42);
+  --wk-light-b: rgba(60, 170, 140, 0.28);
+  --wk-ray: rgba(210, 196, 255, 0.16);
+  --wk-cue: #d6c8f0;
+
+  --wk-hand: #e2c27e;
+  --wk-hand-edge: #5a4320;
+  --wk-hand-sec: #2e8c6a;
+  --wk-band: radial-gradient(120% 70% at 50% 0%, #1d5a49 0%, #12392f 58%, #0c2a23 100%);
+  --wk-band-ink: #f4eedf;
+  --wk-band-soft: #c6dccf;
+  --wk-band-accent: #e3c88f;
+  --wk-band-line: rgba(227, 200, 143, 0.4);
+  --wk-scratch-bg: radial-gradient(circle at 50% 40%, #2c2257, #17122e);
+  --wk-scratch-ink: #f3e7c6;
+
+  --wk-line: #d8b46a;
+  --wk-line-track: rgba(216, 180, 106, 0.3);
+  --wk-icon-glow: rgba(240, 220, 160, 0.75);
+  --wk-panel:
+    radial-gradient(120% 55% at 50% 0%, rgba(140, 110, 220, 0.28), transparent 70%),
+    linear-gradient(180deg, #231b48 0%, #18122f 100%);
+  --wk-panel-rim: #1b1538;
+  --wk-gold-soft: rgba(210, 174, 99, 0.5);
+  --wk-strip: repeating-linear-gradient(180deg, #1f6b52 0 18px, #d2ae63 18px 19px, #2b1f4f 19px 33px, #d2ae63 33px 34px, #b9a3dc 34px 44px, #d2ae63 44px 45px, #c99a3c 45px 55px, #d2ae63 55px 56px);
+  --wk-day-stroke: rgba(216, 180, 106, 0.2);
+
+  --wk-btn-bg: #d2ae63;
+  --wk-btn-ink: #1a1430;
+  --wk-field: rgba(255, 255, 255, 0.06);
+  --wk-field-edge: rgba(227, 200, 143, 0.35);
+  --wk-focus: rgba(227, 200, 143, 0.22);
+  --wk-error: #ffb4b4;
+  --wk-music-bg: rgba(23, 18, 46, 0.92);
+
+  --wk-floret: #d8c48f;
+  --wk-floret-eye: #fff;
+}
+
+.wisteria-nikah .wk-hero-name {
+  font-size: clamp(3.6rem, 18vw, 5rem);
+  line-height: 0.85;
+}
+
+.wisteria-nikah .wk-family-name,
+.wisteria-nikah .wk-closing-names {
+  font-size: 3rem;
+}
+
+.wisteria-nikah .wk-closing-names {
+  font-size: clamp(3rem, 14vw, 3.8rem);
+}
+
+.wisteria-nikah .wk-ev-title {
+  font-size: clamp(2.6rem, 13cqw, 3.3rem);
+}
+
+.wisteria-nikah .wk-h2 {
+  font-size: clamp(1.6rem, 6.6vw, 2.05rem);
+}
+
+.wisteria-nikah .wk-count-done,
+.wisteria-nikah .wk-rsvp-thanks-title {
+  font-size: 3rem;
+}
+
+.wn-arabic {
+  font-family: 'Amiri', serif;
+  direction: rtl;
+}
+
+.wn-bismillah {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: var(--wk-accent);
+  text-shadow: 0 0 14px rgba(216, 180, 106, 0.4);
+}
+
+.wn-surah-ar {
+  margin: 0 auto 14px;
+  max-width: 30ch;
+  font-size: 1.45rem;
+  line-height: 2;
+  color: var(--wk-accent);
+}
+
+.wn-surah-en {
+  margin: 0 auto 8px;
+  max-width: 32ch;
+  font-family: var(--wk-head);
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--wk-ink);
+}
+
+.wn-surah-ref {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--wk-ink-soft);
+}
+
+.wn-vine-mid {
+  margin: 26px -4% 22px;
+}
+
+.wisteria-nikah .wk-countdown {
+  background: linear-gradient(180deg, #1c1438 0%, var(--wk-page) 30%);
+}
+
+.wisteria-nikah .wk-countdown .wk-vine-top {
+  position: relative;
+  margin-bottom: -30px;
+}
+
+.wisteria-nikah .wk-countdown-copy {
+  margin-top: 34px;
+}
+
+.wisteria-nikah .wk-ornament {
+  top: 0;
+  width: 24%;
+  max-width: 116px;
+}
+
+.wisteria-nikah .wk-programme {
+  background:
+    radial-gradient(90% 40% at 50% 0%, rgba(140, 110, 220, 0.18), transparent 70%),
+    var(--wk-page);
+}
+
+.wisteria-nikah .wk-soft {
+  background: linear-gradient(180deg, var(--wk-page), #1f1840 50%, var(--wk-page));
+}
+
+.wn-dua {
+  padding-bottom: 80px;
+}
+
+.wn-dua-ar {
+  margin: 0 auto 14px;
+  max-width: 26ch;
+  font-size: 1.6rem;
+  line-height: 1.9;
+  color: var(--wk-band-accent);
+}
+
+.wn-dua-en {
+  margin: 0 auto;
+  max-width: 30ch;
+  font-family: var(--wk-head);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--wk-band-ink);
+}
+
+.wisteria-nikah .wk-rsvp-band {
+  background: var(--wk-page);
+}
+
+.wisteria-nikah .wk-rsvp-band .wk-rsvp {
+  background: linear-gradient(180deg, #221a45, #1a1436);
+}
+
+.wisteria-nikah .wk-closing {
+  padding-bottom: 40px;
+}

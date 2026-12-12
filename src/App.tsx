@@ -11,6 +11,7 @@ import { isSupabaseConfigured, supabase } from './lib/supabase'
 const Landing = lazySitePage(() => import('./pages/Landing'))
 const EmbedTemplates = lazySitePage(() => import('./pages/EmbedTemplates'))
 const NewLanding = lazy(() => import('./pages/NewLanding'))
+const DesignPage = lazy(() => import('./pages/DesignPage'))
 const Create = lazySitePage(() => import('./pages/Create'))
 const Preview = lazySitePage(() => import('./pages/Preview'))
 const PublicInvite = lazySitePage(() => import('./pages/PublicInvite'))
@@ -40,6 +41,8 @@ const RoyalHinduPreview = lazy(() => import('./pages/RoyalHinduPreview'))
 const SantoriniBluePreview = lazy(() => import('./pages/SantoriniBluePreview'))
 const Darwaza = lazy(() => import('./pages/darwaza/Darwaza'))
 const CrimsonScroll = lazy(() => import('./pages/crimson-scroll/CrimsonScroll'))
+const WisteriaGarden = lazy(() => import('./pages/wisteria-garden/WisteriaGarden'))
+const WisteriaNikah = lazy(() => import('./pages/wisteria-nikah/WisteriaNikah'))
 // Testing templates
 const MaroonLetter = lazySitePage(() => import('./pages/MaroonLetter'))
 const EmeraldParchment = lazySitePage(() => import('./pages/EmeraldParchment'))
@@ -121,7 +124,7 @@ export default function App() {
   const { pathname } = useLocation()
   const invitationRoute = pathname === '/client/live-preview' || (
     pathname !== '/' &&
-    !/^\/(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy|new-landing|tmp-landing|embed)(?:\/|$)/.test(pathname) &&
+    !/^\/(?:client|admin|login|account|dashboard|create|newDesign|testing567|edits|privacy|new-landing|tmp-landing|embed|designs)(?:\/|$)/.test(pathname) &&
     !/^\/(?:test-)?\d+-[A-Za-z0-9_-]{16}\/?$/.test(pathname)
   )
   // Store previews must reach the shared renderer on the same origin so they
@@ -140,6 +143,7 @@ export default function App() {
       <Route path="/" element={<NewLanding />} />
       <Route path="/embed/templates" element={<EmbedTemplates />} />
       <Route path="/new-landing" element={<NewLanding />} />
+      <Route path="/designs/:slug" element={<DesignPage />} />
       <Route path="/tmp-landing" element={<Landing />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/login" element={<Login />} />
@@ -180,6 +184,8 @@ export default function App() {
       <Route path="/santorini-blue" element={<SantoriniBluePreview />} />
       <Route path="/darwaza" element={<Darwaza />} />
       <Route path="/crimson-scroll" element={<CrimsonScroll />} />
+      <Route path="/wisteria-garden" element={<WisteriaGarden />} />
+      <Route path="/wisteria-nikah" element={<WisteriaNikah />} />
       {/* Testing templates */}
       <Route path="/maroon-letter" element={<MaroonLetter />} />
       <Route path="/emerald-parchment" element={<EmeraldParchment />} />

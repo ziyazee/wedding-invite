@@ -121,6 +121,14 @@
 .nl-nav nav button:hover::after { transform: scaleX(1); }
 .nl-nav-end { display: flex; align-items: center; gap: 22px; }
 .nl-nav-login { font-size: 14.5px; color: var(--text-soft); }
+.nl-hang { position: absolute; z-index: 2; top: -11px; right: 30px; width: 88px; padding-top: 9px; filter: drop-shadow(0 12px 14px rgba(16, 2, 8, .5)); transform-origin: 50% 0; }
+.nl-hang-roll { position: absolute; z-index: 1; top: 0; left: -3px; right: -3px; height: 17px; border-radius: 9px 9px 4px 4px / 9px 9px 4px 4px; background: linear-gradient(180deg, #6f4a14 0%, #c99a45 30%, #f6dc98 52%, #b98a3a 78%, #5e3d10 100%); box-shadow: 0 3px 5px rgba(30, 6, 14, .45), inset 0 1px 0 rgba(255, 240, 200, .35); }
+.nl-hang-body { --lx: 42%; position: relative; display: grid; justify-items: center; overflow: hidden; padding: 20px 0 30px; background: linear-gradient(rgba(40, 8, 20, .5), transparent 22px), linear-gradient(90deg, #9c6f26, #e2b964 calc(var(--lx) - 24%), #fff0c4 var(--lx), #e3b964 calc(var(--lx) + 22%), #9a6c24); clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 90%, 0% 100%); transform-origin: 50% 0; color: #3b0c22; }
+.nl-hang-body::before { content: ''; position: absolute; inset: 0 5px 17px; border: 1px solid rgba(59, 12, 34, .28); border-top: 0; pointer-events: none; }
+.nl-hang-shine { position: absolute; inset: 0; background: linear-gradient(170deg, transparent 30%, rgba(255, 251, 232, .75) 50%, transparent 70%); translate: 0 -110%; mix-blend-mode: soft-light; pointer-events: none; }
+.nl-hang-body small { position: relative; padding-left: .22em; font-size: 9.5px; font-weight: 600; letter-spacing: .22em; line-height: 1.6; text-transform: uppercase; }
+.nl-hang-body i { position: relative; width: 5px; height: 5px; margin: 9px 0 8px; background: #3b0c22; rotate: 45deg; }
+.nl-hang-body b { position: relative; font-family: var(--display); font-size: 16px; font-style: italic; font-weight: 600; line-height: 1; }
 .nl-nav-login:hover { color: var(--text); }
 
 /* Hero: a studio sweep in deep rose, a foldable phone above a rose-gold stand */
@@ -215,7 +223,7 @@
 .nl-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-top: 34px; }
 
 /* Launch offer: a badge in the hero and a price block in the closing card. */
-.nl-promo { position: relative; display: block; width: min(100%, 480px); margin-top: 38px; padding: 2px; border-radius: 24px; isolation: isolate; color: var(--text); text-decoration: none; box-shadow: 0 24px 60px -18px rgba(224, 124, 152, .55); }
+.nl-promo { position: relative; display: block; width: min(100%, 452px); margin-top: 38px; padding: 2px; border-radius: 24px; isolation: isolate; color: var(--text); text-decoration: none; box-shadow: 0 24px 60px -18px rgba(224, 124, 152, .55); }
 .nl-promo-frame { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; }
 .nl-promo-frame::before { content: ''; position: absolute; inset: -80%; background: conic-gradient(from 0deg, #ffd7e1, #e07c98, #f3cf7a, #fff1f4, #e07c98, #ffd7e1); animation: nl-promo-spin 4s linear infinite; }
 .nl-promo-body { position: relative; display: grid; gap: 8px; padding: 22px 24px 20px; overflow: hidden; border-radius: 22px; background: radial-gradient(130% 150% at 0% 0%, #7d2546 0%, #4b112b 55%, #2a0817 100%); }
@@ -229,24 +237,9 @@
 .nl-promo-amount s::after { content: ''; position: absolute; left: -4%; top: 52%; width: 108%; height: 3px; border-radius: 3px; background: #ff7d9c; rotate: -10deg; transform-origin: left; scale: 0 1; animation: nl-promo-strike .6s cubic-bezier(.6, 0, .3, 1) 2.4s forwards; }
 .nl-promo-amount b { font-family: var(--display); font-size: clamp(64px, 6.4vw, 92px); font-weight: 500; line-height: .9; background: linear-gradient(120deg, #fff6f8, #f5c9d2 45%, #ffcf8a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(245, 201, 210, .45)); }
 .nl-promo-note { font-size: 13px; color: var(--text-soft); }
-.nl-promo-claim { display: grid; gap: 8px; margin-top: 6px; padding-right: 64px; }
-.nl-promo-claim b { display: grid; gap: 2px; font-weight: 500; }
-.nl-promo-claim small { font-size: 13px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 228, 236, .78); }
-.nl-promo-claim b > span { display: flex; align-items: baseline; gap: 14px; font-family: var(--display); font-size: clamp(30px, 2.7vw, 38px); line-height: 1; color: #fff1f4; }
-.nl-promo-claim em { padding-right: .06em; font-size: clamp(68px, 6vw, 88px); font-style: italic; font-weight: 600; line-height: .95; background: linear-gradient(115deg, #fff3c9 0%, #ffd77a 35%, #e9a947 70%, #ffe3a0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(255, 200, 110, .4)); }
-.nl-promo-claim > span { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 500; color: #f3d48a; }
-.nl-promo-claim svg { flex: none; width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: #f3d48a; color: #3b0c22; stroke-width: 2.6; }
-.nl-promo .nl-promo-amount { align-items: center; gap: 14px; margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(245, 201, 210, .16); }
-.nl-promo .nl-promo-amount s { font-size: clamp(18px, 1.5vw, 22px); }
-.nl-promo .nl-promo-amount b { font-size: clamp(42px, 3.8vw, 54px); }
-.nl-promo-amount .nl-promo-note { line-height: 1.45; }
-.nl-promo-free { display: inline-flex; justify-self: start; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 20px 8px 8px; border-radius: 999px; background: rgba(243, 212, 138, .14); box-shadow: inset 0 0 0 1.5px rgba(243, 212, 138, .5); color: #f3d48a; font-size: 17px; font-weight: 500; letter-spacing: .02em; }
-.nl-promo-free svg { width: 24px; height: 24px; padding: 3px; border-radius: 50%; background: #f3d48a; color: #3b0c22; stroke-width: 2.6; }
+.nl-promo-free { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 16px; border-top: 1px solid; border-image: linear-gradient(90deg, rgba(243, 212, 138, .55), rgba(243, 212, 138, .08)) 1; color: #f3d48a; font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.nl-promo-free svg { flex: none; width: 24px; height: 24px; padding: 5px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(243, 212, 138, .6); stroke-width: 2; }
 .nl-catalog-offer .nl-promo-free { justify-self: center; }
-.nl-promo-free { padding: 9px 20px 9px 10px; border-radius: 18px; }
-.nl-promo-free > span { display: grid; gap: 1px; text-align: left; font-size: 13.5px; font-weight: 400; line-height: 1.35; letter-spacing: .01em; color: rgba(243, 212, 138, .85); }
-.nl-promo-free b { font-size: 16.5px; font-weight: 500; color: #f3d48a; }
-.nl-hero-free { display: none; }
 .nl-promo-stamp { position: absolute; top: -36px; right: -24px; display: grid; place-items: center; width: 124px; aspect-ratio: 1; overflow: hidden; border-radius: 50%; filter: drop-shadow(0 14px 20px rgba(20, 4, 10, .6)) drop-shadow(0 0 18px rgba(243, 200, 110, .28)); }
 .nl-promo-stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .nl-promo-orbit { transform-box: view-box; transform-origin: 50% 50%; animation: nl-promo-spin 22s linear infinite; }
@@ -564,14 +557,7 @@
 .nl-catalog-card .nl-catalog-sheet { top: 8%; left: 51%; width: 32%; }
 .nl-catalog-card .nl-catalog-handset { top: 19%; left: 17%; width: 36%; }
 .nl-catalog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 18px; }
-.nl-catalog-price + .nl-catalog-actions, .nl-catalog-free + .nl-catalog-actions { margin-top: 0; }
-.nl-catalog-free { margin-top: auto; padding-top: 14px; }
-.nl-catalog-free .nl-promo-free { display: flex; margin: 0; padding: 0; gap: 9px; border-radius: 0; background: none; box-shadow: none; }
-.nl-catalog-free .nl-promo-free svg { width: 20px; height: 20px; }
-.nl-catalog-free .nl-promo-free > span { font-size: 11.5px; }
-.nl-catalog-free .nl-promo-free b { font-size: 13.5px; }
-.nl-catalog-free + .nl-catalog-price { margin-top: 0; padding-top: 6px; padding-left: 29px; }
-.nl-catalog-free + .nl-catalog-price span { padding: 0 0 0 10px; border-radius: 0; background: none; box-shadow: inset 1px 0 0 rgba(243, 212, 138, .35); font-size: 10.5px; letter-spacing: .14em; }
+.nl-catalog-price + .nl-catalog-actions { margin-top: 0; }
 .nl-catalog-actions > * { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 0 12px; border-radius: 999px; font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: background .3s, color .3s, box-shadow .3s; }
 .nl-catalog-actions svg { flex: none; width: 17px; height: 17px; }
 .nl-catalog-actions button { box-shadow: inset 0 0 0 1px rgba(245, 201, 210, .45); color: var(--text); }
@@ -580,9 +566,9 @@
 .nl-catalog-actions a:hover { background: #fff0f3; }
 .nl-catalog-actions a svg, .nl-modal-full-bar svg { color: #1da851; }
 .nl-catalog-price { display: flex; align-items: baseline; gap: 10px; margin-top: auto; padding-top: 10px; }
-.nl-catalog-price s { font-size: 12.5px; color: var(--text-faint); text-decoration-color: #ff7d9c; text-decoration-thickness: 1.5px; }
-.nl-catalog-price b { font-family: var(--display); font-size: 19px; font-weight: 600; line-height: 1; color: #f3d48a; font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
-.nl-catalog-price span { align-self: center; padding: 3px 9px; border-radius: 999px; background: rgba(243, 212, 138, .12); box-shadow: inset 0 0 0 1px rgba(243, 212, 138, .35); color: #f3d48a; font-size: 9.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.nl-catalog-price s { font-size: 14px; color: var(--text-faint); text-decoration-color: #ff7d9c; text-decoration-thickness: 1.5px; }
+.nl-catalog-price b { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1; color: #f3d48a; font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
+.nl-catalog-price span { align-self: center; padding: 3px 9px; border-radius: 999px; background: rgba(243, 212, 138, .12); box-shadow: inset 0 0 0 1px rgba(243, 212, 138, .35); color: #f3d48a; font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
 .nl-catalog-empty { display: grid; justify-items: center; gap: 16px; padding: 40px 0; font-family: var(--display); font-size: 22px; font-style: italic; text-align: center; color: var(--text-soft); }
 .nl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .nl-chips button { padding: 10px 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 220, 230, .28); font-size: 14px; color: var(--text-soft); transition: background .3s, color .3s, box-shadow .3s; }
@@ -847,8 +833,7 @@
 }
 
 @media (max-width: 900px) {
-  .nl-nav { height: 66px; }
-  .nl-nav-login { display: none; }
+  .nl-nav { height: 66px; }  .nl-nav-login { display: none; }
 
   .nl-hero { flex-direction: column; align-items: center; justify-content: flex-start; height: auto; min-height: 100svh; padding: 100px var(--gutter) calc(117vw + 24px); text-align: center; }
   .nl-scene { inset: auto auto -44vw calc(50% - 208vw); width: 320vw; aspect-ratio: 16 / 9; transform-origin: 65% 60%; }
@@ -866,11 +851,6 @@
   .nl-hero-lede { margin: 16px auto 0; font-size: 16px; line-height: 1.6; }
   .nl-hero-actions { flex-direction: column; justify-content: center; gap: 4px; margin-top: 24px; }
   .nl-hero-trust { display: none; }
-  .nl-hero .nl-hero-free { display: inline-flex; margin-top: 16px; padding: 7px 16px 7px 8px; gap: 9px; }
-  .nl-hero-free svg { width: 20px; height: 20px; }
-  .nl-hero-free > span { font-size: 12px; }
-  .nl-hero-free b { font-size: 14px; }
-
   .nl-story-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 10px; padding: 80px var(--gutter) 16px; }
   .nl-story-copy { justify-self: stretch; max-width: none; text-align: center; }
   .nl-story-copy h2 { font-size: clamp(28px, 7vw, 40px); }

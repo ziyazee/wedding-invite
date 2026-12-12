@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=Jost:wght@400;500;600&display=swap');
+
+.wisteria-garden {
+  --wk-script: 'Corinthia', 'Cormorant Garamond', cursive;
+  --wk-head: 'Cormorant Garamond', Georgia, serif;
+  --wk-body: 'Cormorant Garamond', Georgia, serif;
+  --wk-eyebrow-font: 'Marcellus', 'Cormorant Garamond', serif;
+  --wk-ui: 'Jost', system-ui, sans-serif;
+
+  --wk-backdrop: #2c2238;
+  --wk-backdrop-art: radial-gradient(60% 50% at 30% 20%, #6b5590, transparent), radial-gradient(50% 50% at 75% 80%, #4d6a52, transparent);
+  --wk-page: #f7f2ea;
+  --wk-ink: #33253f;
+  --wk-ink-soft: #66577a;
+  --wk-accent: #7b5ea7;
+  --wk-gold: #b8914f;
+  --wk-on-gold: #2a1d33;
+
+  --wk-door-light: rgba(255, 244, 222, 0.95);
+  --wk-seal-ink: #4a3463;
+  --wk-seal-y: 54%;
+
+  --wk-hero-bg: #efe6da;
+  --wk-hero-ink: #3e2b55;
+  --wk-hero-soft: #6d5a86;
+  --wk-hero-glow: 0 0 18px rgba(255, 250, 240, 0.9), 0 0 2px rgba(255, 255, 255, 0.8);
+  --wk-hero-copy-y: 55%;
+  --wk-hero-copy-w: 56%;
+  --wk-light-blend: soft-light;
+  --wk-light-a: rgba(255, 236, 190, 0.95);
+  --wk-light-b: rgba(214, 190, 255, 0.85);
+  --wk-ray: rgba(255, 245, 220, 0.55);
+  --wk-cue: #6d5a86;
+
+  --wk-hand: #1f2443;
+  --wk-hand-edge: #0d1022;
+  --wk-hand-sec: #a8475c;
+  --wk-band: radial-gradient(120% 70% at 50% 0%, #4a3566 0%, #2f2142 60%, #251a35 100%);
+  --wk-band-ink: #f6eedf;
+  --wk-band-soft: #d5c7e6;
+  --wk-band-accent: #e3c88f;
+  --wk-band-line: rgba(227, 200, 143, 0.4);
+  --wk-scratch-bg: radial-gradient(circle at 50% 40%, #fffaf2, #efe3f6);
+  --wk-scratch-ink: #3e2b55;
+
+  --wk-line: #9b7fc4;
+  --wk-line-track: rgba(123, 94, 167, 0.35);
+  --wk-icon-glow: rgba(255, 238, 200, 0.95);
+  --wk-panel:
+    radial-gradient(120% 60% at 50% 0%, rgba(214, 196, 240, 0.35), transparent 70%),
+    linear-gradient(180deg, #fffdf8 0%, #f8f2f7 100%);
+  --wk-panel-rim: #fbf7f1;
+  --wk-gold-soft: rgba(184, 145, 79, 0.45);
+  --wk-strip: repeating-linear-gradient(180deg, #e2d3f0 0 18px, #b8914f 18px 19px, #fbf6ee 19px 33px, #b8914f 33px 34px, #c8b2e2 34px 50px, #b8914f 50px 51px, #dfe8d8 51px 63px, #b8914f 63px 64px);
+  --wk-day-stroke: rgba(123, 94, 167, 0.22);
+
+  --wk-btn-bg: #5d4482;
+  --wk-btn-ink: #fbf6ee;
+  --wk-field: rgba(255, 255, 255, 0.08);
+  --wk-field-edge: rgba(227, 200, 143, 0.35);
+  --wk-focus: rgba(227, 200, 143, 0.25);
+  --wk-error: #ffb4b4;
+  --wk-music-bg: rgba(47, 33, 66, 0.9);
+
+  --wk-floret: #b59ad8;
+  --wk-floret-eye: #f1d48f;
+}
+
+.wisteria-garden .wk-hero-name {
+  font-weight: 700;
+  font-size: clamp(3.4rem, 17vw, 4.8rem);
+}
+
+.wisteria-garden .wk-ev-title,
+.wisteria-garden .wk-family-name,
+.wisteria-garden .wk-closing-names {
+  font-weight: 700;
+}
+
+.wisteria-garden .wk-countdown {
+  background: linear-gradient(180deg, #efe6da 0%, var(--wk-page) 30%);
+}
+
+.wisteria-garden .wk-countdown .wk-vine-top {
+  position: relative;
+  margin-bottom: -42px;
+}
+
+.wisteria-garden .wk-countdown-copy {
+  margin-top: 34px;
+}
+
+.wisteria-garden .wk-ornament {
+  top: 40px;
+  width: 30%;
+  max-width: 150px;
+}
+
+.wisteria-garden .wk-float-late {
+  animation-delay: -3s;
+}
+
+.wisteria-garden .wk-vine-end {
+  margin-top: 30px;
+}
+
+.wisteria-garden .wk-programme {
+  background:
+    radial-gradient(90% 40% at 50% 0%, rgba(184, 164, 208, 0.25), transparent 70%),
+    var(--wk-page);
+}
+
+.wisteria-garden .wk-soft {
+  background: linear-gradient(180deg, var(--wk-page), #f0e7f3 50%, var(--wk-page));
+}
+
+.wisteria-garden .wk-closing {
+  padding-bottom: 40px;
+}
