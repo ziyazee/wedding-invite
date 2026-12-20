@@ -85,9 +85,9 @@
 .d18-event-date strong{flex-shrink:0;font-size:46px;line-height:1;font-weight:400;border-right:1px solid #b98a45;padding-right:15px}
 .d18-main-event .d18-event-date{color:#fff5d9}
 .d18-main-event .d18-event-date strong{border-color:#fff5e577}
-.d18-event-date span{font-size:14px}
+.d18-event-date span{font-size:17px}
 .d18-event-date>span{display:flex;flex-direction:column;gap:5px;line-height:1.4}
-.d18-event-date small{display:block;font-size:11px;margin-top:0}
+.d18-event-date small{display:block;font-size:17px;margin-top:0}
 .d18-event h4{font-size:21px;font-weight:500;line-height:1.3;margin:0 0 4px;color:#812d29;text-wrap:balance}
 .d18-address{font-size:15px;line-height:1.5;margin:0;color:#886e55;text-wrap:balance}
 .d18-main-event h3,.d18-main-event h4,.d18-main-event .d18-address{color:#fff5d9}
@@ -120,7 +120,7 @@
 @keyframes d18-hero-fade-up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 @keyframes d18-end-fade{from{opacity:0;translate:0 25px}to{opacity:1;translate:0 0}}
 @media(max-width:600px){.d18-event{padding:64px 0 70px}}
-@media(max-width:430px){.d18-intro,.d18-countdown,.d18-notes,.d18-footer{padding-inline:19%}.d18-events{padding-inline:6%}.d18-event-copy{width:68%}.d18-event h3{font-size:32px}.d18-event-date{gap:11px}.d18-event-date span{font-size:12px}.d18-counts{gap:4px}.d18-counts strong{font-size:30px}.d18-counts span{letter-spacing:1px;font-size:7px}.d18-message,.d18-intro>p:not(.d18-kicker),.d18-notes>p:not(.d18-kicker){font-size:17px}}
+@media(max-width:430px){.d18-intro,.d18-countdown,.d18-notes,.d18-footer{padding-inline:19%}.d18-events{padding-inline:6%}.d18-event-copy{width:68%}.d18-event h3{font-size:32px}.d18-event-date{gap:11px}.d18-event-date span{font-size:15px}.d18-event-date small{font-size:15px}.d18-counts{gap:4px}.d18-counts strong{font-size:30px}.d18-counts span{letter-spacing:1px;font-size:7px}.d18-message,.d18-intro>p:not(.d18-kicker),.d18-notes>p:not(.d18-kicker){font-size:17px}}
 @media(prefers-reduced-motion:reduce){.d18-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.d18-reveal,.d18-reveal.d18-reveal-pending{opacity:1;transform:none}}
 
 /* Keep button proportions relative to the invitation, including phone previews. */
