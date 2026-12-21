@@ -357,6 +357,13 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
   }, []);
 
   const nikah = details.events.find(e => /nikah|nikkah|wedding/i.test(e.title)) ?? details.events[1];
+  const firstPerson = details.brideFirst
+    ? { key: "bride", label: "Bride", name: details.bride, family: details.brideFamily }
+    : { key: "groom", label: "Groom", name: details.groom, family: details.groomFamily };
+  const secondPerson = details.brideFirst
+    ? { key: "groom", label: "Groom", name: details.groom, family: details.groomFamily }
+    : { key: "bride", label: "Bride", name: details.bride, family: details.brideFamily };
+  const coupleNames = `${firstPerson.name} & ${secondPerson.name}`;
 
   async function submitRsvp(e: React.FormEvent) {
     e.preventDefault();
@@ -407,30 +414,28 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
           {musicPlaying ? "Ⅱ" : "♫"}
         </button>
         {showEnding && <div className="tajmahal-template__ending-copy" aria-live="polite">
-          <p className="tajmahal-template__ending-name" data-invite-text="t17.ending.groom" data-invite-label="Groom name">{edited("t17.ending.groom", details.groom)}</p>
+          <p className="tajmahal-template__ending-name" data-invite-text={`t17.ending.${firstPerson.key}`} data-invite-label={`${firstPerson.label} name`}>{edited(`t17.ending.${firstPerson.key}`, firstPerson.name)}</p>
           <span className="tajmahal-template__ending-weds" data-invite-text="t17.ending.weds" data-invite-label="Weds text">{edited("t17.ending.weds", "Weds")}</span>
-          <p className="tajmahal-template__ending-name" data-invite-text="t17.ending.bride" data-invite-label="Bride name">{edited("t17.ending.bride", details.bride)}</p>
+          <p className="tajmahal-template__ending-name" data-invite-text={`t17.ending.${secondPerson.key}`} data-invite-label={`${secondPerson.label} name`}>{edited(`t17.ending.${secondPerson.key}`, secondPerson.name)}</p>
           {details.date && <p className="tajmahal-template__ending-detail" data-invite-text="t17.ending.date" data-invite-label="Wedding date">{edited("t17.ending.date", formatDate(details.date))}</p>}
         </div>}
       </section>
       <section className="tajmahal-template__families-page" data-invite-section="t17.families" aria-labelledby="tajmahal-families-title">
         <p className="tajmahal-template__eyebrow" data-invite-text="t17.families.heading" data-invite-label="Family heading">{edited("t17.families.heading", "Together with our families")}</p>
-        <span className="tajmahal-template__ornament" aria-hidden="true">──── ❀ ────</span>
-        <h1 id="tajmahal-families-title" className="tajmahal-template__families-heading" data-invite-text="t17.families.groom" data-invite-label="Groom name">{edited("t17.families.groom", details.groom)}</h1>
+        <span className="tajmahal-template__ornament tajmahal-template__ornament--spacer" aria-hidden="true">──── ❀ ────</span>
+        <h1 id="tajmahal-families-title" className="tajmahal-template__families-heading" data-invite-text={`t17.families.${firstPerson.key}`} data-invite-label={`${firstPerson.label} name`}>{edited(`t17.families.${firstPerson.key}`, firstPerson.name)}</h1>
         <div className="tajmahal-template__family-grid">
           <div className="tajmahal-template__family">
-            <span className="tajmahal-template__ornament tajmahal-template__ornament--small" aria-hidden="true">──── ❀ ────</span>
-            {details.groomFamily.trim() && <p data-invite-text="t17.families.groom-family" data-invite-label="Groom family">{edited("t17.families.groom-family", details.groomFamily)}</p>}
+            {firstPerson.family.trim() && <p data-invite-text={`t17.families.${firstPerson.key}-family`} data-invite-label={`${firstPerson.label} family`}>{edited(`t17.families.${firstPerson.key}-family`, firstPerson.family)}</p>}
           </div>
           <div className="tajmahal-template__family">
-            <h2 data-invite-text="t17.families.bride" data-invite-label="Bride name">{edited("t17.families.bride", details.bride)}</h2>
             <span className="tajmahal-template__ornament tajmahal-template__ornament--small" aria-hidden="true">──── ❀ ────</span>
-            {details.brideFamily.trim() && <p data-invite-text="t17.families.bride-family" data-invite-label="Bride family">{edited("t17.families.bride-family", details.brideFamily)}</p>}
+            <h2 data-invite-text={`t17.families.${secondPerson.key}`} data-invite-label={`${secondPerson.label} name`}>{edited(`t17.families.${secondPerson.key}`, secondPerson.name)}</h2>
+            {secondPerson.family.trim() && <p data-invite-text={`t17.families.${secondPerson.key}-family`} data-invite-label={`${secondPerson.label} family`}>{edited(`t17.families.${secondPerson.key}-family`, secondPerson.family)}</p>}
           </div>
         </div>
-        <span className="tajmahal-template__ornament" aria-hidden="true">──── ❀ ────</span>
         <p className="tajmahal-template__family-message" data-invite-text="t17.families.message" data-invite-label="Invitation message">{edited("t17.families.message", details.message)}</p>
-        <span className="tajmahal-template__ornament" aria-hidden="true">──── ❀ ────</span>
+        <span className="tajmahal-template__ornament tajmahal-template__ornament--spacer" aria-hidden="true">──── ❀ ────</span>
       </section>
       <section ref={countdownPageRef} className="tajmahal-template__countdown-page" data-invite-section="t17.countdown" aria-label="Wedding countdown">
         <div className="tajmahal-template__countdown-canvas">
@@ -485,7 +490,7 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
                   {(event.map || event.venue || event.address) && <a href={mapURL(event.venue, event.address, event.map)} target="_blank" rel="noreferrer" aria-label={`Directions to ${event.title}`}>
                     <span {...field("directions", "Directions label")}>{text("directions", "Directions")}</span>
                   </a>}
-                  {event.date && <button type="button" onClick={() => downloadCalendar(event, details.offset, `${details.groom} & ${details.bride}`)} aria-label={`Save the date for ${event.title}`}>
+                  {event.date && <button type="button" onClick={() => downloadCalendar(event, details.offset, coupleNames)} aria-label={`Save the date for ${event.title}`}>
                     <span {...field("calendar", "Save the date label")}>{text("calendar", "Save the date")}</span> <span aria-hidden="true">+</span>
                   </button>}
                 </div>
@@ -536,7 +541,7 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
         <div className="tajmahal-template__seventh-canvas">
           <video ref={seventhVideoRef} className="tajmahal-template__seventh-image" src="/templates/tajmahal/assets/7.mp4" poster="/templates/tajmahal/assets/7.webp" preload="metadata" loop muted playsInline controls={false} aria-hidden="true" />
           <div className="tajmahal-template__wishes-content">
-            <p className="tajmahal-template__footer-names" data-invite-text="t17.footer.names" data-invite-label="Couple names">{edited("t17.footer.names", `${details.groom} & ${details.bride}`)}</p>
+            <p className="tajmahal-template__footer-names" data-invite-text="t17.footer.names" data-invite-label="Couple names">{edited("t17.footer.names", coupleNames)}</p>
             {details.date && <p className="tajmahal-template__footer-date" data-invite-text="t17.footer.date" data-invite-label="Wedding date">{edited("t17.footer.date", formatDate(details.date))}</p>}
           </div>
           <img ref={seventhCoupleRef} className="tajmahal-template__seventh-couple" src="/templates/tajmahal/assets/7-couple.webp" alt="" aria-hidden="true" draggable={false} />

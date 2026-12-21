@@ -9,6 +9,10 @@
   font-family: system-ui, -apple-system, sans-serif;
 }
 
+.designed-by-seal {
+  display: none;
+}
+
 .designed-by-label {
   font-size: 11px;
   letter-spacing: 0.04em;

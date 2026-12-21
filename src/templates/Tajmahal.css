@@ -130,7 +130,7 @@
 
 .tajmahal-template__ending-name {
   margin: 0;
-  font-size: clamp(2rem, 9vw, 4.5rem);
+  font-size: clamp(1.1rem, 3.75vw, 1.55rem);
   line-height: 1;
 }
 
@@ -192,7 +192,7 @@
 .tajmahal-template__families-heading {
   margin: 0;
   color: #fff8ef;
-  font-size: clamp(2.2rem, 8vw, 3.4rem);
+  font-size: clamp(1.1rem, 3.75vw, 1.55rem);
   font-weight: 500;
   line-height: 1.05;
 }
@@ -206,22 +206,30 @@
 
 .tajmahal-template__ornament--small {
   display: block;
-  margin: 0.1rem 0 0.45rem;
+  margin: 0;
   font-size: 0.9rem;
 }
 
-.tajmahal-template__family-grid {
+.tajmahal-template__ornament--spacer {
+  visibility: hidden;
+}
+
+.tajmahal-template__family-grid,
+.tajmahal-template__family {
   display: flex;
-  width: min(100%, 600px);
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.8rem, 2vh, 1.2rem);
+  gap: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+.tajmahal-template__family-grid {
+  width: min(100%, 600px);
 }
 
 .tajmahal-template__family h2 {
   margin: 0;
   color: #fff8ef;
-  font-size: clamp(2.1rem, 7vw, 3rem);
+  font-size: clamp(1.1rem, 3.75vw, 1.55rem);
   font-weight: 400;
   line-height: 1.05;
 }
@@ -1089,9 +1097,9 @@
 
 /* Saved defaults from public/edits/17.json */
 .tajmahal-template [data-invite-text="t17.families.heading"] { font-size: 16px; }
-.tajmahal-template [data-invite-text="t17.families.groom"] { font-size: 28px; }
+.tajmahal-template [data-invite-text="t17.families.groom"] { font-size: 22px; }
 .tajmahal-template [data-invite-text="t17.families.groom-family"] { font-size: 14px; }
-.tajmahal-template [data-invite-text="t17.families.bride"] { font-size: 29px; }
+.tajmahal-template [data-invite-text="t17.families.bride"] { font-size: 22px; }
 .tajmahal-template [data-invite-text="t17.families.bride-family"] { font-size: 13px; translate: 0 0.651794713dvh; }
 .tajmahal-template [data-invite-text="t17.families.message"] { font-size: 10px; }
 .tajmahal-template .tajmahal-template__families-page.is-visible [data-invite-text="t17.families.message"] {

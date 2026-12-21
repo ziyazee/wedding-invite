@@ -31,3 +31,6 @@ dist-ssr
 
 # Unused template assets
 public/unused/
+
+# Rendered social reels
+reels/

@@ -35,6 +35,7 @@
 .d18-script{color:#723229}
 .d18-intro h2,.d18-section-heading h2,.d18-countdown h2,.d18-footer h2{font-size:clamp(39px,8vw,56px);line-height:1.15;margin:18px 0}
 .d18-message,.d18-intro>p:not(.d18-kicker),.d18-notes>p:not(.d18-kicker){font-size:19px;line-height:1.8;color:#684c3c}
+.d18-intro>:is(.d18-message,.d18-message+p)[data-invite-custom-content]:not(#invite-custom-content-priority){white-space:pre-line!important;overflow-wrap:anywhere!important}
 .d18-families{display:grid;gap:28px;margin:36px auto;font-size:17px}
 .d18-families p{margin:0;line-height:1.7}
 .d18-families p small{display:block;font:11px Georgia,serif;letter-spacing:2px;color:#a4703c;margin-bottom:12px}
@@ -186,3 +187,14 @@
 }
 .d18-enter::before { content: none; }
 .d18-enter img { display: block; width: 100%; height: auto; pointer-events: none; }
+
+/* The shared "Invitation by" footer renders after .d18-page, outside its custom properties. */
+body:has(.d18-page) .designed-by-footer { gap: 14px; max-width: 720px; margin: 0 auto; padding: 14px 16px; background: radial-gradient(ellipse at 50% 0%, #7a2a26 0%, #561b19 60%, #431412 100%); border-top: 1px solid #d4af6a; box-shadow: inset 0 1px 0 #f3d9a055; font-family: 'Cormorant Garamond', Georgia, serif; }
+body:has(.d18-page) :is(.designed-by-label, .designed-by-name) { background: linear-gradient(180deg, #fff3d1 0%, #e8c77f 50%, #b98a45 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; white-space: nowrap; }
+body:has(.d18-page) .designed-by-label { font-size: 10px; font-weight: 600; letter-spacing: .34em; }
+body:has(.d18-page) .designed-by-footer::before { content: ''; order: 1; width: 5px; height: 5px; background: #e8c77f; transform: rotate(45deg); box-shadow: 0 0 6px #f3d9a088; }
+body:has(.d18-page) .designed-by-footer > :not(.designed-by-label) { order: 2; }
+body:has(.d18-page) .designed-by-name { font-size: 16px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1; }
+body:has(.d18-page) .designed-by-logo { display: block; box-sizing: content-box; max-height: 18px; max-width: 110px; padding: 2px 8px; background: #f6ead3; border-radius: 999px; box-shadow: 0 0 0 1px #d4af6a; opacity: 1; }
+body:has(.d18-page) .designed-by-logo-link { display: inline-flex; transition: opacity .25s ease; }
+body:has(.d18-page) .designed-by-logo-link:hover { opacity: .75; }
