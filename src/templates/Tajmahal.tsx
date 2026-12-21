@@ -304,6 +304,10 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
       if (Math.abs(accDelta) < THRESHOLD) return;
       const dir = accDelta > 0 ? 1 : -1;
       accDelta = 0;
+      goToPage(dir);
+    };
+
+    const goToPage = (dir: 1 | -1) => {
       const pages = Array.from(scroller.querySelectorAll<HTMLElement>(selector));
       const top = scroller.scrollTop;
       let target: number | null = null;
@@ -315,13 +319,39 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
       if (target !== null) animateTo(target);
     };
 
+    let touchStartY: number | null = null;
+    const isFormControl = (target: EventTarget | null) =>
+      target instanceof Element && !!target.closest("input,textarea,select");
+
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches.length === 1 && !isFormControl(e.target) ? e.touches[0].clientY : null;
+    };
+
     const onTouchMove = (e: TouchEvent) => {
-      if (!videoFinished.current && scroller.scrollTop < 10) e.preventDefault();
+      if (!videoFinished.current && scroller.scrollTop < 10) { e.preventDefault(); return; }
+      if (touchStartY !== null && e.touches.length === 1) e.preventDefault();
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (touchStartY === null) return;
+      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      touchStartY = null;
+      if (animating || Math.abs(deltaY) < THRESHOLD) return;
+      if (!videoFinished.current && scroller.scrollTop < 10) return;
+      goToPage(deltaY > 0 ? 1 : -1);
     };
 
     scroller.addEventListener("wheel", onWheel, { passive: false });
+    scroller.addEventListener("touchstart", onTouchStart, { passive: true });
     scroller.addEventListener("touchmove", onTouchMove, { passive: false });
-    return () => { scroller.removeEventListener("wheel", onWheel); scroller.removeEventListener("touchmove", onTouchMove); window.clearTimeout(resetTimer); };
+    scroller.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      scroller.removeEventListener("wheel", onWheel);
+      scroller.removeEventListener("touchstart", onTouchStart);
+      scroller.removeEventListener("touchmove", onTouchMove);
+      scroller.removeEventListener("touchend", onTouchEnd);
+      window.clearTimeout(resetTimer);
+    };
   }, []);
 
   function playOpening(event: MouseEvent<HTMLButtonElement>) {
