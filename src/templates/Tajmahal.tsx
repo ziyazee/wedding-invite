@@ -255,6 +255,54 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
     return () => observer.disconnect();
   }, [details.events]);
 
+  useEffect(() => {
+    const scroller = document.querySelector<HTMLElement>(".tajmahal-template");
+    if (!scroller) return;
+
+    // Native scrolling everywhere; once scrolling stops inside the celebrations,
+    // glide the nearest card to the centre (one card per scroll).
+    let timer = 0;
+    let touching = false;
+    let lastSettled: number | null = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const slideOffsets = () => Array.from(scroller.querySelectorAll<HTMLElement>(".tajmahal-template__celebration-slide"))
+      .map(el => el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop);
+
+    const settle = () => {
+      if (touching) return;
+      const offsets = slideOffsets();
+      if (!offsets.length) return;
+      const top = scroller.scrollTop;
+      const half = scroller.clientHeight / 2;
+      if (top < offsets[0] - half || top > offsets[offsets.length - 1] + half) { lastSettled = null; return; }
+      let index = offsets.reduce((best, offset, i) => Math.abs(offset - top) < Math.abs(offsets[best] - top) ? i : best, 0);
+      if (lastSettled !== null && Math.abs(offsets[index] - lastSettled) < 2) {
+        const moved = top - lastSettled;
+        if (Math.abs(moved) > scroller.clientHeight * 0.12) index = Math.max(0, Math.min(offsets.length - 1, index + Math.sign(moved)));
+      }
+      lastSettled = offsets[index];
+      if (Math.abs(offsets[index] - top) < 2) return;
+      scroller.scrollTo({ top: offsets[index], behavior: reducedMotion ? "auto" : "smooth" });
+    };
+
+    const onScroll = () => { window.clearTimeout(timer); timer = window.setTimeout(settle, 140); };
+    const onTouchStart = () => { touching = true; window.clearTimeout(timer); };
+    const onTouchEnd = () => { touching = false; onScroll(); };
+
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    scroller.addEventListener("touchstart", onTouchStart, { passive: true });
+    scroller.addEventListener("touchend", onTouchEnd, { passive: true });
+    scroller.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      scroller.removeEventListener("scroll", onScroll);
+      scroller.removeEventListener("touchstart", onTouchStart);
+      scroller.removeEventListener("touchend", onTouchEnd);
+      scroller.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, []);
+
   function playOpening(event: MouseEvent<HTMLButtonElement>) {
     event.currentTarget.blur();
     setPromptVisible(false);
