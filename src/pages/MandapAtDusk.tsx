@@ -4,6 +4,7 @@ import { useInvitationDetails } from '../invitations/context'
 import { formatDate, formatTime, mapURL, weddingISO } from '../invitations/model'
 import { invitationExample } from '../invitations/templateData'
 import HeartDateReveal from './HeartDateReveal'
+import StudioColophon from '../invitations/components/StudioColophon'
 import './Design18.css'
 
 const demo = invitationExample(4)!
@@ -227,6 +228,7 @@ export default function Design18() {
         <a href={mapURL(details.venue, details.address, details.map)} target="_blank" rel="noreferrer">{details.venue}</a>
       </footer>
       </div>
+      <StudioColophon details={details} />
       </div>
     </>}
   </main>

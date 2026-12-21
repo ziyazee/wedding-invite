@@ -5,7 +5,7 @@ import { downloadCalendar } from "../invitations/calendar";
 import { invitationExample } from "../invitations/templateData";
 import type { RsvpTarget } from "../invitations/rsvp";
 import { saveOrderRsvp } from "../invitations/rsvp";
-import TajmahalColophon from "./TajmahalColophon";
+import StudioColophon from "../invitations/components/StudioColophon";
 import "./Tajmahal.css";
 
 /** Starter scaffold for the Tajmahal wedding invitation template. */
@@ -460,7 +460,7 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
   }
 
   return (
-    <main className="tajmahal-template">
+    <main className="tajmahal-template" data-colophon-scroller>
       <section className="tajmahal-template__entry" data-invite-section="t17.entry" aria-label="Tajmahal wedding invitation opening video">
         <audio ref={audioRef} src={details.music || '/templates/tajmahal/assets/music.mp3'} loop preload="none" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
         <button className="tajmahal-template__entry-trigger" type="button" onClick={playOpening} aria-label="Tap here to begin the celebration">
@@ -623,7 +623,7 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
           {musicPlaying ? "Ⅱ" : "♫"}
         </button>
       </section>
-      <TajmahalColophon details={details} />
+      <StudioColophon details={details} />
     </main>
   );
 }

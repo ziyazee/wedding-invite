@@ -93,8 +93,8 @@ export default function InvitationRenderer({ details: raw, rsvpTarget }: { detai
   return <InvitationContext.Provider value={details}><Suspense fallback={fallback}>
     <InvitationLoadingBoundary key={details.template}>
     {renderTemplate(details, animatedDetails, rsvpTarget)}
-    {/* Tajmahal, Crimson Scroll and Wisteria templates place the shared footer inside their own scroll column. */}
-    {![17, 30, 31, 32].includes(details.template) && <DesignedByFooter />}
+    {/* Mandap at Dusk and Tajmahal render StudioColophon; Crimson Scroll and Wisteria place the shared footer inside their own scroll column. */}
+    {![4, 17, 30, 31, 32].includes(details.template) && <DesignedByFooter />}
     </InvitationLoadingBoundary>
   </Suspense></InvitationContext.Provider>
 }
