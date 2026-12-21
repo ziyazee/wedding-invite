@@ -106,6 +106,84 @@
   bottom: calc(7.2% - 5px);
 }
 
+.tajmahal-template__seventh-page .tajmahal-template__music--last {
+  bottom: max(calc(7.2% - 5px), calc(env(safe-area-inset-bottom, 0px) + 58px));
+}
+
+.tajmahal-template .designed-by-footer {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  background: radial-gradient(ellipse at 50% 0%, #22335a 0%, #142243 60%, #0b1530 100%);
+  border-top: 1px solid #d4af6a;
+  box-shadow: inset 0 1px 0 #f3d9a055;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.tajmahal-template :is(.designed-by-label, .designed-by-name) {
+  background: linear-gradient(180deg, #fff3d1 0%, #e8c77f 50%, #b98a45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+
+.tajmahal-template .designed-by-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+}
+
+.tajmahal-template .designed-by-footer::before {
+  content: '';
+  order: 1;
+  width: 5px;
+  height: 5px;
+  background: #e8c77f;
+  transform: rotate(45deg);
+  box-shadow: 0 0 6px #f3d9a088;
+}
+
+.tajmahal-template .designed-by-footer > :not(.designed-by-label) {
+  order: 2;
+}
+
+.tajmahal-template .designed-by-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.tajmahal-template .designed-by-logo {
+  display: block;
+  box-sizing: content-box;
+  max-height: 18px;
+  max-width: 110px;
+  padding: 2px 8px;
+  background: #f6ead3;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px #d4af6a;
+  opacity: 1;
+}
+
+.tajmahal-template .designed-by-logo-link {
+  display: inline-flex;
+  transition: opacity 0.25s ease;
+}
+
+.tajmahal-template .designed-by-logo-link:hover {
+  opacity: 0.75;
+}
+
 .tajmahal-template__ending-copy {
   position: absolute;
   z-index: 3;

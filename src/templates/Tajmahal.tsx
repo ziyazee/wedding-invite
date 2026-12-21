@@ -5,6 +5,7 @@ import { downloadCalendar } from "../invitations/calendar";
 import { invitationExample } from "../invitations/templateData";
 import type { RsvpTarget } from "../invitations/rsvp";
 import { saveOrderRsvp } from "../invitations/rsvp";
+import DesignedByFooter from "../invitations/components/DesignedByFooter";
 import "./Tajmahal.css";
 
 /** Starter scaffold for the Tajmahal wedding invitation template. */
@@ -604,6 +605,7 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
         <button className="tajmahal-template__music tajmahal-template__music--last" type="button" aria-label={musicPlaying ? "Pause music" : "Play music"} onClick={toggleMusic}>
           {musicPlaying ? "Ⅱ" : "♫"}
         </button>
+        <DesignedByFooter />
       </section>
     </main>
   );
