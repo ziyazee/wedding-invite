@@ -25,7 +25,6 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
   const seventhCoupleRef = useRef<HTMLImageElement>(null);
   const seventhVideoRef = useRef<HTMLVideoElement>(null);
   const hasStarted = useRef(false);
-  const videoFinished = useRef(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [posterVisible, setPosterVisible] = useState(true);
   const [promptVisible, setPromptVisible] = useState(true);
@@ -256,23 +255,6 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
     return () => observer.disconnect();
   }, [details.events]);
 
-  useEffect(() => {
-    const scroller = document.querySelector<HTMLElement>(".tajmahal-template");
-    if (!scroller) return;
-
-    // Native scrolling throughout; only hold the opening until its video finishes.
-    const holdOpening = (e: Event) => {
-      if (!videoFinished.current && scroller.scrollTop < 10) e.preventDefault();
-    };
-
-    scroller.addEventListener("wheel", holdOpening, { passive: false });
-    scroller.addEventListener("touchmove", holdOpening, { passive: false });
-    return () => {
-      scroller.removeEventListener("wheel", holdOpening);
-      scroller.removeEventListener("touchmove", holdOpening);
-    };
-  }, []);
-
   function playOpening(event: MouseEvent<HTMLButtonElement>) {
     event.currentTarget.blur();
     setPromptVisible(false);
@@ -382,9 +364,9 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
             onPlaying={() => setPosterVisible(false)}
             onTimeUpdate={() => {
               const video = videoRef.current;
-              if (video && video.duration > 0 && video.duration - video.currentTime <= 3) { setShowEnding(true); videoFinished.current = true; }
+              if (video && video.duration > 0 && video.duration - video.currentTime <= 3) setShowEnding(true);
             }}
-            onEnded={() => { setShowEnding(true); videoFinished.current = true; }}
+            onEnded={() => setShowEnding(true)}
             aria-label="Opening video"
           />
           {posterVisible && <img className="tajmahal-template__entry-poster" src="/templates/tajmahal/assets/opening-poster.jpg" alt="" />}
