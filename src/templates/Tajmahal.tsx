@@ -415,6 +415,12 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
     ? { key: "groom", label: "Groom", name: details.groom, family: details.groomFamily }
     : { key: "bride", label: "Bride", name: details.bride, family: details.brideFamily };
   const coupleNames = `${firstPerson.name} & ${secondPerson.name}`;
+  const sortedEvents = details.events
+    .map((event, index) => ({ event, index }))
+    .sort((a, b) => {
+      if (!a.event.date || !b.event.date) return a.event.date ? -1 : b.event.date ? 1 : a.index - b.index;
+      return a.event.date.localeCompare(b.event.date) || (a.event.time || "").localeCompare(b.event.time || "") || a.index - b.index;
+    });
   let revealStep = 0;
   const reveal = () => ({ "--seq": revealStep++ }) as React.CSSProperties;
   const familyLines = (text: string, lines: number) => Array.from({ length: lines }, (_, line) => (
@@ -517,7 +523,7 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
           <img className="tajmahal-template__fourth-image" src="/templates/tajmahal/assets/4.webp" alt="" loading="lazy" />
         </div>
         <div className="tajmahal-template__celebration-stack">
-          {details.events.map((event, index) => {
+          {sortedEvents.map(({ event, index }) => {
             const sectionId = `t17.event-${event.id || `legacy-${index}`}`;
             const field = (name: string, label: string) => ({
               "data-invite-text": `${sectionId}.${name}`,
