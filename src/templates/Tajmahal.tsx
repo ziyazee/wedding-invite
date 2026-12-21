@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { useInvitationDetails } from "../invitations/context";
 import { formatDate, formatTime, mapURL, weddingISO } from "../invitations/model";
 import { downloadCalendar } from "../invitations/calendar";
@@ -35,6 +35,26 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
   const [rsvpMessage, setRsvpMessage] = useState("");
   const [rsvpStatus, setRsvpStatus] = useState("");
   const [rsvpBusy, setRsvpBusy] = useState(false);
+  const firstFamilyRef = useRef<HTMLParagraphElement>(null);
+  const secondFamilyRef = useRef<HTMLParagraphElement>(null);
+  const [familyLineCounts, setFamilyLineCounts] = useState<[number, number]>([1, 1]);
+
+  useLayoutEffect(() => {
+    const elements = [firstFamilyRef.current, secondFamilyRef.current];
+    const count = (element: HTMLElement | null) => {
+      if (!element) return 1;
+      const lineHeight = parseFloat(getComputedStyle(element).lineHeight);
+      return lineHeight ? Math.max(1, Math.round(element.getBoundingClientRect().height / lineHeight)) : 1;
+    };
+    const update = () => setFamilyLineCounts(previous => {
+      const next: [number, number] = [count(elements[0]), count(elements[1])];
+      return next[0] === previous[0] && next[1] === previous[1] ? previous : next;
+    });
+    update();
+    const observer = new ResizeObserver(update);
+    elements.forEach(element => element && observer.observe(element));
+    return () => observer.disconnect();
+  }, [details.groomFamily, details.brideFamily, details.brideFirst]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
@@ -364,6 +384,11 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
     ? { key: "groom", label: "Groom", name: details.groom, family: details.groomFamily }
     : { key: "bride", label: "Bride", name: details.bride, family: details.brideFamily };
   const coupleNames = `${firstPerson.name} & ${secondPerson.name}`;
+  let revealStep = 0;
+  const reveal = () => ({ "--seq": revealStep++ }) as React.CSSProperties;
+  const familyLines = (text: string, lines: number) => Array.from({ length: lines }, (_, line) => (
+    <span key={line} className="tajmahal-template__family-line tajmahal-template__reveal" data-copy={text} style={{ "--line": line, "--seq": revealStep++ } as React.CSSProperties} aria-hidden="true" />
+  ));
 
   async function submitRsvp(e: React.FormEvent) {
     e.preventDefault();
@@ -426,15 +451,15 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
         <h1 id="tajmahal-families-title" className="tajmahal-template__families-heading" data-invite-text={`t17.families.${firstPerson.key}`} data-invite-label={`${firstPerson.label} name`}>{edited(`t17.families.${firstPerson.key}`, firstPerson.name)}</h1>
         <div className="tajmahal-template__family-grid">
           <div className="tajmahal-template__family">
-            {firstPerson.family.trim() && <p data-invite-text={`t17.families.${firstPerson.key}-family`} data-invite-label={`${firstPerson.label} family`}>{edited(`t17.families.${firstPerson.key}-family`, firstPerson.family)}</p>}
+            {firstPerson.family.trim() && <p ref={firstFamilyRef} className="tajmahal-template__family-details" data-invite-text={`t17.families.${firstPerson.key}-family`} data-invite-label={`${firstPerson.label} family`}>{edited(`t17.families.${firstPerson.key}-family`, firstPerson.family)}{familyLines(edited(`t17.families.${firstPerson.key}-family`, firstPerson.family), familyLineCounts[0])}</p>}
           </div>
           <div className="tajmahal-template__family">
-            <span className="tajmahal-template__ornament tajmahal-template__ornament--small" aria-hidden="true">──── ❀ ────</span>
-            <h2 data-invite-text={`t17.families.${secondPerson.key}`} data-invite-label={`${secondPerson.label} name`}>{edited(`t17.families.${secondPerson.key}`, secondPerson.name)}</h2>
-            {secondPerson.family.trim() && <p data-invite-text={`t17.families.${secondPerson.key}-family`} data-invite-label={`${secondPerson.label} family`}>{edited(`t17.families.${secondPerson.key}-family`, secondPerson.family)}</p>}
+            <span className="tajmahal-template__ornament tajmahal-template__ornament--small tajmahal-template__reveal" style={reveal()} aria-hidden="true">──── ❀ ────</span>
+            <h2 className="tajmahal-template__reveal" style={reveal()} data-invite-text={`t17.families.${secondPerson.key}`} data-invite-label={`${secondPerson.label} name`}>{edited(`t17.families.${secondPerson.key}`, secondPerson.name)}</h2>
+            {secondPerson.family.trim() && <p ref={secondFamilyRef} className="tajmahal-template__family-details" data-invite-text={`t17.families.${secondPerson.key}-family`} data-invite-label={`${secondPerson.label} family`}>{edited(`t17.families.${secondPerson.key}-family`, secondPerson.family)}{familyLines(edited(`t17.families.${secondPerson.key}-family`, secondPerson.family), familyLineCounts[1])}</p>}
           </div>
         </div>
-        <p className="tajmahal-template__family-message" data-invite-text="t17.families.message" data-invite-label="Invitation message">{edited("t17.families.message", details.message)}</p>
+        <p className="tajmahal-template__family-message tajmahal-template__reveal" style={reveal()} data-invite-text="t17.families.message" data-invite-label="Invitation message">{edited("t17.families.message", details.message)}</p>
         <span className="tajmahal-template__ornament tajmahal-template__ornament--spacer" aria-hidden="true">──── ❀ ────</span>
       </section>
       <section ref={countdownPageRef} className="tajmahal-template__countdown-page" data-invite-section="t17.countdown" aria-label="Wedding countdown">

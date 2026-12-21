@@ -1082,13 +1082,57 @@
   translate: 0 0;
 }
 
+.tajmahal-template__families-page > .tajmahal-template__family-grid {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+.tajmahal-template__family-details {
+  position: relative;
+}
+
+/* Beats the editor's saved-colour rule, which also sets text-fill with !important. */
+.tajmahal-template .tajmahal-template__family-details:not(#family-a):not(#family-b) {
+  -webkit-text-fill-color: transparent !important;
+}
+
+.tajmahal-template__family-line {
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: currentColor;
+  clip-path: inset(calc(var(--line) * 1.65em) 0 calc(100% - (var(--line) + 1) * 1.65em) 0);
+  pointer-events: none;
+}
+
+.tajmahal-template__family-line:last-child {
+  clip-path: inset(calc(var(--line) * 1.65em) 0 0 0);
+}
+
+.tajmahal-template__family-line::before {
+  content: attr(data-copy);
+}
+
+.tajmahal-template__reveal {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 850ms ease, translate 850ms ease;
+}
+
+.tajmahal-template__families-page.is-visible .tajmahal-template__reveal {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(660ms + var(--seq, 0) * 300ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tajmahal-template__families-page > * {
     opacity: 1;
     translate: none;
     transition: none;
   }
-  .tajmahal-template__family-message {
+  .tajmahal-template__family-message,
+  .tajmahal-template__reveal {
     opacity: 1;
     translate: none;
     transition: none;
