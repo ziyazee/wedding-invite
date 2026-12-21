@@ -5,7 +5,7 @@ import { downloadCalendar } from "../invitations/calendar";
 import { invitationExample } from "../invitations/templateData";
 import type { RsvpTarget } from "../invitations/rsvp";
 import { saveOrderRsvp } from "../invitations/rsvp";
-import DesignedByFooter from "../invitations/components/DesignedByFooter";
+import TajmahalColophon from "./TajmahalColophon";
 import "./Tajmahal.css";
 
 /** Starter scaffold for the Tajmahal wedding invitation template. */
@@ -266,8 +266,6 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
     const THRESHOLD = 50;
     const DURATION = 1400;
 
-    const selector = ".tajmahal-template__entry,.tajmahal-template__families-page,.tajmahal-template__countdown-page,.tajmahal-template__celebration-slide,.tajmahal-template__fifth-page,.tajmahal-template__sixth-page,.tajmahal-template__seventh-page";
-
     const pageOffset = (el: HTMLElement) =>
       el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
 
@@ -295,51 +293,64 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
       requestAnimationFrame(tick);
     };
 
+    const isLocked = () => !videoFinished.current && scroller.scrollTop < 10;
+
+    // Only the celebration cards page one at a time; everything else scrolls natively.
+    const slideTarget = (dir: 1 | -1): number | null => {
+      const offsets = Array.from(scroller.querySelectorAll<HTMLElement>(".tajmahal-template__celebration-slide")).map(pageOffset);
+      if (!offsets.length) return null;
+      const top = scroller.scrollTop;
+      if (top < offsets[0] - 10 || top > offsets[offsets.length - 1] + 10) return null;
+      if (dir === 1) return offsets.find(offset => offset > top + 10) ?? null;
+      for (let i = offsets.length - 1; i >= 0; i--) if (offsets[i] < top - 10) return offsets[i];
+      return null;
+    };
+
     const onWheel = (e: WheelEvent) => {
+      if (isLocked() || animating) { e.preventDefault(); return; }
+      const target = slideTarget(e.deltaY > 0 ? 1 : -1);
+      if (target === null) { accDelta = 0; return; }
       e.preventDefault();
-      if (animating) return;
-      if (!videoFinished.current && scroller.scrollTop < 10) return;
       accDelta += e.deltaY;
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => { accDelta = 0; }, 200);
       if (Math.abs(accDelta) < THRESHOLD) return;
-      const dir = accDelta > 0 ? 1 : -1;
       accDelta = 0;
-      goToPage(dir);
-    };
-
-    const goToPage = (dir: 1 | -1) => {
-      const pages = Array.from(scroller.querySelectorAll<HTMLElement>(selector));
-      const top = scroller.scrollTop;
-      let target: number | null = null;
-      if (dir === 1) {
-        for (const pg of pages) { const o = pageOffset(pg); if (o > top + 10) { target = o; break; } }
-      } else {
-        for (let i = pages.length - 1; i >= 0; i--) { const o = pageOffset(pages[i]); if (o < top - 10) { target = o; break; } }
-      }
-      if (target !== null) animateTo(target);
+      animateTo(target);
     };
 
     let touchStartY: number | null = null;
+    let touchMode: "slide" | "native" | null = null;
     const isFormControl = (target: EventTarget | null) =>
       target instanceof Element && !!target.closest("input,textarea,select");
 
     const onTouchStart = (e: TouchEvent) => {
       touchStartY = e.touches.length === 1 && !isFormControl(e.target) ? e.touches[0].clientY : null;
+      touchMode = null;
     };
 
     const onTouchMove = (e: TouchEvent) => {
-      if (!videoFinished.current && scroller.scrollTop < 10) { e.preventDefault(); return; }
-      if (touchStartY !== null && e.touches.length === 1) e.preventDefault();
+      if (isLocked()) { e.preventDefault(); return; }
+      if (touchStartY === null || e.touches.length !== 1) return;
+      if (animating) { e.preventDefault(); return; }
+      if (touchMode === null) {
+        const deltaY = touchStartY - e.touches[0].clientY;
+        if (Math.abs(deltaY) < 6) return;
+        touchMode = slideTarget(deltaY > 0 ? 1 : -1) === null ? "native" : "slide";
+      }
+      if (touchMode === "slide") e.preventDefault();
     };
 
     const onTouchEnd = (e: TouchEvent) => {
-      if (touchStartY === null) return;
-      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      const startY = touchStartY;
+      const mode = touchMode;
       touchStartY = null;
-      if (animating || Math.abs(deltaY) < THRESHOLD) return;
-      if (!videoFinished.current && scroller.scrollTop < 10) return;
-      goToPage(deltaY > 0 ? 1 : -1);
+      touchMode = null;
+      if (startY === null || mode !== "slide" || animating) return;
+      const deltaY = startY - e.changedTouches[0].clientY;
+      if (Math.abs(deltaY) < THRESHOLD) return;
+      const target = slideTarget(deltaY > 0 ? 1 : -1);
+      if (target !== null) animateTo(target);
     };
 
     scroller.addEventListener("wheel", onWheel, { passive: false });
@@ -611,8 +622,8 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
         <button className="tajmahal-template__music tajmahal-template__music--last" type="button" aria-label={musicPlaying ? "Pause music" : "Play music"} onClick={toggleMusic}>
           {musicPlaying ? "Ⅱ" : "♫"}
         </button>
-        <DesignedByFooter />
       </section>
+      <TajmahalColophon details={details} />
     </main>
   );
 }

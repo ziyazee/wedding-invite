@@ -5,7 +5,7 @@
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
   background: #f5eee5;
   color: #49342f;
   font-family: 'Cormorant Garamond', Georgia, serif;
@@ -20,8 +20,6 @@
   display: grid;
   min-height: 100vh;
   min-height: 100dvh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   place-items: center;
   overflow: hidden;
   background: #100d0b;
@@ -106,82 +104,92 @@
   bottom: calc(7.2% - 5px);
 }
 
-.tajmahal-template__seventh-page .tajmahal-template__music--last {
-  bottom: max(calc(7.2% - 5px), calc(env(safe-area-inset-bottom, 0px) + 58px));
-}
-
-.tajmahal-template .designed-by-footer {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  gap: 14px;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
-  background: radial-gradient(ellipse at 50% 0%, #22335a 0%, #142243 60%, #0b1530 100%);
-  border-top: 1px solid #d4af6a;
-  box-shadow: inset 0 1px 0 #f3d9a055;
+/* Studio colophon: a night-blue close after the invitation, a gold hairline draws out from the centre. */
+.tajmahal-colophon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 20px calc(env(safe-area-inset-bottom, 0px) + 20px);
+  background: linear-gradient(180deg, #0b1930 0%, #060d22 100%);
   font-family: 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
 }
 
-.tajmahal-template :is(.designed-by-label, .designed-by-name) {
-  background: linear-gradient(180deg, #fff3d1 0%, #e8c77f 50%, #b98a45 100%);
+.tajmahal-colophon__rule {
+  position: relative;
+  width: min(64%, 260px);
+  height: 1px;
+  background: linear-gradient(90deg, #d4af6a00, #d4af6a 30%, #f3e1b0 50%, #d4af6a 70%, #d4af6a00);
+  scale: 0 1;
+  transition: scale 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.tajmahal-colophon__rule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: #f3e1b0;
+  box-shadow: 0 0 8px #f3e1b0aa;
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.tajmahal-colophon__credit {
+  opacity: 0;
+  translate: 0 6px;
+  transition: opacity 900ms ease, translate 900ms ease;
+}
+
+.tajmahal-colophon.is-visible .tajmahal-colophon__rule { scale: 1 1; }
+.tajmahal-colophon.is-visible .tajmahal-colophon__credit { opacity: 1; translate: 0 0; transition-delay: 700ms; }
+
+.tajmahal-colophon__credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 10px;
+  margin: 0;
+  color: #eadfc9b3;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.tajmahal-colophon__name {
+  background: linear-gradient(180deg, #fbf0d2 0%, #e3c27e 55%, #b98a45 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  white-space: nowrap;
-}
-
-.tajmahal-template .designed-by-label {
-  font-size: 10px;
+  font-size: 21px;
+  font-style: normal;
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
 }
 
-.tajmahal-template .designed-by-footer::before {
-  content: '';
-  order: 1;
-  width: 5px;
-  height: 5px;
-  background: #e8c77f;
-  transform: rotate(45deg);
-  box-shadow: 0 0 6px #f3d9a088;
-}
-
-.tajmahal-template .designed-by-footer > :not(.designed-by-label) {
-  order: 2;
-}
-
-.tajmahal-template .designed-by-name {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  line-height: 1;
-}
-
-.tajmahal-template .designed-by-logo {
+.tajmahal-colophon__logo {
   display: block;
+  align-self: center;
   box-sizing: content-box;
-  max-height: 18px;
-  max-width: 110px;
-  padding: 2px 8px;
-  background: #f6ead3;
-  border-radius: 999px;
-  box-shadow: 0 0 0 1px #d4af6a;
-  opacity: 1;
+  max-width: 120px;
+  max-height: 22px;
+  padding: 4px 10px;
+  border: 1px solid #d4af6a99;
+  border-radius: 4px;
+  background: #f7efdf;
+  object-fit: contain;
 }
 
-.tajmahal-template .designed-by-logo-link {
-  display: inline-flex;
-  transition: opacity 0.25s ease;
-}
-
-.tajmahal-template .designed-by-logo-link:hover {
-  opacity: 0.75;
+@media (prefers-reduced-motion: reduce) {
+  .tajmahal-colophon__rule,
+  .tajmahal-colophon__credit { opacity: 1; scale: 1 1; translate: 0 0; transition: none; }
 }
 
 .tajmahal-template__ending-copy {
@@ -248,8 +256,6 @@
   display: flex;
   min-height: 100vh;
   min-height: 100dvh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
@@ -343,8 +349,6 @@
   min-height: 100vh;
   min-height: 100dvh;
   place-items: center;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   overflow: hidden;
   background: #0b1930;
 }
@@ -378,8 +382,6 @@
   min-height: 100vh;
   min-height: 100dvh;
   place-items: center;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   overflow: hidden;
   background: #0b1930;
 }
