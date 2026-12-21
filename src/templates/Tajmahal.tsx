@@ -260,109 +260,16 @@ export default function Tajmahal({ rsvpTarget }: { rsvpTarget?: RsvpTarget }) {
     const scroller = document.querySelector<HTMLElement>(".tajmahal-template");
     if (!scroller) return;
 
-    let animating = false;
-    let accDelta = 0;
-    let resetTimer = 0;
-    const THRESHOLD = 50;
-    const DURATION = 1400;
-
-    const pageOffset = (el: HTMLElement) =>
-      el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-
-    const animateTo = (to: number) => {
-      const from = scroller.scrollTop;
-      const dist = to - from;
-      if (Math.abs(dist) < 2) return;
-      animating = true;
-      scroller.style.scrollSnapType = "none";
-      scroller.style.scrollBehavior = "auto";
-      const t0 = performance.now();
-      const tick = (now: number) => {
-        const p = Math.min((now - t0) / DURATION, 1);
-        const ease = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
-        scroller.scrollTop = from + dist * ease;
-        if (p < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          scroller.scrollTop = to;
-          scroller.style.scrollSnapType = "";
-          scroller.style.scrollBehavior = "";
-          animating = false;
-        }
-      };
-      requestAnimationFrame(tick);
+    // Native scrolling throughout; only hold the opening until its video finishes.
+    const holdOpening = (e: Event) => {
+      if (!videoFinished.current && scroller.scrollTop < 10) e.preventDefault();
     };
 
-    const isLocked = () => !videoFinished.current && scroller.scrollTop < 10;
-
-    // Only the celebration cards page one at a time; everything else scrolls natively.
-    const slideTarget = (dir: 1 | -1): number | null => {
-      const offsets = Array.from(scroller.querySelectorAll<HTMLElement>(".tajmahal-template__celebration-slide")).map(pageOffset);
-      if (!offsets.length) return null;
-      const top = scroller.scrollTop;
-      if (top < offsets[0] - 10 || top > offsets[offsets.length - 1] + 10) return null;
-      if (dir === 1) return offsets.find(offset => offset > top + 10) ?? null;
-      for (let i = offsets.length - 1; i >= 0; i--) if (offsets[i] < top - 10) return offsets[i];
-      return null;
-    };
-
-    const onWheel = (e: WheelEvent) => {
-      if (isLocked() || animating) { e.preventDefault(); return; }
-      const target = slideTarget(e.deltaY > 0 ? 1 : -1);
-      if (target === null) { accDelta = 0; return; }
-      e.preventDefault();
-      accDelta += e.deltaY;
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => { accDelta = 0; }, 200);
-      if (Math.abs(accDelta) < THRESHOLD) return;
-      accDelta = 0;
-      animateTo(target);
-    };
-
-    let touchStartY: number | null = null;
-    let touchMode: "slide" | "native" | null = null;
-    const isFormControl = (target: EventTarget | null) =>
-      target instanceof Element && !!target.closest("input,textarea,select");
-
-    const onTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches.length === 1 && !isFormControl(e.target) ? e.touches[0].clientY : null;
-      touchMode = null;
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (isLocked()) { e.preventDefault(); return; }
-      if (touchStartY === null || e.touches.length !== 1) return;
-      if (animating) { e.preventDefault(); return; }
-      if (touchMode === null) {
-        const deltaY = touchStartY - e.touches[0].clientY;
-        if (Math.abs(deltaY) < 6) return;
-        touchMode = slideTarget(deltaY > 0 ? 1 : -1) === null ? "native" : "slide";
-      }
-      if (touchMode === "slide") e.preventDefault();
-    };
-
-    const onTouchEnd = (e: TouchEvent) => {
-      const startY = touchStartY;
-      const mode = touchMode;
-      touchStartY = null;
-      touchMode = null;
-      if (startY === null || mode !== "slide" || animating) return;
-      const deltaY = startY - e.changedTouches[0].clientY;
-      if (Math.abs(deltaY) < THRESHOLD) return;
-      const target = slideTarget(deltaY > 0 ? 1 : -1);
-      if (target !== null) animateTo(target);
-    };
-
-    scroller.addEventListener("wheel", onWheel, { passive: false });
-    scroller.addEventListener("touchstart", onTouchStart, { passive: true });
-    scroller.addEventListener("touchmove", onTouchMove, { passive: false });
-    scroller.addEventListener("touchend", onTouchEnd, { passive: true });
+    scroller.addEventListener("wheel", holdOpening, { passive: false });
+    scroller.addEventListener("touchmove", holdOpening, { passive: false });
     return () => {
-      scroller.removeEventListener("wheel", onWheel);
-      scroller.removeEventListener("touchstart", onTouchStart);
-      scroller.removeEventListener("touchmove", onTouchMove);
-      scroller.removeEventListener("touchend", onTouchEnd);
-      window.clearTimeout(resetTimer);
+      scroller.removeEventListener("wheel", holdOpening);
+      scroller.removeEventListener("touchmove", holdOpening);
     };
   }, []);
 

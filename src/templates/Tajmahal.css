@@ -5,7 +5,6 @@
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   background: #f5eee5;
   color: #49342f;
   font-family: 'Cormorant Garamond', Georgia, serif;
@@ -794,8 +793,6 @@
   height: 100dvh;
   padding-bottom: 16vh;
   padding-bottom: 16dvh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .tajmahal-template__celebration-card {

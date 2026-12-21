@@ -27,7 +27,7 @@ export default function StudioColophon({ details }: { details: InvitationData })
       if (!entry.isIntersecting) return;
       element.classList.add("is-visible");
       observer.disconnect();
-    }, { root: scroller, threshold: 0.6 });
+    }, { root: scroller, threshold: 0.3 });
     observer.observe(element);
     return () => observer.disconnect();
   }, [hasCompany]);
