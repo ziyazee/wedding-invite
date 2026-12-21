@@ -65,19 +65,6 @@
   overflow-wrap: anywhere;
 }
 
-.studio-colophon__logo {
-  display: block;
-  align-self: center;
-  box-sizing: content-box;
-  max-width: 120px;
-  max-height: 22px;
-  padding: 4px 10px;
-  border: 1px solid #d4af6a99;
-  border-radius: 4px;
-  background: #f7efdf;
-  object-fit: contain;
-}
-
 .studio-colophon__link {
   display: inline-flex;
   color: inherit;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { companyWhatsAppURL, type InvitationData } from "../model";
 import "./StudioColophon.css";
 
@@ -7,10 +7,8 @@ const FONT_URL = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:it
 /** "Designed by" close for templates that render their own footer; tint it with `--colophon-bg`. */
 export default function StudioColophon({ details }: { details: InvitationData }) {
   const ref = useRef<HTMLElement>(null);
-  const [failedLogo, setFailedLogo] = useState<string>();
   const name = details.companyName?.trim();
-  const logo = details.companyLogo && details.companyLogo !== failedLogo ? details.companyLogo : undefined;
-  const hasCompany = Boolean(details.companyLogo || name);
+  const hasCompany = Boolean(name);
 
   useEffect(() => {
     if (document.querySelector("link[data-studio-colophon-font]")) return;
@@ -36,9 +34,7 @@ export default function StudioColophon({ details }: { details: InvitationData })
 
   if (!hasCompany) return null;
   const whatsappURL = companyWhatsAppURL(details.companyPhone);
-  const branding = logo
-    ? <img className="studio-colophon__logo" src={logo} alt={name || "Invitation studio"} onError={() => setFailedLogo(logo)} />
-    : <strong className="studio-colophon__name">{name}</strong>;
+  const branding = <strong className="studio-colophon__name">{name}</strong>;
 
   return (
     <footer ref={ref} className="studio-colophon">
@@ -46,7 +42,7 @@ export default function StudioColophon({ details }: { details: InvitationData })
       <p className="studio-colophon__credit">
         <span>Designed by</span>
         {whatsappURL
-          ? <a className="studio-colophon__link" href={whatsappURL} target="_blank" rel="noreferrer" aria-label={`Contact ${name || "company"} on WhatsApp`}>{branding}</a>
+          ? <a className="studio-colophon__link" href={whatsappURL} target="_blank" rel="noreferrer" aria-label={`Contact ${name} on WhatsApp`}>{branding}</a>
           : branding}
       </p>
     </footer>
