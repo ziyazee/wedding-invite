@@ -201,7 +201,7 @@ export default function DesignPage() {
 
     <footer className="dp-footer">
       <span>© {new Date().getFullYear()} Shaadi Invites</span>
-      <a href={whatsapp()} target="_blank" rel="noreferrer">WhatsApp +91 79759 48093</a>
+      <a href={whatsapp()} target="_blank" rel="noreferrer">WhatsApp +91 99725 27751</a>
     </footer>
 
     {full && <div className="nl-modal nl-modal-full dp-full" role="dialog" aria-modal="true" aria-label={`${template.name} live preview`}>

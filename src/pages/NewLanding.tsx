@@ -1185,7 +1185,7 @@ export default function NewLanding() {
         </nav>
         <div>
           <h4>Talk to us</h4>
-          <a href={whatsapp()} target="_blank" rel="noreferrer">WhatsApp +91 79759 48093</a>
+          <a href={whatsapp()} target="_blank" rel="noreferrer">WhatsApp +91 99725 27751</a>
         </div>
       </div>
       <div className="nl-footer-base">

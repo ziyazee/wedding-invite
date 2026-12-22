@@ -1,7 +1,7 @@
 import type { InvitationTemplate } from '../invitations/templateCatalog'
 
 export const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
-const WHATSAPP_NUMBER = '917975948093'
+const WHATSAPP_NUMBER = '919972527751'
 export const OFFER = { was: '3,999', now: '699', off: 82 }
 // Placeholder list prices until real per-design pricing is set.
 const LIST_PRICES = ['3,499', '3,699', '3,999']

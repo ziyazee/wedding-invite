@@ -3,6 +3,8 @@
 .royal-grace .rg-heart-inner{border-radius:0;overflow:visible}
 .royal-grace .rg-heart-date{inset:50% 0 auto;aspect-ratio:1543/1019;transform:translateY(-50%);border-radius:24px;overflow:hidden}
 .royal-grace .rg-heart-coating{clip-path:none}
+.royal-grace .studio-colophon{--colophon-bg:linear-gradient(180deg,#5d6545 0%,#454b32 100%)}
+.royal-grace .studio-colophon__credit{line-height:1.2}
 
 /* Floral itinerary and event typography. */
 .royal-grace [data-layout-id]{transform-origin:center;position:relative}

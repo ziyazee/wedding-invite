@@ -18,13 +18,13 @@ export default function Privacy() {
 
       <h2 style={{ fontSize: 18, marginTop: 28, marginBottom: 8 }}>Deletion requests</h2>
       <p>You may request deletion of your data at any time by contacting us at{' '}
-        <a href="mailto:begamzubaida29@gmail.com" style={{ color: '#a5753c' }}>begamzubaida29@gmail.com</a>.
+        <a href="mailto:business@shaadiinvites.in" style={{ color: '#a5753c' }}>business@shaadiinvites.in</a>.
         We will process your request promptly.
       </p>
 
       <h2 style={{ fontSize: 18, marginTop: 28, marginBottom: 8 }}>Contact</h2>
       <p>For any questions about this policy, reach us at{' '}
-        <a href="mailto:begamzubaida29@gmail.com" style={{ color: '#a5753c' }}>begamzubaida29@gmail.com</a>.
+        <a href="mailto:business@shaadiinvites.in" style={{ color: '#a5753c' }}>business@shaadiinvites.in</a>.
       </p>
     </main>
   )

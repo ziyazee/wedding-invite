@@ -15,6 +15,7 @@ import { editableText, mergeTextLayouts } from '../invitations/textLayout'
 import { EditableText, InvitationLayoutProvider } from '../invitations/components/EditableText'
 import { InvitationSection } from '../invitations/components/InvitationSection'
 import { InvitationMedia } from '../invitations/components/InvitationMedia'
+import StudioColophon from '../invitations/components/StudioColophon'
 import { royalGraceBasePlacements } from '../invitations/royalGraceLayout'
 import useGoogleFonts from '../hooks/useGoogleFonts'
 
@@ -271,5 +272,6 @@ export default function RoyalGrace() {
       <PersonalNotes family={false}/>
       <InvitationSection as="footer" data-invite-section="closing" className="rg-ending"><EditableText as="p" {...text('closing','caption','Made with love for our family and friends')} className="rg-eyebrow">Made with love for our family and friends</EditableText><EditableText as="h2" {...text('closing','heading','Forever & ever')} className="rg-script">Forever & ever</EditableText><Divider textId="t1.closing.divider" /><span className="rg-script"><EditableText {...text('closing','groom',"Groom's name · closing")} style={{display:'block'}}>{groom}</EditableText><EditableText {...text('closing','separator','Ampersand · closing')} style={{display:'block'}}>&amp;</EditableText><EditableText {...text('closing','bride',"Bride's name · closing")} style={{display:'block'}}>{bride}</EditableText></span><EditableText as="p" {...text('closing','date','Wedding date · closing')} className="rg-eyebrow">{details ? formatDate(details.date) : "20 · 12 · 26"}</EditableText></InvitationSection>
     </div>}
+    {opened && details && <StudioColophon details={details} />}
   </main></InvitationLayoutProvider>
 }
